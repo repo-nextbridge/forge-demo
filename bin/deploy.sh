@@ -377,6 +377,7 @@ DELIVER=(
   themes
   bin/images-from-lock.sh
   bin/verify-composition.sh
+  bin/backup-box.sh
 )
 for p in "${DELIVER[@]}"; do
   [ -e "$HERE/$p" ] || die "this repository has no '$p', and the box cannot be delivered without it."

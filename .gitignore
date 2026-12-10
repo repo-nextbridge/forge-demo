@@ -61,3 +61,6 @@ bench/certs/*.pem
 # ★ IB-9 — the SMTP password of a bench that sends for real (FORGE_BENCH_MAILBOX=none, bench/bench.env) — never
 # committed. The kit's own line (templates/instance/.gitignore at the commit bench-kit.lock names).
 bench/smtp.pass
+
+# The nightly backup stages its raw material here (bin/backup-box.sh) and removes it after each run.
+backup/

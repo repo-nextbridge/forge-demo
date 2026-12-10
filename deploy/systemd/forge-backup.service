@@ -1,0 +1,18 @@
+# The box's nightly backup — bin/backup-box.sh (docs/operations/backup-box.md). Installed by hand, once:
+#   cp deploy/systemd/forge-backup.* /etc/systemd/system/ && systemctl daemon-reload \
+#     && systemctl enable --now forge-backup.timer
+# Type=oneshot: the run ends; its output is in `journalctl -u forge-backup`.
+[Unit]
+Description=Forge box: nightly backup (database, state volumes, secrets) to restic
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/forge-demo
+# A unit inherits a minimal PATH: restic is installed at /usr/local/bin, docker and python3 in /usr/bin.
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/bash /opt/forge-demo/bin/backup-box.sh
+TimeoutStartSec=1h
+Nice=10
+IOSchedulingClass=idle
