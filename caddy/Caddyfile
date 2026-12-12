@@ -169,6 +169,19 @@
 	}
 }
 
+# TEMPORARY (2026-10-26) - crawlers off /search. meta-externalagent hit /search with facet combinations at
+# ~3500/h from 201 addresses and stalled the kernel. Product card: robots.txt and the facet links must keep
+# crawlers off faceted search. Remove this snippet and its three imports once the demo adopts that fix.
+(bot_search_block) {
+	@bot_search {
+		path /search /search/*
+		header_regexp User-Agent (?i)(bot|crawler|spider|externalagent|facebookexternalhit|slurp)
+	}
+	handle @bot_search {
+		respond "Search is not open to crawlers." 403
+	}
+}
+
 # ★★★ ONE SHOP HOSTNAME, DEFINED ONCE. Every store of this box serves the SAME doors — that is not tidiness,
 # it is the path split itself: a hostname that carries `/checkout*` and a sibling that does not is a shop
 # whose buyer meets the other shop's 404 with a full cart. Copied by hand into three site blocks this is
@@ -322,6 +335,7 @@
 	import forwarded_client
 	import forge_noindex
 	import access_log
+	import bot_search_block
 	import forge_shop_host storefront
 }
 
@@ -332,6 +346,7 @@
 	import forwarded_client
 	import forge_noindex
 	import access_log
+	import bot_search_block
 	import forge_shop_host storefront
 }
 
@@ -343,6 +358,7 @@
 	import forwarded_client
 	import forge_noindex
 	import access_log
+	import bot_search_block
 	import forge_shop_host storefront-coffee
 	# ⚠️⚠️ THE ONE DOOR THIS HOSTNAME NEEDS AND ITS SIBLINGS DO NOT, AND ITS ABSENCE IS SILENT. The fork
 	# carries `assetPrefix: '/_coffee'` in its image (storefront-coffee/next.config.mjs) — unconditionally,
