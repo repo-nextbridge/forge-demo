@@ -1092,6 +1092,58 @@ announce_birth_ceiling() { # <the box's FORGE_BIRTH_CPUS> <the box's FORGE_BIRTH
 }
 # <<< THE BIRTH'S CPU CEILING
 announce_birth_ceiling "$(remote_env_get FORGE_BIRTH_CPUS)" "$(remote_env_get FORGE_BIRTH_CPU_SHARES)" "${FORGE_BIRTH_CPUS:-}"
+# >>> THE REMOTE SPEAKING SEED
+# ★ STEP 9 SPEAKS WHILE IT WORKS ON A REMOTE BOX TOO, AND STILL ENDS ON THE KERNEL'S LAST EIGHT LINES.
+#
+# It was `remote_compose run … seed-demo.js 2>&1 | tail -8`: `tail` holds everything until the one-shot exits,
+# and on a deployed box this step takes 51–66 minutes — an hour with no line, which an operator cannot tell
+# from a hang. The bench solved the same silence in `bin/box-up.sh` (THE SPEAKING SEED); this is that block
+# over SSH. The one-shot streams into a local file in the FOREGROUND (Ctrl-C still reaches it), and a
+# background beat prints, every `FORGE_SEED_HEARTBEAT_S` (default 120 s — about thirty lines for the hour,
+# not a flood): elapsed time, the running app action's phase and count as the box's database holds them
+# (`forge_control.extension_invocation.progress`, written by the kernel at most once a second), and the
+# kernel's newest line. One `docker compose exec` per beat is the whole cost on the box.
+# ⛔ Put back the `| tail -8` and the silent hour comes back — `bin/birth-remote-heartbeat.guard.mjs` runs this block.
+remote_seed_beat() { # <tenant> <started-epoch> <log>
+  local t="$1" t0="$2" log="$3" row last el job pnote pdone ptotal
+  el=$(( $(date +%s) - t0 ))
+  # The tenant id is interpolated into SQL, so it is held to the shape `seed/box.json` gives tenant ids.
+  case "$t" in *[!a-z0-9_-]*|'') row='' ;; *)
+    row="$(remote_compose "${COMPOSE_FILES[@]}" exec -T postgres \
+      sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -X -At -F "	" -c "$0"' \
+      "select job_name, coalesce(progress->>'note',''), coalesce(progress->>'done',''), coalesce(progress->>'total','') from forge_control.extension_invocation where tenant_id = '$t' and status = 'running' order by started_at desc limit 1" \
+      </dev/null 2>/dev/null | head -1)" ;;
+  esac
+  last="$(grep -v '^[[:space:]]*$' "$log" 2>/dev/null | tail -1 | cut -c1-140)"
+  if [ -n "$row" ]; then
+    IFS=$'\t' read -r job pnote pdone ptotal <<<"$row"
+    row="$job — ${pnote:-working}${pdone:+ $pdone}${ptotal:+/$ptotal}"
+  else
+    row='no app action running — between actions (photo pull, media, projection drain), which report no count'
+  fi
+  printf '   ⏱ %d:%02d · %s · %s\n' $((el / 60)) $((el % 60)) "$t" "$row" >&2
+  [ -z "$last" ] || printf '      kernel: %s\n' "$last" >&2
+}
+seed_demo_speaking_remote() { # <tenant> <store-handle>
+  local t="$1" handle="$2" slog rc hb every="${FORGE_SEED_HEARTBEAT_S:-120}" t0 me=$$
+  slog="$(mktemp)"; t0=$(date +%s)
+  ( n=0; while kill -0 "$me" 2>/dev/null; do
+      sleep 1; n=$((n + 1)); [ "$n" -ge "$every" ] || continue
+      n=0; remote_seed_beat "$t" "$t0" "$slog"
+    done ) &
+  hb=$!
+  remote_compose "${COMPOSE_FILES[@]}" run --rm \
+    -e "FORGE_REF_TENANT=$t" -e "FORGE_REF_STORE_HANDLE=$handle" -e FORGE_SEED_DEMO=1 \
+    ${FORGE_SEED_ACTION_TIMEOUT_MS:+-e "FORGE_EXTENSION_ACTION_TIMEOUT_MS=$FORGE_SEED_ACTION_TIMEOUT_MS"} \
+    "$BIRTH_WORKER" node dist/seed-demo.js >"$slog" 2>&1
+  rc=$?
+  kill "$hb" 2>/dev/null; wait "$hb" 2>/dev/null
+  note "seed-demo for \"$t\" ended after $(( ($(date +%s) - t0) / 60 )) min (rc=$rc) — the kernel's last words:"
+  tail -8 "$slog" >&2
+  rm -f "$slog"
+  return "$rc"
+}
+# <<< THE REMOTE SPEAKING SEED
 for t in $TENANTS; do
   case " $DATASET_TENANTS " in
     *" $t "*) ;;
@@ -1106,12 +1158,7 @@ for t in $TENANTS; do
   # ⚠️ Letting it blow is not the alternative: the timeout does NOT cancel the action, and this entrypoint's
   # `finally` then closes the pool underneath an abandoned writer — a half-written catalogue and an error
   # naming the POOL instead of the ceiling.
-  remote_compose "${COMPOSE_FILES[@]}" run --rm \
-    -e "FORGE_REF_TENANT=$t" -e "FORGE_REF_STORE_HANDLE=$handle" -e FORGE_SEED_DEMO=1 \
-    ${FORGE_SEED_ACTION_TIMEOUT_MS:+-e "FORGE_EXTENSION_ACTION_TIMEOUT_MS=$FORGE_SEED_ACTION_TIMEOUT_MS"} \
-    "$BIRTH_WORKER" node dist/seed-demo.js 2>&1 | tail -8 >&2
-  # shellcheck disable=SC2181
-  [ "${PIPESTATUS[0]}" = 0 ] || die "seed-demo failed for \"$t\". The kernel's own words are the lines above — read those, not this.
+  seed_demo_speaking_remote "$t" "$handle" || die "seed-demo failed for \"$t\". The kernel's own words are the lines above — read those, not this.
      ⛔ RE-RUNNING IS NOT KNOWN TO FIX IT: of the three ways this step has failed so far, none was repaired by
      repetition (an action ceiling, a missing step before it, and a curated product that did not exist yet)."
 done
