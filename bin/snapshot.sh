@@ -73,7 +73,7 @@ die() { printf '\n%s ⛔ %s\n\n' "$TAG" "$*" >&2; exit 1; }
 note() { printf '   %s\n' "$*" >&2; }
 say() { printf '\n\033[1m%s %s\033[0m  (+%ss)\n' "$TAG" "$*" "$SECONDS" >&2; }
 
-USAGE='usage: bash bin/snapshot.sh take|restore|list|pull|push [--env <env>] [--label <l>] [--plan] [--no-start] [--no-copy]  (--plan: not for list)'
+USAGE='usage: bash bin/snapshot.sh take|restore|list|pull|push [--env <env>] [--label <l>] [--plan] [--no-start] [--no-copy]  (--plan: not for list · --no-start: restore only · --no-copy: take only)'
 VERB="${1:-}"
 [ -n "$VERB" ] && shift
 ENV_NAME=''
@@ -101,6 +101,9 @@ case "$VERB" in take|restore|list|pull|push) ;; *) die "$USAGE" ;; esac
 # mean — refused by name rather than quietly run. `bin/snapshot.guard.mjs` holds all four, against a box that
 # is a folder: undo any branch and its rule sees the box written.
 [ "$PLAN" = 1 ] && [ "$VERB" = list ] && die 'list only reads — there is nothing for --plan to plan. Run `bash bin/snapshot.sh list` without it.'
+# Same rule for the two flags only one verb reads: `--no-start` is restore's, `--no-copy` is take's.
+[ "$NO_START" = 1 ] && [ "$VERB" != restore ] && die "--no-start is read by restore only — \`$VERB\` never starts the stack. Drop the flag."
+[ "$NO_COPY" = 1 ] && [ "$VERB" != take ] && die "--no-copy is read by take only — \`$VERB\` has no off-box copy to skip. Drop the flag."
 case "$LABEL" in ''|[A-Za-z0-9]*) ;; *) die "a label is letters, digits, '.', '-' and '_' — not \"$LABEL\"." ;; esac
 case "$LABEL" in *[!A-Za-z0-9._-]*) die "a label is letters, digits, '.', '-' and '_' — not \"$LABEL\"." ;; esac
 

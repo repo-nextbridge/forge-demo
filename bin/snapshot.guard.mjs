@@ -459,6 +459,27 @@ test('⛔ `list --plan` is REFUSED by name — list only reads, and a plan it ca
   }
 });
 
+// ── ⛔ A FLAG ONLY ONE VERB READS IS REFUSED BY NAME ON THE OTHERS ─────────────────────────────────────────
+// `--no-start` is read by `restore` alone and `--no-copy` by `take` alone. Accepted everywhere, `take --no-start`
+// ran a take and `restore --no-copy` restored and started the stack — each one a promise the run did not keep.
+test('⛔ `--no-start` outside restore and `--no-copy` outside take are REFUSED by name, before the box is asked', () => {
+  const s = scratchBox();
+  try {
+    const cases = [
+      ...['take', 'list', 'pull', 'push'].map((verb) => [verb, '--no-start', 'restore']),
+      ...['restore', 'list', 'pull', 'push'].map((verb) => [verb, '--no-copy', 'take']),
+    ];
+    for (const [verb, flag, owner] of cases) {
+      const r = s.run([verb, flag]);
+      assert.notEqual(r.status, 0, `${verb} ${flag} was accepted:\n${r.stderr}`);
+      assert.match(r.stderr, new RegExp(`${flag} is read by ${owner} only`), `${verb} ${flag}:\n${r.stderr}`);
+      assert.equal(s.log(), '', `${verb} ${flag}: the refusal reached the box`);
+    }
+  } finally {
+    s.cleanup();
+  }
+});
+
 // ── THE DEMO'S POLICY ──────────────────────────────────────────────────────────────────────────────────────
 // `bin/demo-reset.sh` is run with its three verdicts and the snapshot replaced by recorders, so what is graded
 // is the ORDER it asks for things in: a gold is never taken from a box that does not answer, and a reset
