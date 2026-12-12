@@ -17,7 +17,7 @@
 
 import { seedCommerce } from '../seed/commerce.mjs';
 // ⚠️ THIS HARNESS DRIVES THE SAME ANONYMOUS FORM THE SEED DOES, AND IT WAS NOT PACED AT ALL. `seedCommerce`
-// writes 52 open reviews through `/v1/ext-public/reviews/review`, whose ceiling is 30 per 60 s per address:
+// writes ~40 open reviews through `/v1/ext-public/reviews/review` (the earned 12 go through the app), whose ceiling is 30 per 60 s per address:
 // unpaced, this file 429s on the 31st and the wall is invisible from here (`post` logs and answers null, so
 // the shortfall surfaces much later as "products carry fewer reviews than planned"). Same pacer as
 // `bin/seed.mjs`, same per-face lanes, same knobs — a second pacing policy would be a second answer to a
