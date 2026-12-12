@@ -334,7 +334,7 @@ function deployScratch({ onBox }) {
     mkdirSync(join(dir, d), { recursive: true });
   for (const f of ['deploy.sh', 'images-from-lock.sh', 'require-node.sh', 'remote-box.sh', 'lock-gate.sh'])
     cpSync(join(ROOT, 'bin', f), join(dir, 'bin', f));
-  for (const f of ['compose.yml', 'compose.override.yml', 'caddy/Caddyfile', 'bin/verify-composition.sh']) writeFileSync(join(dir, f), '# probe\n');
+  for (const f of ['compose.yml', 'compose.override.yml', 'caddy/Caddyfile', 'bin/verify-composition.sh', 'bin/backup-box.sh']) writeFileSync(join(dir, f), '# probe\n');
   writeFileSync(join(dir, 'env-source.sh'), "optional_secret() { printf ''; }\n");
   writeFileSync(join(dir, 'composition.json'), JSON.stringify({ version: 1, apps: [], instanceApps: [{ id: 'probe', package: '@forge/ext-probe', source: './apps/probe' }] }));
   writeFileSync(

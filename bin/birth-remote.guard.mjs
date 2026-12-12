@@ -243,6 +243,8 @@ function scratch({ born = false, state = true, failAt = '', bench = false, missi
   mkdirSync(join(dir, 'i18n'), { recursive: true });
   mkdirSync(join(dir, 'themes'), { recursive: true });
   cpSync(join(ROOT, 'bin/verify-composition.sh'), join(dir, 'bin/verify-composition.sh'));
+  // `bin/deploy.sh` refuses a repository that cannot deliver the box's backup script; delivered, never run here.
+  writeFileSync(join(dir, 'bin/backup-box.sh'), '# probe\n');
 
   // ⚠️ AND IT DECLARES THE SENTINEL, exactly as the real `deploy/box.env` does. Without that line §1 was
   // blind to the one key a deploy really could undo — see the test that follows it.
