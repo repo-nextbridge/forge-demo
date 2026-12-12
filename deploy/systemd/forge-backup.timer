@@ -1,0 +1,12 @@
+# Nightly at 01:30 in São Paulo — clear of the weekly cycle's window (Sundays from 03:00), which reborns the
+# box: a dump taken mid-birth would be a half-seeded database. If the cycle ever moves, move this with it.
+[Unit]
+Description=Forge box: nightly backup
+
+[Timer]
+OnCalendar=*-*-* 01:30:00 America/Sao_Paulo
+RandomizedDelaySec=10m
+Persistent=true
+
+[Install]
+WantedBy=timers.target
