@@ -56,7 +56,7 @@ concurrency:
 jobs:
   bake:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     permissions:
       contents: read
       packages: write
@@ -114,6 +114,22 @@ jobs:
       # The release's tools at the root (forge-lock-provenance checks the written lock below).
       - name: Install the release's tools
         run: npm ci --no-audit --no-fund
+
+      # ★ THE STRICT PROOF, BEFORE ANYTHING IS BAKED (README §5). The plain run answers NOT CHECKED for a rule
+      # whose input is absent and still exits 0 — on the v0.3.3 adoption that green hid a manifest evaluator
+      # that could not read one manifest. Strict, a rule that cannot run is a red, so: both forks installed
+      # (their suites), the release's oven as the release tree, and no bench override. A red publishes nothing.
+      # `bin/bake-strict.guard.mjs` holds this step here and ahead of the bake.
+      - name: Install the forks
+        run: |
+          (cd storefront-coffee && npm ci --no-audit --no-fund)
+          (cd totem && npm ci --no-audit --no-fund)
+
+      - name: The strict proof against the pinned release
+        env:
+          FORGE_OVEN_IMAGE: ${{ steps.oven.outputs.ref }}
+          GH_TOKEN: ${{ secrets.FORGE_RELEASE_TOKEN }}
+        run: env -u FORGE_MONOREPO FORGE_STRICT_CHECKS=1 bash bin/test.sh
 
       - name: Bake the four images and write the lock (the kernel and the admin are the release's)
         env:

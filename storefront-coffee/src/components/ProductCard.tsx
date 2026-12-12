@@ -9,6 +9,7 @@
 // STORE-level chrome (free-shipping threshold, max installments)
 // arrives as props (cardChrome). RATING arrives as a prop (reviews live in the extension's isolated data).
 
+import { canonicalProductPath } from '@forgeco/storefront-kit/catalog-path';
 import { altOf, coverOf, mediaSrc } from '@forgeco/storefront-kit/media/src';
 import { formatMoney } from '@forgeco/storefront-kit/money';
 import { cardBadges } from '@forgeco/storefront-kit/promo/badges';
@@ -150,7 +151,8 @@ export function ProductCard({
 
   return (
     <ProductCardView
-      href={storeHref(base, `/p/${product.handle}`)}
+      // The canonical address, not the `/p/` alias: the alias answers a permanent redirect to this same URL.
+      href={storeHref(base, canonicalProductPath(product))}
       title={product.title}
       imageUrl={src.url}
       imageProviderKey={src.providerKey}

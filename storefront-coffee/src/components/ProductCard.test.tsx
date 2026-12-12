@@ -308,3 +308,26 @@ test('the rating row is reserved but empty when no rating is passed; filled when
   const rated = renderShell({ product, rating: { average: 4.7, count: 128 } });
   expect(rated.getByTestId('product-card-rating').textContent).toMatch(/128/);
 });
+
+// The card links the product's CANONICAL address — `/<category path>/<handle>` — not the `/p/<handle>` alias,
+// which answers a permanent redirect to that same address: one extra round trip on every card click.
+test('★ the card links the canonical category path, never the /p/ alias that redirects to it', () => {
+  const product = makeProduct({
+    handle: 'forge-noturno',
+    categories: [
+      { category_id: 'cat_other', path: 'acessorios', is_primary: false },
+      { category_id: 'cat_cafes', path: 'cafes.torra_escura', is_primary: true },
+    ],
+  });
+  const { container } = renderShell({ product });
+  const hrefs = [...container.querySelectorAll('a')].map((a) => a.getAttribute('href'));
+  expect(hrefs).toContain('/cafes/torra_escura/forge-noturno');
+  expect(hrefs.some((h) => h?.startsWith('/p/'))).toBe(false);
+});
+
+test('a product in no category keeps /p/<handle> — that IS its canonical address', () => {
+  const product = makeProduct({ handle: 'forge-avulso', categories: [] });
+  const { container } = renderShell({ product });
+  const hrefs = [...container.querySelectorAll('a')].map((a) => a.getAttribute('href'));
+  expect(hrefs).toContain('/p/forge-avulso');
+});

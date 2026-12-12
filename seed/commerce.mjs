@@ -213,20 +213,15 @@ export function assertCredentialTenant(expectedHandles, visibleStores) {
  *     archetype does not list reviews for it either. Seeding them would be data that looks right and is
  *     absurd, which is the exact failure the archetype rule exists to prevent.
  *
- * ⛔ AND THERE IS NO "VERIFIED" DOOR AT ALL — NOT BECAUSE THIS SLICE RAN OUT OF TIME, BUT BECAUSE THE PRODUCT
- * HAS NONE. The seal is DERIVED by the face from two things at once (could the kernel NAME the caller, and
- * does the row point at an order) and is refused from any body by name; the app's OWN `seed_demo` refuses to
- * write `verified`/`order_id` deliberately, with a test holding it there ("not one seeded row claims a
- * verified purchase it cannot name an order for"). So the whole seeding surface is built so that no seeded
- * row carries a badge. The only way to a session without a mailbox is `customer.mint_social_session`, and in
- * THIS box the kernel warns at boot that its public key is absent — the door is only safe while social login
- * is off. A seed leaning on that becomes a reason never to turn verification on, and this house has already
- * paid once for a seed that depended on a hole.
- *
- * ⇒ The bench is born with OPEN reviews only. The badge is what a human exercises after a real purchase —
- * truer to demonstrate live than to seed, and, today, the only true version. (Decision of the tech lead,
- * pre-seed wave.) The product gap this reveals is written up in the slice report: there is no honest way to
- * seed a verified review, so no demo can SHOW the seal without somebody buying.
+ * ★ AND THE "VERIFIED" MINORITY HAS A DOOR OF ITS OWN, WHICH IS THE APP'S — NOT A FOURTH VALUE HERE. The seal
+ * is DERIVED by the create face (could the kernel NAME the caller, and does the row point at an order) and is
+ * refused from any body by name; the app's `seed_demo` writes no `verified`/`order_id` either. Until Forge
+ * v0.3.3 that left no honest way to seed the badge. Since then the reviews app attests a purchase itself
+ * (`review_verified_create`): it reads the order and writes the seal only for a delivered order of the named
+ * customer that carries the product. So in a store on the open-form door, the voices marked `earned` skip the
+ * form and go through that action against a delivered order of the history (`seedEarnedReviews`); everything
+ * else stays open and unbadged. The badge is still never this seed's to grant — it picks the order, the app
+ * checks it.
  *
  * ⚠️ AND THERE IS NO DEFAULT FOR A NEW STORE, ON PURPOSE. A store this table does not name is a store somebody
  * added without deciding — and the silent answer would be whichever branch happened to be first.
@@ -936,6 +931,8 @@ async function seedReviews({ stores, command, read, log, post, action }) {
         log('reviews — the open form is back OFF for the tenant, as it was found');
       }
     }
+    // The earned minority does not need the open form: it goes through the app's attestation action.
+    for (const store of shops) await seedEarnedReviews({ store, read, log, action });
   }
 }
 
@@ -1504,7 +1501,7 @@ async function openReviewsFor({ store, read, log, post }) {
   const voices = voicesFor(store.handle);
   let written = 0;
   for (const product of catalogue) {
-    for (const voice of reviewPlanFor(product.handle ?? product.product_id, voices)) {
+    for (const voice of openVoicesOf(reviewPlanFor(product.handle ?? product.product_id, voices))) {
       if (done.has(`${product.product_id}::${voice.author}`)) continue;
       const created = await post(
         '/v1/ext-public/reviews/review',
@@ -1533,7 +1530,7 @@ async function openReviewsFor({ store, read, log, post }) {
   let after = [];
   let thin = [];
   const wanted = new Map(
-    catalogue.map((p) => [p.product_id, reviewPlanFor(p.handle ?? p.product_id, voices).length]),
+    catalogue.map((p) => [p.product_id, openVoicesOf(reviewPlanFor(p.handle ?? p.product_id, voices)).length]),
   );
   for (let attempt = 1; attempt <= 5; attempt += 1) {
     after = (await allSeededReviews(read)).filter((r) => SEEDED_AUTHORS.has(r.author));
@@ -1606,11 +1603,15 @@ async function moderateSeededReviews({ read, log, action }) {
   // moderation screen has something on it whenever anybody opens it. Deciding them here would empty that
   // screen on the first run and there would be nothing to demonstrate — and it would also be the one thing
   // that stops this converging, because the seed would have to write a new pending row every time.
-  const pending = rows.filter((r) => r.status === 'pending' && !HELD_AUTHORS.has(r.author));
+  // ⚠️ NOR ARE THE EARNED ROWS: `seedEarnedReviews` approves its own, and a reject/restore drawn by position
+  // must never land on the one review that carries the seal.
+  const pending = rows.filter(
+    (r) => r.status === 'pending' && !HELD_AUTHORS.has(r.author) && !EARNED_AUTHORS.has(r.author),
+  );
   if (pending.length === 0) {
     const held = rows.filter((r) => HELD_AUTHORS.has(r.author)).length;
     log(
-      `reviews — the queue holds no seeded row to moderate (${rows.length - held} already decided, ` +
+      `reviews — the queue holds no open seeded row to moderate (${rows.length - held} already decided, ` +
         `${held} held on purpose)`,
     );
     return;
@@ -1643,6 +1644,155 @@ async function moderateSeededReviews({ read, log, action }) {
 const ROW_METADATA_KEYS = ['id', 'created_at', 'updated_at'];
 
 /**
+ * ⭐ WHICH ORDER EACH EARNED VOICE IS ATTESTED AGAINST — pure, so the choice can be graded without a box.
+ *
+ * An order can attest a review only when it is a NAMED customer's (a guest order is nobody's), it was
+ * DELIVERED, and it carries the product — the three questions the reviews app asks itself before it writes the
+ * seal (`review_verified_create`). This plan asks the first two from the list row and the third from the
+ * order's lines, read lazily through `linesOf`, so a wall that is satisfied early reads no more orders.
+ *
+ *   · orders are walked by NUMBER, never by the read's order, so a re-run picks the same purchases;
+ *   · one review per purchased line — the app's own uniqueness is (order, product);
+ *   · a different customer per voice of one coffee when the history offers one: two "verified" reviews of
+ *     the same coffee from the same buyer is the tell of a seeded wall;
+ *   · `existing` (earned rows already on the box) is what makes the second run plan nothing.
+ *
+ * A voice no order can attest is returned in `unattested`, never paired with an order that does not carry it.
+ */
+export async function planEarnedReviews({ catalogue, orders, voices, existing, linesOf }) {
+  const done = new Set(existing.map((r) => `${r.product_id}::${r.author}`));
+  const usedPairs = new Set(existing.map((r) => `${r.order_id}::${r.product_id}`));
+  const eligible = orders
+    .filter((o) => o.customer_id && o.status === 'delivered')
+    .sort((a, b) => Number(a.number) - Number(b.number));
+  const productsOf = new Map();
+  const skuProduct = new Map(catalogue.flatMap((p) => (p.skus ?? []).map((k) => [k.id, p.product_id])));
+  const carries = async (order, productId) => {
+    if (!productsOf.has(order.id))
+      productsOf.set(order.id, new Set((await linesOf(order)).map((sku) => skuProduct.get(sku)).filter(Boolean)));
+    return productsOf.get(order.id).has(productId);
+  };
+
+  const assign = [];
+  const unattested = [];
+  const products = [...catalogue].sort((a, b) => String(a.handle).localeCompare(String(b.handle)));
+  for (const product of products) {
+    const plan = voices[product.handle];
+    if (!plan) continue;
+    const customers = new Set(
+      existing.filter((r) => r.product_id === product.product_id).map((r) => r.customer_id).filter(Boolean),
+    );
+    for (const voice of plan.filter((v) => v.earned)) {
+      if (done.has(`${product.product_id}::${voice.author}`)) continue;
+      let fallback = null;
+      let chosen = null;
+      for (const order of eligible) {
+        if (usedPairs.has(`${order.id}::${product.product_id}`)) continue;
+        if (!(await carries(order, product.product_id))) continue;
+        if (!customers.has(order.customer_id)) {
+          chosen = order;
+          break;
+        }
+        fallback ??= order;
+      }
+      chosen ??= fallback;
+      if (!chosen) {
+        unattested.push({ handle: product.handle, author: voice.author });
+        continue;
+      }
+      usedPairs.add(`${chosen.id}::${product.product_id}`);
+      customers.add(chosen.customer_id);
+      assign.push({ product, voice, order: chosen });
+    }
+  }
+  return { assign, unattested };
+}
+
+/** Every delivered order of one store, paged by `offset` (the vocabulary `orders_admin` speaks). */
+async function deliveredOrdersOf(read, store, { pageSize = 100, ceiling = 2_000 } = {}) {
+  const all = [];
+  for (let offset = 0; offset < ceiling; offset += pageSize) {
+    const payload = await read('internal/orders_admin', {
+      store: store.id,
+      tab: 'completed',
+      limit: pageSize,
+      offset,
+    });
+    const batch = payload?.items ?? [];
+    all.push(...batch);
+    if (batch.length < pageSize) break;
+    const total = Number(payload?.total);
+    if (Number.isFinite(total) && all.length >= total) break;
+  }
+  return all;
+}
+
+/**
+ * ⭐ THE EARNED REVIEWS — the minority of the wall that carries the "verified purchase" seal.
+ *
+ * The seal is still not this seed's to grant. Since the reviews app learned to attest a purchase itself
+ * (`review_verified_create`, Forge v0.3.3), there is an honest door for it: the app reads the order through the
+ * kernel and writes `verified` + `order_id` only if the order is the customer's, delivered, and carries the
+ * product. This function only decides WHICH delivered order of the history each earned voice is attested
+ * against (`planEarnedReviews`) and hands the app the sentence; `verified` is never part of the input.
+ *
+ * The rows are born in the merchant's queue state (`pending` with moderation on) and are approved here, because
+ * attesting a purchase and publishing what was said about it are two acts. Only rows this seed wrote and the
+ * app sealed are approved.
+ *
+ * ⚠️ A WALL THE HISTORY CANNOT BACK IS SAID, NOT INVENTED. A coffee no named customer received keeps its open
+ * voices and loses the earned ones, by name, in the log — `bin/verify-seed.mjs` still counts at least six.
+ */
+export async function seedEarnedReviews({ store, read, log, action }) {
+  const catalogue = (await read('products', { store: store.id, limit: 12 }))?.items ?? [];
+  if (catalogue.length === 0) return;
+  const voices = voicesFor(store.handle);
+  const earnedRows = async () =>
+    (await allSeededReviews(read)).filter((r) => EARNED_AUTHORS.has(r.author) && r.verified === true && r.order_id);
+
+  const existing = await earnedRows();
+  const planned = catalogue.flatMap((p) => (voices[p.handle] ?? []).filter((v) => v.earned)).length;
+  let assign = [];
+  let unattested = [];
+  if (existing.length < planned) {
+    const orders = await deliveredOrdersOf(read, store);
+    ({ assign, unattested } = await planEarnedReviews({
+      catalogue,
+      orders,
+      voices,
+      existing,
+      linesOf: async (order) =>
+        ((await read('internal/order_admin', { order_id: order.id }))?.lines ?? []).map((l) => l.sku_id),
+    }));
+  }
+  for (const { product, voice, order } of assign)
+    await action('reviews', 'review_verified_create', {
+      order_id: order.id,
+      customer_id: order.customer_id,
+      product_id: product.product_id,
+      rating: voice.rating,
+      body: voice.body,
+      author: voice.author,
+    });
+
+  const sealed = await earnedRows();
+  const pending = sealed.filter((r) => r.status === 'pending');
+  for (const row of pending) await action('reviews', 'review_approve', { id: row.id });
+
+  if (unattested.length > 0)
+    log(
+      `reviews — ⚠️ ${unattested.length} earned voice(s) of ${store.handle} have no delivered order of a named ` +
+        `customer to attest them, and were NOT written: ${unattested.map((u) => `${u.handle}/${u.author}`).join(', ')}`,
+    );
+  log(
+    assign.length === 0 && pending.length === 0
+      ? `reviews — ${store.handle} already carries its ${sealed.length} verified review(s); nothing written`
+      : `reviews — ${sealed.length - existing.length} verified review(s) attested by the app for ${store.handle} ` +
+          `(${assign.length} asked, ${pending.length} approved, ${sealed.length} in total)`,
+  );
+}
+
+/**
  * ⭐ THE WALL — AND IT IS WRITTEN PER PRODUCT, NOT DRAWN FROM ONE POOL (A47, then s3-14/s7-11).
  *
  * The first version wrote ONE review per product, and the fix for that was a POOL of twelve voices rotated
@@ -1663,6 +1813,9 @@ const ROW_METADATA_KEYS = ['id', 'created_at', 'updated_at'];
  *   · 6..10 reviews per product (the floor asked for is at least six each) — 52 rows over the six
  *     coffees, 8.7 each, which is what the bench measured and what was accepted;
  *   · ratings that VARY, averaging 4.2 — a shop people like, not a shop nobody criticises;
+ *   · two voices per coffee marked `earned` — written through the reviews app's attestation against a delivered
+ *     order of the history instead of the open form, so the wall shows the "verified purchase" seal on a
+ *     minority of its rows (see `seedEarnedReviews`);
  *   · exactly ONE held row per product, never moderated, so the queue is inhabited whenever anybody opens
  *     it and the seed still CONVERGES (a held row is pending after run one and after run five);
  *   · the wall derived from the HANDLE and never from the product's position in the catalogue read.
@@ -1674,13 +1827,13 @@ const ROW_METADATA_KEYS = ['id', 'created_at', 'updated_at'];
 export const COFFEE_REVIEWS = {
   // ── O blend da casa — chocolate ao leite, caramelo, nozes; a única com 250g e 1kg em três moagens ──────
   'forge-alvorada': [
-    { author: 'Marina Ribas', rating: 5, body: 'Chegou rápido e a moagem para filtro veio certinha. O cheiro ao abrir o pacote já entrega o caramelo.' },
+    { author: 'Marina Ribas', rating: 5, body: 'Chegou rápido e a moagem para filtro veio certinha. O cheiro ao abrir o pacote já entrega o caramelo.', earned: true },
     { author: 'Rodrigo Vilela', rating: 5, body: 'É o café que eu deixo na cozinha do escritório. Ninguém reclama e o pacote de 1kg dura duas semanas.' },
     { author: 'Joana Pontes', rating: 4, body: 'Bom no dia a dia, doce sem precisar de açúcar. Tirei uma estrela porque queria uma opção de 500g.' },
     { author: 'Eduardo Naves', rating: 5, body: 'Faço na prensa francesa e fica redondo, sem amargor nenhum. Virou o padrão lá de casa.' },
     { author: 'Tatiane Bicalho', rating: 4, body: 'Comprei em grãos e moo na hora. Chocolate ao leite é exatamente o que se sente.' },
     { author: 'Wagner Leitão', rating: 3, body: 'Cumpre o que promete, mas para o meu gosto podia ter um pouco mais de acidez.' },
-    { author: 'Cláudia Marinho', rating: 5, body: 'Terceiro pedido do 1kg. Sempre com data de torra recente, nunca me veio um lote velho.' },
+    { author: 'Cláudia Marinho', rating: 5, body: 'Terceiro pedido do 1kg. Sempre com data de torra recente, nunca me veio um lote velho.', earned: true },
     { author: 'Sérgio Dantas', rating: 4, body: 'No espresso pede um clique a mais de fino, mas no coado acerta de primeira.' },
     { author: 'Ana Lúcia Ferraz', rating: 3, body: 'Café gostoso, só achei que o pacote de 1kg podia ter um fecho melhor.', hold: true },
   ],
@@ -1690,9 +1843,9 @@ export const COFFEE_REVIEWS = {
     { author: 'Bruno Sales', rating: 5, body: 'O floral aparece mesmo quando a xícara esfria. Não esperava isso de um lavado nessa faixa de preço.' },
     { author: 'Renata Quirino', rating: 5, body: 'Fiz na V60 e a maçã verde ficou nítida do começo ao fim. Um dos melhores microlotes que já pedi aqui.' },
     { author: 'Fernanda Aguiar', rating: 5, body: 'Torra clara de verdade, sem aquele gosto de torrado que estraga microlote bom.' },
-    { author: 'Paulo César Bento', rating: 4, body: 'Muito bom, mas exige atenção: se você errar a temperatura da água ele fecha e some.' },
+    { author: 'Paulo César Bento', rating: 4, body: 'Muito bom, mas exige atenção: se você errar a temperatura da água ele fecha e some.', earned: true },
     { author: 'Letícia Bastos', rating: 4, body: 'Delicado e limpo. Só não é o café que eu tomaria com leite — perde tudo o que ele tem de bom.' },
-    { author: 'Vinícius Rocha', rating: 5, body: '86 pontos honestos. Comprei duas vezes e as duas vieram iguais, o que em microlote é raro.' },
+    { author: 'Vinícius Rocha', rating: 5, body: '86 pontos honestos. Comprei duas vezes e as duas vieram iguais, o que em microlote é raro.', earned: true },
     { author: 'Marcos Aurélio Pena', rating: 3, body: 'Bom, mas para o preço eu esperava um pouco mais de doçura no final da xícara.' },
     { author: 'Priscila Nogueira', rating: 4, body: 'Tomo puro e sem açúcar, e com esse eu consigo passar a manhã inteira sem enjoar.' },
     { author: 'Heloísa Prado', rating: 3, body: 'Chegou no prazo e o café é ótimo, mas o pacote veio amassado dentro da caixa.', hold: true },
@@ -1701,13 +1854,13 @@ export const COFFEE_REVIEWS = {
   // ── Denominação de origem, natural, chocolate 70% e cana — o café de despensa, 250g e 1kg ──────────────
   'forge-cerrado-mineiro': [
     { author: 'Anderson Melo', rating: 4, body: 'O fundo de cana é real e fica na boca. Combina com qualquer coisa, como diz a descrição.' },
-    { author: 'Silvia Andrade', rating: 5, body: 'Peguei o 1kg moído para filtro e rendeu o mês inteiro em casa, com duas pessoas tomando todo dia.' },
+    { author: 'Silvia Andrade', rating: 5, body: 'Peguei o 1kg moído para filtro e rendeu o mês inteiro em casa, com duas pessoas tomando todo dia.', earned: true },
     { author: 'Caio Bertoldo', rating: 4, body: 'Natural bem feito, sem aquele fermentado exagerado. A avelã aparece limpa na xícara.' },
     { author: 'Juliana Tavares', rating: 5, body: 'Meu marido não bebia café sem açúcar e passou a beber esse. Já é motivo suficiente.' },
     { author: 'Otávio Barreto', rating: 4, body: 'Custo-benefício honesto no 1kg. No 250g eu ainda prefiro o blend da casa.' },
     { author: 'Neusa Ribeiro', rating: 3, body: 'Gostei, mas achei o corpo mais leve do que eu esperava de um natural do Cerrado.' },
     { author: 'Diego Amorim', rating: 5, body: 'Uso na moka italiana e não fica adstringente. Poucos cafés dessa faixa aguentam a moka.' },
-    { author: 'Roberta Lins', rating: 5, body: 'Comprei pela denominação de origem e fiquei pela avelã. Já coloquei na assinatura.' },
+    { author: 'Roberta Lins', rating: 5, body: 'Comprei pela denominação de origem e fiquei pela avelã. Já coloquei na assinatura.', earned: true },
     { author: 'Fábio Menezes', rating: 3, body: 'Café bom, mas a etiqueta de moagem veio trocada com a do outro pacote do pedido.', hold: true },
   ],
 
@@ -1715,8 +1868,8 @@ export const COFFEE_REVIEWS = {
   'forge-noturno': [
     { author: 'Thiago Correia', rating: 5, body: 'É o único que não some no leite. Faço cappuccino em casa e finalmente dá para sentir o café.' },
     { author: 'Amanda Feitosa', rating: 4, body: 'No espresso curto sai com crema bonita. Para coado achei pesado demais, mas não é para isso.' },
-    { author: 'Rogério Pinto', rating: 5, body: 'Comprei para a máquina do bar e virou padrão da casa. Amargor limpo, sem gosto de queimado.' },
-    { author: 'Michele Duarte', rating: 4, body: 'As especiarias aparecem no fim. Meu filho levou o pacote embora no primeiro fim de semana.' },
+    { author: 'Rogério Pinto', rating: 5, body: 'Comprei para a máquina do bar e virou padrão da casa. Amargor limpo, sem gosto de queimado.', earned: true },
+    { author: 'Michele Duarte', rating: 4, body: 'As especiarias aparecem no fim. Meu filho levou o pacote embora no primeiro fim de semana.', earned: true },
     { author: 'Gilberto Nunes', rating: 5, body: 'Torra escura sem gosto de cinza é difícil de achar por aqui. Esse acerta a mão.' },
     { author: 'Karina Sobral', rating: 2, body: 'Para o meu gosto ficou amargo demais mesmo com leite. Voltei para o blend da casa.' },
     { author: 'Alexandre Reis', rating: 5, body: 'Melaço mesmo, não é força de expressão. Faço na moka com um dedo de leite e vira sobremesa.' },
@@ -1728,8 +1881,8 @@ export const COFFEE_REVIEWS = {
   'forge-descafeinado': [
     { author: 'Cristina Aires', rating: 4, body: 'Descafeinado que continua sendo café. Tomo às dez da noite e durmo do mesmo jeito.' },
     { author: 'Leandro Bispo', rating: 5, body: 'Sem gosto químico nenhum. O Swiss Water faz diferença e dá para perceber na primeira xícara.' },
-    { author: 'Verônica Sampaio', rating: 4, body: 'Minha mãe não pode cafeína e voltou a tomar café por causa desse. Biscoito é a nota exata.' },
-    { author: 'Marcelo Tinoco', rating: 5, body: 'Comprei achando que seria fraco e é encorpado. Pedi de novo na semana seguinte.' },
+    { author: 'Verônica Sampaio', rating: 4, body: 'Minha mãe não pode cafeína e voltou a tomar café por causa desse. Biscoito é a nota exata.', earned: true },
+    { author: 'Marcelo Tinoco', rating: 5, body: 'Comprei achando que seria fraco e é encorpado. Pedi de novo na semana seguinte.', earned: true },
     { author: 'Sônia Bragança', rating: 3, body: 'Bom, mas ainda prefiro o comum. Fica um pouco mais seco no final da xícara.' },
     { author: 'Hugo Peixoto', rating: 4, body: 'Grávida em casa, esse resolveu o problema do cheiro de café de manhã sem cortar o ritual.' },
     { author: 'Elaine Motta', rating: 5, body: 'Uso na prensa e não perde corpo. Servi para visita e ninguém percebeu que era descafeinado.' },
@@ -1739,10 +1892,10 @@ export const COFFEE_REVIEWS = {
   // ── Dona Cida, Sítio Boa Vista, honey, 88 SCA, lote numerado e só em grãos ─────────────────────────────
   'forge-edicao-do-produtor': [
     { author: 'Isabela Fontes', rating: 5, body: 'Jasmim de verdade no aroma. Guardei a etiqueta do lote numerado, é bonita demais para jogar fora.' },
-    { author: 'Ricardo Salgado', rating: 5, body: 'Honey bem seco, doçura de rapadura sem enjoar. Vale o preço uma vez por mês, sem culpa.' },
+    { author: 'Ricardo Salgado', rating: 5, body: 'Honey bem seco, doçura de rapadura sem enjoar. Vale o preço uma vez por mês, sem culpa.', earned: true },
     { author: 'Patrícia Lemos', rating: 4, body: 'Excelente, mas só vem em grãos — quem não tem moedor em casa fica de fora dessa.' },
     { author: 'Gustavo Aranha', rating: 5, body: 'Fiz em Chemex para quatro pessoas e as quatro perguntaram o nome do café. Os 88 pontos se sentem.' },
-    { author: 'Simone Vidal', rating: 5, body: 'Comprei pela história da Dona Cida e voltei pelo pêssego. As duas coisas se sustentam.' },
+    { author: 'Simone Vidal', rating: 5, body: 'Comprei pela história da Dona Cida e voltei pelo pêssego. As duas coisas se sustentam.', earned: true },
     { author: 'Frederico Alencar', rating: 4, body: 'Muito bom, mas some rápido: 250g de um café assim dura uma semana e olhe lá.' },
     { author: 'Larissa Fontoura', rating: 3, body: 'Ótimo café, porém acabou antes de eu conseguir repetir o pedido. Avisem quando o lote voltar.' },
     { author: 'Márcio Teixeira', rating: 4, body: 'Café excepcional. Só faltou a página dizer quantos pacotes ainda existem do lote.', hold: true },
@@ -1764,6 +1917,14 @@ export const SEEDED_AUTHORS = new Set(REVIEW_VOICES.map((v) => v.author));
 /** The rows this seed writes and then deliberately leaves in the queue — now ONE PER COFFEE, six different
  *  people saying six different things (s7-11). */
 export const HELD_AUTHORS = new Set(REVIEW_VOICES.filter((v) => v.hold).map((v) => v.author));
+
+/** The voices that carry the "verified purchase" seal — two per coffee, the minority of each wall, and each
+ *  one a sentence that talks about having bought. They are never written through the open form: the reviews
+ *  app attests them against a real order (`seedEarnedReviews`). */
+export const EARNED_AUTHORS = new Set(REVIEW_VOICES.filter((v) => v.earned).map((v) => v.author));
+
+/** What the open form writes for one product: its plan minus the earned voices. */
+export const openVoicesOf = (plan) => plan.filter((v) => !v.earned);
 
 /**
  * ⛔ WHOSE VOICES THESE ARE — and there is no default, exactly like `REVIEW_DOORS` above.

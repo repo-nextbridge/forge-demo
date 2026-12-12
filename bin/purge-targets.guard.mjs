@@ -108,6 +108,23 @@ export function purgeGaps(layers, { declared = [], forkDirs = [], hasRoute = () 
     }
   }
 
+  // ★ THE ADMIN BUSTS TOO, SYNCHRONOUSLY, after its own writes (`storefrontBaseUrls()` in the admin, a list since
+  // v0.3.4) — the head start over the relay. A list of one there means an edit reaches the café and the totem
+  // only when the kernel's relay gets to it. The FIRST entry is also the front the admin asks for slots, so it
+  // stays the reference vitrine.
+  const adminValue = last('admin', VAR);
+  if (adminValue !== undefined) {
+    const targets = targetsOf(defaultOf(adminValue));
+    for (const svc of fronts) {
+      const want = `http://${svc}:${last(svc, 'PORT') ?? 3000}`;
+      if (!targets.includes(want))
+        gaps.push(`the admin's ${VAR}=${defaultOf(adminValue)} misses ${want} — an edit there reaches \`${svc}\` only through the relay`);
+    }
+    const first = targetsOf(defaultOf(kernelValue))[0];
+    if (targets[0] !== first)
+      gaps.push(`the admin's first ${VAR} target is ${targets[0]}, not ${first} — the admin asks its first front for slots`);
+  }
+
   for (const host of targetsOf(defaultOf(kernelValue)).map((t) => /^https?:\/\/([a-z0-9_-]+)/.exec(t)?.[1])) {
     if (!host || !services.includes(host)) continue;
     if (last(host, 'FORGE_REVALIDATE_SECRET') !== '${FORGE_REVALIDATE_SECRET:-}')
@@ -187,6 +204,19 @@ test('control: a target naming no service, a target without the secret, a fork w
   assert.match(purgeGaps(L(kernel('http://a:3000,http://gone:3000'), front('a'))).join('\n'), /gone:3000 names no service/);
   assert.match(purgeGaps(L(kernel('http://a:3000'), front('a', { secret: false }))).join('\n'), /without FORGE_REVALIDATE_SECRET/);
   assert.match(purgeGaps(L(kernel('http://a:3000'), front('a')), { forkDirs: ['a'], hasRoute: () => false }).join('\n'), /ships no POST/);
+});
+
+const admin = (list) => ['services:', '  admin:', '    environment:', `      ${VAR}: ${list}`].join('\n');
+
+test('control: ★ an admin that busts only the reference vitrine is red, naming the front it misses', () => {
+  const gaps = purgeGaps(L(kernel('http://a:3000,http://b:3000'), front('a'), front('b'), admin('http://a:3000')));
+  assert.equal(gaps.length, 1, gaps.join('\n'));
+  assert.match(gaps[0], /admin's .* misses http:\/\/b:3000/);
+  assert.deepEqual(purgeGaps(L(kernel('http://a:3000,http://b:3000'), front('a'), front('b'), admin('http://a:3000,http://b:3000'))), []);
+  assert.match(
+    purgeGaps(L(kernel('http://a:3000,http://b:3000'), front('a'), front('b'), admin('http://b:3000,http://a:3000'))).join('\n'),
+    /first .* target is http:\/\/b:3000/,
+  );
 });
 
 test('control: an env file that shadows the default with a shorter list is red', () => {

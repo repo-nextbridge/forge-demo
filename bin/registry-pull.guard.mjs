@@ -93,7 +93,7 @@ function scratch({ adminRef = ADMIN_REF, adminOrigin = 'release', access = { [AR
     mkdirSync(join(dir, d), { recursive: true });
   for (const f of ['deploy.sh', 'images-from-lock.sh', 'require-node.sh', 'remote-box.sh', 'lock-gate.sh'])
     cpSync(join(ROOT, 'bin', f), join(dir, 'bin', f));
-  for (const f of ['compose.yml', 'compose.override.yml', 'caddy/Caddyfile', 'bin/verify-composition.sh']) writeFileSync(join(dir, f), '# probe\n');
+  for (const f of ['compose.yml', 'compose.override.yml', 'caddy/Caddyfile', 'bin/verify-composition.sh', 'bin/backup-box.sh']) writeFileSync(join(dir, f), '# probe\n');
   // The box's accessor, as the box would source it after delivery: no GHCR token (anonymous public pulls).
   writeFileSync(join(dir, 'env-source.sh'), "optional_secret() { printf ''; }\n");
   writeFileSync(
