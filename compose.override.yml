@@ -219,6 +219,12 @@ services:
   admin:
     environment:
       FORGE_ADMIN_SIBLINGS: ${FORGE_ADMIN_SIBLINGS:-}
+      # ★ THE ADMIN'S OWN BUST REACHES EVERY FRONT TOO. After a write the admin purges synchronously, ahead of
+      # the kernel's relay; `compose.yml` names the reference vitrine alone, so an edit reached the café and the
+      # totem only when the relay got there. Same list and same variable as the kernel above (v0.3.4's admin
+      # takes a list; its FIRST entry is the front it asks for slots, so the reference vitrine stays first).
+      # `bin/purge-targets.guard.mjs` holds it.
+      FORGE_STOREFRONT_URL: ${FORGE_STOREFRONT_URL:-http://storefront:3000,http://storefront-coffee:3000,http://totem:3000}
 
   # ★ THE EDGE PUBLISHES ONE MORE PORT, AND THAT IS THE WHOLE ROUTING CHANGE.
   #
