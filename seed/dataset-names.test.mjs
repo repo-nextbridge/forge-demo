@@ -18,6 +18,15 @@
 // is allowed to touch none of them, so their fingerprint is pinned below as measured on the dataset BEFORE the
 // rename. A change that moves one of them must be a decision, and this test is where it gets made.
 //
+// ★ NO TWO PRODUCTS SHARE A TITLE. Five identical cards for one searched name cannot be told apart.
+// Where the rename alone cannot tell a family apart, the shop chose the names itself
+// (`dataset-names.approved.json → titles`, kept verbatim by the rename) and this test holds them.
+//
+// ★ THE DUPLICATE LISTINGS ARE GONE, BY DECISION. The source carried some products two or three times under
+// handles that differ by a numeric suffix. `dataset-names.approved.json → remove` names the ones this shop
+// dropped; the fingerprint is the measured one minus exactly those, and the photo manifest (what a cold box
+// downloads and what the photo version hashes) indexes exactly the products the catalogue sells.
+//
 // ★ THE OUTLET SELLS DATASET PRODUCTS (`seed/outlet.mjs`: "Same handles, SAME SKU CODES"). It is born first
 // and the massive seed converges a SKU only when its code matches, so an outlet still carrying the old codes
 // would be born with the old names and never repaired. Its titles and codes are held to the dataset's.
@@ -35,6 +44,8 @@ import { fileURLToPath } from 'node:url';
 const SEED = dirname(fileURLToPath(import.meta.url));
 const { products } = JSON.parse(readFileSync(join(SEED, 'dataset', 'catalog.json'), 'utf8'));
 const outlet = JSON.parse(readFileSync(join(SEED, 'outlet.json'), 'utf8'));
+const manifest = JSON.parse(readFileSync(join(SEED, 'dataset', 'assets', 'catalog', 'catalog-manifest.json'), 'utf8'));
+const approved = JSON.parse(readFileSync(join(SEED, 'dataset-names.approved.json'), 'utf8'));
 
 export const MAX_TITLE = 40;
 const REF_SHAPE = /^[A-Z]{3}\d{4}$/;
@@ -43,11 +54,12 @@ const AXIS = /^[A-Z0-9]+$/;
 
 /**
  * Handles, photo keys and EANs, in catalogue order — measured on the dataset before the rename (2 790
- * products, 44 427 SKUs). Typed on purpose: deriving it from the file would agree with whatever the file says.
+ * products, 44 427 SKUs) with the dropped duplicate listings left out (2 741 products, 44 061 SKUs). Typed on
+ * purpose: deriving it from the file would agree with whatever the file says.
  */
-const IDENTITY_FINGERPRINT = '38ea29ac9f6e4dc755d42abbb1c0eeaab06f9e06061890ea84ff80a235a43ef3';
-const PRODUCTS = 2790;
-const SKUS = 44427;
+const IDENTITY_FINGERPRINT = 'ea4d662e4c697104934498806eb672f56def5d86ef5af83961f15d4d24648b09';
+const PRODUCTS = 2741;
+const SKUS = 44061;
 
 const clone = (value) => JSON.parse(JSON.stringify(value));
 const keys = (media) => (media ?? []).map((m) => m.provider_key);
@@ -135,12 +147,53 @@ function outletProblems(outletProducts, list) {
   return problems;
 }
 
+/** Titles shared by more than one product (case and spacing ignored), and approved titles the catalogue lost. */
+export function sharedTitleProblems(list, decision) {
+  const problems = [];
+  const by = new Map();
+  for (const p of list) {
+    const key = p.title.toLowerCase().replace(/\s+/g, ' ').trim();
+    by.set(key, [...(by.get(key) ?? []), p.handle]);
+  }
+  for (const [title, handles] of by) if (handles.length > 1) problems.push(`"${title}" is the title of ${handles.join(', ')}`);
+  const byHandle = new Map(list.map((p) => [p.handle, p]));
+  for (const [handle, title] of Object.entries(decision.titles ?? {})) {
+    const p = byHandle.get(handle);
+    if (!p) problems.push(`${handle}: has an approved title and is not in the catalogue`);
+    else if (p.title !== title) problems.push(`${handle}: titled "${p.title}", the shop approved "${title}"`);
+  }
+  return problems;
+}
+
+/** A dropped listing still in the catalogue, the manifest off the catalogue, or a handle both dropped and named. */
+export function droppedListingProblems(list, photoIndex, decision) {
+  const problems = [];
+  const sold = new Set(list.map((p) => p.handle));
+  const indexed = new Set(Object.keys(photoIndex.products ?? {}));
+  for (const h of decision.remove) {
+    if (sold.has(h)) problems.push(`${h}: dropped, but the catalogue still sells it`);
+    if (h in (decision.titles ?? {})) problems.push(`${h}: dropped and given a title at once`);
+  }
+  for (const h of indexed) if (!sold.has(h)) problems.push(`manifest ${h}: indexes photos of a product the catalogue does not sell`);
+  for (const h of sold) if (!indexed.has(h)) problems.push(`manifest: no photo entry for ${h}`);
+  return problems;
+}
+
 // ── over the real data ──────────────────────────────────────────────────────────────────────────────────
 
 test('handles, photo keys and EANs are the ones measured before the rename', () => {
   assert.equal(products.length, PRODUCTS);
   assert.equal(products.reduce((n, p) => n + p.skus.length, 0), SKUS);
   assert.equal(identityFingerprint(products), IDENTITY_FINGERPRINT);
+});
+
+test('no two products share a title, and every approved title is the one the catalogue carries', () => {
+  assert.deepEqual(sharedTitleProblems(products, approved), []);
+});
+
+test('the dropped duplicate listings are out of the catalogue and of the photo manifest', () => {
+  assert.equal(approved.remove.length, 49);
+  assert.deepEqual(droppedListingProblems(products, manifest, approved), []);
 });
 
 test(`every title is non-empty and at most ${MAX_TITLE} characters`, () => {
@@ -175,6 +228,28 @@ test('the fingerprint moves when a handle, a photo key or an EAN moves', () => {
     breakIt(copy);
     assert.notEqual(identityFingerprint(copy), identityFingerprint(products.slice(0, 20)));
   }
+});
+
+test('a dropped listing left in the catalogue, an orphan manifest entry and a dropped-and-named handle are named', () => {
+  const kept = products.slice(0, 3);
+  const index = { products: Object.fromEntries(kept.map((p) => [p.handle, {}])) };
+  const decision = { remove: ['gone-listing'], titles: {} };
+  assert.deepEqual(droppedListingProblems(kept, index, decision), []);
+  const stillSold = [...kept, { ...kept[0], handle: 'gone-listing' }];
+  index.products['gone-listing'] = {};
+  assert.match(droppedListingProblems(stillSold, index, decision).join('\n'), /gone-listing: dropped, but the catalogue still sells it/);
+  delete index.products['gone-listing'];
+  index.products['orphan-photos'] = {};
+  assert.match(droppedListingProblems(kept, index, decision).join('\n'), /manifest orphan-photos: indexes photos/);
+  assert.match(droppedListingProblems(kept, index, { remove: [kept[1].handle], titles: { [kept[1].handle]: 'X' } }).join('\n'), /dropped and given a title at once/);
+});
+
+test('a shared title and an approved title the catalogue lost are named', () => {
+  const two = clone(products.slice(0, 2));
+  assert.deepEqual(sharedTitleProblems(two, { titles: { [two[0].handle]: two[0].title } }), []);
+  two[1].title = `  ${two[0].title.toUpperCase()} `;
+  assert.match(sharedTitleProblems(two, { titles: {} }).join('\n'), new RegExp(`is the title of ${two[0].handle}, ${two[1].handle}`));
+  assert.match(sharedTitleProblems(two, { titles: { [two[0].handle]: 'Another Name' } }).join('\n'), /the shop approved "Another Name"/);
 });
 
 test('a title over the limit is named', () => {
