@@ -1409,6 +1409,40 @@ like an empty bucket.
 If a pull cannot complete, the seed **refuses**: *"Refusing to seed a partial dataset"*, naming what is
 missing. It does not fill a catalogue with broken images.
 
+#### ★ The dataset's names, refs and SKU codes are a Brazilian shop's
+
+The catalogue was converted from an English marketplace feed, and its names used to be the feed's: titles up
+to 107 characters and SKU codes up to 113, built from the whole handle (`ADIDAS_GOLF_BRAIDED_STRETCH_BELT-MARINHO`).
+They now follow the same pattern as the platform's reference dataset:
+
+| field | pattern | example |
+|---|---|---|
+| `title` | product type in Portuguese + brand + model (+ up to two attributes), **at most 40 characters** | `Cinto Trançado adidas Golf` |
+| `skus[].ref` | **one per product**, shared by every SKU: three capitals of the type + four digits, unique in the dataset | `CIN0001` |
+| `skus[].code` | ref + colour (three capitals, always first) + the other axes; a single-SKU product is coded by its ref alone | `CIN0001-MAR`, `BCK0501-39`, `BON0002` |
+
+Every text that quoted an old title (image `alt`, `meta_title`, `meta_description`, descriptions, promotion
+labels) quotes the new one. **The handle, the EAN and every photo key did not move**: the handle is every
+public URL of the shop and the folder of the published photo tree, so the photo version is unchanged and no
+photograph was re-published. The rewrite was done at curation time with the platform's store-name tool, run
+from a throwaway export; no tool lives in this repository, only the data.
+
+`seed/dataset-names.test.mjs` holds the rule: titles ≤ 40, one well-formed ref per product, codes built on
+it and unique, and a pinned fingerprint of handles, photo keys and EANs, so moving any of them is a red, not
+a side effect.
+
+⚠️ **`seed/outlet.json` moves with the dataset.** Its products ARE dataset products, with the same handles,
+SKU codes and EANs. The outlet is born first, and the massive seed converges a SKU only when its code
+matches, so an outlet left on the old codes would be born with the old names and never repaired. The same
+test holds the outlet's titles, codes, refs and EANs to the dataset's. The café and the counter
+(`seed/catalog.json`, `seed/totem.json`) are this box's own coffee catalogue, outside the dataset: their names
+are already short Portuguese ones and their SKUs carry no code (the kernel generates one), so the shoe shop's
+type + brand + model pattern does not apply to them.
+
+⚠️ **A box that already exists does not pick the new names up on a re-seed.** The seed finds a product by
+handle and a SKU by code; a product that is already there keeps its title, and a SKU whose code changed is
+skipped. Only a clean birth shows the names, refs and codes above.
+
 #### ⛔ …and the box refuses to seed from a dataset that is not the one its images were built with
 
 **The birth of 2026-09-03.** `FORGE_SEED_DATASET_HOST_DIR` pointed at a worktree **166 commits behind** the
