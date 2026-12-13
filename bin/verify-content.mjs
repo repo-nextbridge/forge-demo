@@ -189,7 +189,7 @@ const list = (xs, n = 6) => `${xs.slice(0, n).join(', ')}${xs.length > n ? `, �
  *
  * `box` is what `gather` collected:
  *   carriesDataset, stores [{id,handle}], published {handle: ProductDoc[]}, categories {id: {path,icon_media,…}},
- *   reviews [{product_id}], simulator (extension_config row | null), installed [{extension_id,scopes}],
+ *   reviews [{product_id}], pairs [{product_id,paired_product_id}], simulator (extension_config row | null), installed [{extension_id,scopes}],
  *   customFields [{key,source,facetable}], facets {path: {total, custom_fields}}, composition {handle: rows},
  *   pages [{store_id,slug,title,published}], promotions [{name}]
  */
@@ -261,6 +261,31 @@ export const CHECKS = [
       const pairs = [...new Set((ds.showcase.pairs ?? []).flatMap((p) => [p.base, p.paired]))];
       const unpublished = pairs.filter((h) => !have.has(h));
       out.push({ ok: pairs.length > 0 && unpublished.length === 0, label: 'every curated buy-together handle is published', detail: unpublished.length ? `not published: ${list(unpublished)}` : `${pairs.length} handle(s)` });
+      // ★ AND THE PAIRS THEMSELVES — the recommendations app's own `pairing` rows, read by id. A published handle
+      // proves the catalogue; only a row proves the curation was APPLIED, and this line is the net that goes red
+      // the day nothing reads `showcase.json` any more (an app whose seed brings its own example). Directional:
+      // base → paired, as the app stores it and the PDP of the base shows it.
+      const byId = new Map(Object.values(box.published).flat().map((p) => [p.product_id, p]));
+      const onBox = new Set(box.pairs.map((r) => `${byId.get(r.product_id)?.handle} → ${byId.get(r.paired_product_id)?.handle}`));
+      const curatedPairs = (ds.showcase.pairs ?? []).map((p) => `${p.base} → ${p.paired}`);
+      const absentPairs = curatedPairs.filter((k) => !onBox.has(k));
+      out.push({ ok: curatedPairs.length > 0 && absentPairs.length === 0, label: 'every curated buy-together pair is on the box (the recommendations app holds it)', detail: curatedPairs.length === 0 ? 'the dataset curates NO pair' : absentPairs.length ? `MISSING ${list(absentPairs, absentPairs.length)} · the app holds ${box.pairs.length} pair row(s)` : `${curatedPairs.length} curated pair(s) among ${box.pairs.length} row(s)` });
+      // The RULES half — a floor, not the generator: each rule of `pairing.rules` has at least one pair on the box
+      // whose base its `when` matches and whose partner its `with` matches. An example that pairs products at
+      // random does not satisfy a rule by accident across every rule at once. A hand-made base is never given a
+      // drawn partner (the app's rule), and the hand-made pairs happen to obey the rules — so they are left out
+      // here, or they would hold this line green with every drawn pair gone.
+      const handmadeBases = new Set((ds.showcase.pairs ?? []).map((p) => p.base));
+      const drawn = box.pairs.filter((r) => !handmadeBases.has(byId.get(r.product_id)?.handle));
+      const rules = ds.showcase.pairing?.rules ?? [];
+      const obeyed = (rule) => {
+        const when = new RegExp(rule.when);
+        const withRe = new RegExp(rule.with);
+        const paths = (p) => (p?.categories ?? []).map((c) => c.path);
+        return drawn.some((r) => paths(byId.get(r.product_id)).some((x) => when.test(x)) && paths(byId.get(r.paired_product_id)).some((x) => withRe.test(x)));
+      };
+      const silentRules = rules.filter((rule) => !obeyed(rule)).map((rule) => `${rule.when} ⇒ ${rule.with}`);
+      if (rules.length > 0) out.push({ ok: silentRules.length === 0, label: 'every pairing rule drew pairs on the box', detail: silentRules.length ? `no pair on the box obeys: ${list(silentRules)}` : `${rules.length} rule(s)` });
       const bare = mine.filter((p) => p.media.length === 0).map((p) => p.handle);
       out.push({ ok: mine.length > 0 && bare.length === 0, label: 'no published product reaches the window without a photo', detail: bare.length ? `${bare.length} without media: ${list(bare)}` : `${mine.length} product(s)` });
       const declared = new Map(ds.catalog.products.map((p) => [p.handle, p.skus.find((s) => s.is_default)?.code]));
@@ -454,7 +479,7 @@ export async function gather(ds, door, { tenant, carriesDataset }) {
   const rows = (p) => (Array.isArray(p) ? p : (p?.items ?? []));
   const store$ = field('stores');
   const stores = rows(await door.internal('stores')).map((s) => ({ id: store$(s, 'id'), handle: store$(s, 'handle') }));
-  const box = { tenant, carriesDataset, stores, published: {}, categories: {}, reviews: [], simulator: null, installed: [], customFields: [], facets: {}, composition: {}, pages: [], promotions: [] };
+  const box = { tenant, carriesDataset, stores, published: {}, categories: {}, reviews: [], pairs: [], simulator: null, installed: [], customFields: [], facets: {}, composition: {}, pages: [], promotions: [] };
 
   const product$ = field('products');
   const pages = async (read, params, pageSize = 100) => {
@@ -492,6 +517,12 @@ export async function gather(ds, door, { tenant, carriesDataset }) {
     box.categories[id] = { path: cat$(c, 'path'), icon_media: cat$(c, 'icon_media') };
   }
   box.reviews = (await pages((q) => door.internal('extension_records', { extension: 'reviews', model: 'review', ...q }), {}, 1000)).map((r) => ({ product_id: field('extension_records')(r, 'product_id') }));
+  // The recommendations app's pairs, through the SAME neutral read as the reviews above (any app's declared
+  // model; a model it does not declare answers an empty page, which the check then reads as "no pair").
+  box.pairs = (await pages((q) => door.internal('extension_records', { extension: 'recommendations', model: 'pairing', ...q }), {}, 1000)).map((r) => {
+    const r$ = field('extension_records');
+    return { product_id: r$(r, 'product_id'), paired_product_id: r$(r, 'paired_product_id') };
+  });
   box.simulator = await door.internal('extension_config', { extension: 'payment-reference' });
   box.installed = rows(await door.internal('installed_extensions')).map((i) => ({ extension_id: field('installed_extensions')(i, 'extension_id'), scopes: field('installed_extensions')(i, 'scopes') }));
   box.customFields = rows(await door.internal('custom_field_definitions', { owner_entity: 'product' })).map((d) => {
