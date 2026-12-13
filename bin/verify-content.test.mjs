@@ -103,6 +103,20 @@ function bornBox(ds = DS, { idleShelf = true } = {}) {
       const d = forgeDocs.find((p) => p.handle === h);
       return d ? [{ id: `rev_${h}`, created_at: '2026-10-07T00:00:00Z', product_id: d.product_id, rating: 5, body: 'ok', author: 'A', verified: true, status: 'approved' }] : [];
     }),
+    // The recommendations app's `pairing` rows, as its seed leaves them: every hand-made pair of the dataset,
+    // plus ONE pair per rule of `pairing.rules`, drawn here from the published shelf (base matching `when`,
+    // partner matching `with`) — enough to hold the rule half without re-implementing the app's generator.
+    pairs: [
+      ...(ds.showcase.pairs ?? []).map((p) => [p.base, p.paired, p.position]),
+      ...(ds.showcase.pairing?.rules ?? []).map((r) => {
+        const base = forgeDocs.find((d) => new RegExp(r.when).test(d.categories[0].path));
+        const partner = forgeDocs.find((d) => new RegExp(r.with).test(d.categories[0].path));
+        return [base.handle, partner.handle, 1];
+      }),
+    ].map(([b, q, position], i) => {
+      const id = (h) => forgeDocs.find((d) => d.handle === h)?.product_id ?? `prod_unpublished_${h}`;
+      return { id: `pair_${i}`, created_at: '2026-10-07T00:00:00Z', product_id: id(b), paired_product_id: id(q), paired_handle: q, position };
+    }),
     simulator: { card_rules: JSON.stringify(ds.storefront.payment_simulator.card_rules), card_default_outcome: ds.storefront.payment_simulator.card_default_outcome, pix_mode: 'manual' },
     installed: [{ installation_id: 'ins_1', extension_id: 'demo-data', status: 'active', scopes: [...SEEDER_SCOPES] }],
     customFields: ds.customFields.map((f, i) => ({ id: `cfd_${i}`, owner_entity: 'product', key: f.key, type: f.type, required: false, options: [], facetable: Boolean(f.facetable), source: 'app:demo-data', status: 'active', label: f.key, pii: null })),
@@ -128,7 +142,11 @@ function doorOver(box, { drop } = {}) {
     internal: async (name, q = {}) => {
       if (name === 'stores') return strip('stores', box.stores.map((s) => ({ ...s, name: s.handle })));
       if (name === 'extension_composition') return strip('extension_composition', box.composition[q.store] ?? []);
-      if (name === 'extension_records') return page(strip('extension_records', q.extension === 'reviews' ? box.reviews : []), q);
+      if (name === 'extension_records') {
+        // The real read answers an EMPTY page for a model the app does not declare — never a 404 — so the fake does.
+        const rows = q.extension === 'reviews' && q.model === 'review' ? box.reviews : q.extension === 'recommendations' && q.model === 'pairing' ? box.pairs : [];
+        return page(strip('extension_records', rows), q);
+      }
       if (name === 'extension_config') return q.extension === 'payment-reference' ? box.simulator : null;
       if (name === 'installed_extensions') return strip('installed_extensions', box.installed);
       if (name === 'custom_field_definitions') return strip('custom_field_definitions', box.customFields);
@@ -287,6 +305,44 @@ test('SABOTAGE 3 · demo-coherence.e2e — one published product lost its photo'
   box.published[`sto_${OWNER}`][0].media = [];
   const r = await onlyRed(box, DS, 'demo-coherence.e2e');
   assert.match(JSON.stringify(r.lines), /1 without media/);
+});
+
+test('SABOTAGE 3b · demo-coherence.e2e — the recommendations app holds NO pair (the curation lost its reader)', async () => {
+  const box = bornBox();
+  box.pairs = [];
+  const r = await onlyRed(box, DS, 'demo-coherence.e2e');
+  const lines = JSON.stringify(r.lines);
+  assert.match(lines, /every curated buy-together pair is on the box/);
+  for (const p of DS.showcase.pairs) assert.ok(lines.includes(`${p.base} → ${p.paired}`), `the red does not name ${p.base} → ${p.paired}`);
+  assert.match(lines, /no pair on the box obeys/);
+});
+
+test('SABOTAGE 3c · demo-coherence.e2e — ONE curated pair is missing, and it is named', async () => {
+  const box = bornBox();
+  const [gone] = DS.showcase.pairs.slice(-1);
+  box.pairs = box.pairs.filter((r) => r.paired_handle !== gone.paired);
+  const r = await onlyRed(box, DS, 'demo-coherence.e2e');
+  const bad = r.lines.filter((l) => !l.ok);
+  assert.equal(bad.length, 1, JSON.stringify(bad));
+  assert.match(bad[0].detail, new RegExp(`MISSING .*${gone.base} → ${gone.paired}`));
+});
+
+test('SABOTAGE 3d · demo-coherence.e2e — a pair pointed the other way is not the curated pair', async () => {
+  const box = bornBox();
+  const p = DS.showcase.pairs[0];
+  const row = box.pairs.find((r) => r.paired_handle === p.paired);
+  [row.product_id, row.paired_product_id] = [row.paired_product_id, row.product_id];
+  const r = await onlyRed(box, DS, 'demo-coherence.e2e');
+  assert.match(JSON.stringify(r.lines), new RegExp(`${p.base} → ${p.paired}`));
+});
+
+test('SABOTAGE 3e · demo-coherence.e2e — the pairs the RULES draw are gone, the hand-made ones stayed', async () => {
+  const box = bornBox();
+  box.pairs = box.pairs.slice(0, DS.showcase.pairs.length);
+  const r = await onlyRed(box, DS, 'demo-coherence.e2e');
+  const bad = r.lines.filter((l) => !l.ok);
+  assert.equal(bad.length, 1, JSON.stringify(bad));
+  for (const rule of DS.showcase.pairing.rules) assert.ok(bad[0].detail.includes(rule.when), bad[0].detail);
 });
 
 test('SABOTAGE 4 · demo-facets.e2e — a listing that lost an axis', async () => {
