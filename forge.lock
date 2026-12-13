@@ -70,12 +70,12 @@
     "source": "seed/dataset",
     "id": "demo",
     "catalog": {
-      "version": "66df8036723bb085",
-      "totalBytes": 38061668
+      "version": "d9949418acb39f5b",
+      "totalBytes": 38076935
     },
     "photos": {
-      "version": "aab2da5e26257d14",
-      "totalBytes": 3571411315
+      "version": "c4f443f061b72b87",
+      "totalBytes": 3570382213
     }
   },
   "offerable": false,
