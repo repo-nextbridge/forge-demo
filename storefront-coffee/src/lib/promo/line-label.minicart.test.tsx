@@ -23,7 +23,7 @@ const LINE = {
   qty: 1,
   unit_amount: 20_000,
   line_total: 17_000,
-  title: 'adidas Golf Hydrophobic 2.0 Tour Hat',
+  title: 'Boné adidas Golf Hydrophobic 2.0',
 };
 
 /** The staging cart: one boné, one automatic ITEM promotion, plus an ORDER-class coupon that keeps its own

@@ -77,7 +77,7 @@
   },
   {
     "name": "PROMO-05-GIFT-SHINE-SPONGE",
-    "label": "Brinde: Florsheim Shine Sponge",
+    "label": "Brinde: Esponja Florsheim Shine",
     "benefit": {
       "kind": "gift",
       "items": [
@@ -116,7 +116,7 @@
   },
   {
     "name": "PROMO-07A-NB840-20",
-    "label": "20% off New Balance 840v5",
+    "label": "20% off Tênis Corrida New Balance 840v5",
     "product": "womens-new-balance-840v5",
     "benefit": {
       "kind": "percentage",
@@ -159,7 +159,7 @@
   },
   {
     "name": "PROMO-08-PIX-BELT",
-    "label": "15% no Pix — FARM Rio Metal Chain Belt",
+    "label": "15% no Pix — Cinto FARM Rio Metal",
     "product": "farm-rio-metal-chain-belt",
     "benefit": {
       "kind": "percentage",
