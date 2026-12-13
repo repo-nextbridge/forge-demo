@@ -1423,13 +1423,25 @@ They now follow the same pattern as the platform's reference dataset:
 
 Every text that quoted an old title (image `alt`, `meta_title`, `meta_description`, descriptions, promotion
 labels) quotes the new one. **The handle, the EAN and every photo key did not move**: the handle is every
-public URL of the shop and the folder of the published photo tree, so the photo version is unchanged and no
-photograph was re-published. The rewrite was done at curation time with the platform's store-name tool, run
-from a throwaway export; no tool lives in this repository, only the data.
+public URL of the shop and the folder of the published photo tree. The rewrite was done at curation time with
+the platform's store-name tool (`--keep-handles`), run from a throwaway export; no tool lives in this
+repository, only the data.
 
-`seed/dataset-names.test.mjs` holds the rule: titles ≤ 40, one well-formed ref per product, codes built on
-it and unique, and a pinned fingerprint of handles, photo keys and EANs, so moving any of them is a red, not
-a side effect.
+★ **No two products share a title.** Five identical cards for one searched name cannot be told
+apart. The tool tells a family apart by age range, sub-model words and, last, gender; colour is a
+SKU, never a title. Where that still left products alike, the shop chose the names itself:
+`seed/dataset-names.approved.json → titles` (121 products), kept verbatim by the tool (`--keep-title`).
+
+★ **The duplicate listings are gone.** The source feed carried some products two or three times under handles
+that differ by a numeric suffix; `seed/dataset-names.approved.json → remove` names the 49 this shop dropped,
+together with their photo-manifest entries (the release's own check refuses a manifest entry the catalogue
+does not sell). The catalogue is **2 741 products**, and since the manifest is what the photo version hashes,
+that version moved with it (same photographs, fewer folders) and the photo tree is published once more.
+
+`seed/dataset-names.test.mjs` holds the rule: titles ≤ 40 and unique, the approved titles as approved, one
+well-formed ref per product, codes built on it and unique, the dropped listings out of the catalogue and the
+manifest, and a pinned fingerprint of handles, photo keys and EANs, so moving any of them is a red, not a side
+effect.
 
 ⚠️ **`seed/outlet.json` moves with the dataset.** Its products ARE dataset products, with the same handles,
 SKU codes and EANs. The outlet is born first, and the massive seed converges a SKU only when its code
@@ -1441,7 +1453,8 @@ type + brand + model pattern does not apply to them.
 
 ⚠️ **A box that already exists does not pick the new names up on a re-seed.** The seed finds a product by
 handle and a SKU by code; a product that is already there keeps its title, and a SKU whose code changed is
-skipped. Only a clean birth shows the names, refs and codes above.
+skipped, and a dropped listing is never deleted from a box that already sells it. Only a clean birth shows
+the names, refs and codes above, without the duplicates.
 
 #### ⛔ …and the box refuses to seed from a dataset that is not the one its images were built with
 
