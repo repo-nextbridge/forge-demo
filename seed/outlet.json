@@ -893,14 +893,14 @@
   "products": [
     {
       "handle": "mens-nike-air-zoom-pegasus-42-road-running",
-      "title": "Tênis Corrida Nike Air Zoom Pegasus 42",
+      "title": "Tênis Corrida Nike Air Zoom Pegasus Road",
       "brand": "nike",
       "category": "tenis.corrida",
       "shelf": "quase-de-graca",
       "amount": 27990,
       "compare_at_amount": 90990,
       "stock": 18,
-      "description": "Criado para desempenho leve, sensação de respirabilidade e conforto duradouro, o Tênis Corrida Nike Air Zoom Pegasus 42 é a adição perfeita à sua coleção de calçados. Feito com cabedal em mesh",
+      "description": "Criado para desempenho leve, sensação de respirabilidade e conforto duradouro, o Tênis Corrida Nike Air Zoom Pegasus Road é a adição perfeita à sua coleção de calçados. Feito com cabedal em mesh",
       "options": [
         {
           "name": "Tamanho",
@@ -1021,8 +1021,8 @@
           "body": "Material: Mesh · Solado: Borracha · Fechamento: Cadarço · Peso: 295 g (por pé)"
         }
       ],
-      "meta_title": "Tênis Corrida Nike Air Zoom Pegasus 42 — Corrida | Loja Demo",
-      "meta_description": "Tênis Corrida Nike Air Zoom Pegasus 42 — Corrida. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Tênis Corrida Nike Air Zoom Pegasus Road — Corrida | Loja Demo",
+      "meta_description": "Tênis Corrida Nike Air Zoom Pegasus Road — Corrida. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "mens-nike-air-zoom-pegasus-42-road-running-cover.jpg",
         "mens-nike-air-zoom-pegasus-42-road-running-gallery-2.jpg",
@@ -1032,7 +1032,7 @@
     },
     {
       "handle": "mens-adidas-supernova-rise-3-running-shoes",
-      "title": "Tênis Corrida adidas Supernova",
+      "title": "Tênis Corrida adidas Supernova Masculino",
       "brand": "adidas",
       "category": "tenis.corrida",
       "shelf": "quase-de-graca",
@@ -1136,8 +1136,8 @@
           "body": "Material: Mesh · Solado: Borracha · Fechamento: Cadarço · Amortecimento: Alto"
         }
       ],
-      "meta_title": "Tênis Corrida adidas Supernova — Corrida | Loja Demo",
-      "meta_description": "Tênis Corrida adidas Supernova — Corrida. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Tênis Corrida adidas Supernova Masculino — Corrida | Loja Demo",
+      "meta_description": "Tênis Corrida adidas Supernova Masculino — Corrida. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "mens-adidas-supernova-rise-3-running-shoes-cover.jpg",
         "mens-adidas-supernova-rise-3-running-shoes-gallery-2.jpg",
@@ -1284,7 +1284,7 @@
     },
     {
       "handle": "mens-new-balance-fresh-foam-x-880-v15-gore-tex",
-      "title": "Tênis Corrida New Balance Fresh Foam X",
+      "title": "Tênis New Fresh Foam X 880 v15 Masculino",
       "brand": "new-balance",
       "category": "tenis.corrida",
       "shelf": "quase-de-graca",
@@ -1411,8 +1411,8 @@
           "body": "Material: Mesh · Solado: Borracha · Fechamento: Cadarço · Impermeável"
         }
       ],
-      "meta_title": "Tênis Corrida New Balance Fresh Foam X — Corrida | Loja Demo",
-      "meta_description": "Tênis Corrida New Balance Fresh Foam X — Corrida. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Tênis New Fresh Foam X 880 v15 Masculino — Corrida | Loja Demo",
+      "meta_description": "Tênis New Fresh Foam X 880 v15 Masculino — Corrida. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "mens-new-balance-fresh-foam-x-880-v15-gore-tex-cover.jpg",
         "mens-new-balance-fresh-foam-x-880-v15-gore-tex-gallery-2.jpg",
@@ -1513,7 +1513,7 @@
     },
     {
       "handle": "mens-keen-wander-trail-running-shoes",
-      "title": "Tênis Trilha KEEN Wander",
+      "title": "Tênis Trilha KEEN Wander Trail Masculino",
       "brand": "keen",
       "category": "tenis.trilha",
       "shelf": "acabando",
@@ -1649,8 +1649,8 @@
           "body": "Material: Mesh · Solado: Borracha · Amortecimento: Alto"
         }
       ],
-      "meta_title": "Tênis Trilha KEEN Wander — Trilha | Loja Demo",
-      "meta_description": "Tênis Trilha KEEN Wander — Trilha. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Tênis Trilha KEEN Wander Trail Masculino — Trilha | Loja Demo",
+      "meta_description": "Tênis Trilha KEEN Wander Trail Masculino — Trilha. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "mens-keen-wander-trail-running-shoes-cover.jpg",
         "mens-keen-wander-trail-running-shoes-gallery-2.jpg",
@@ -2147,7 +2147,7 @@
     },
     {
       "handle": "mens-airwalk-work-airwalk-camino-int-met-mens-ct-eh",
-      "title": "Botina Airwalk Camino",
+      "title": "Botina Airwalk Camino Masculino",
       "brand": "airwalk-work",
       "category": "botas.trabalho",
       "shelf": "acabando",
@@ -2272,8 +2272,8 @@
           "body": "Material: Couro · Solado: Borracha · Impermeável"
         }
       ],
-      "meta_title": "Botina Airwalk Camino — Trabalho | Loja Demo",
-      "meta_description": "Botina Airwalk Camino — Trabalho. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Botina Airwalk Camino Masculino — Trabalho | Loja Demo",
+      "meta_description": "Botina Airwalk Camino Masculino — Trabalho. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "mens-airwalk-work-airwalk-camino-int-met-mens-ct-eh-cover.jpg"
       ]
@@ -2351,14 +2351,14 @@
     },
     {
       "handle": "mens-ariat-spitfire-all-terrain-waterproof",
-      "title": "Bota Chukka Ariat Spitfire Impermeável",
+      "title": "Bota Chukka Ariat Spitfire All Terrain",
       "brand": "ariat",
       "category": "botas.chukka",
       "shelf": "acabando",
       "amount": 37990,
       "compare_at_amount": 89000,
       "stock": 3,
-      "description": "Emane charme e estilo usando as clássicas botas western Bota Chukka Ariat Spitfire Impermeável. O calçado com cadarço apresenta cabedal em couro e forro em mesh respirável para conforto o dia todo",
+      "description": "Emane charme e estilo usando as clássicas botas western Bota Chukka Ariat Spitfire All Terrain. O calçado com cadarço apresenta cabedal em couro e forro em mesh respirável para conforto o dia todo",
       "options": [
         {
           "name": "Tamanho",
@@ -2454,8 +2454,8 @@
           "body": "Material: Couro · Solado: Borracha · Fechamento: Cadarço · Impermeável"
         }
       ],
-      "meta_title": "Bota Chukka Ariat Spitfire Impermeável — Chukka | Loja Demo",
-      "meta_description": "Bota Chukka Ariat Spitfire Impermeável — Chukka. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Bota Chukka Ariat Spitfire All Terrain — Chukka | Loja Demo",
+      "meta_description": "Bota Chukka Ariat Spitfire All Terrain — Chukka. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "mens-ariat-spitfire-all-terrain-waterproof-cover.jpg"
       ]
@@ -4165,7 +4165,7 @@
     },
     {
       "handle": "aetrex-speed-orthotic",
-      "title": "Palmilha Aetrex Speed",
+      "title": "Palmilha Aetrex Speed Masculino",
       "brand": "aetrex",
       "category": "acessorios.palmilhas",
       "shelf": "acabando",
@@ -4303,8 +4303,8 @@
           "body": "Material: Mesh · Solado: Poliuretano · Peso: 57 g (por pé)"
         }
       ],
-      "meta_title": "Palmilha Aetrex Speed — Palmilhas | Loja Demo",
-      "meta_description": "Palmilha Aetrex Speed — Palmilhas. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Palmilha Aetrex Speed Masculino — Palmilhas | Loja Demo",
+      "meta_description": "Palmilha Aetrex Speed Masculino — Palmilhas. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "aetrex-speed-orthotic-cover.jpg"
       ]
@@ -4702,7 +4702,7 @@
     },
     {
       "handle": "nike-kids-cosmic-runner-se-2-infant-toddler",
-      "title": "Tênis Corrida Infantil Nike Cosmic",
+      "title": "Tênis Bebê Nike Cosmic Runner SE 2",
       "brand": "nike-kids",
       "category": "tenis.corrida",
       "shelf": "outlet-kids",
@@ -4816,8 +4816,8 @@
           "body": "Material: Mesh · Solado: Borracha · Fechamento: Velcro"
         }
       ],
-      "meta_title": "Tênis Corrida Infantil Nike Cosmic — Corrida | Loja Demo",
-      "meta_description": "Tênis Corrida Infantil Nike Cosmic — Corrida. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Tênis Bebê Nike Cosmic Runner SE 2 — Corrida | Loja Demo",
+      "meta_description": "Tênis Bebê Nike Cosmic Runner SE 2 — Corrida. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "nike-kids-cosmic-runner-se-2-infant-toddler-cover.jpg"
       ]
@@ -4977,7 +4977,7 @@
     },
     {
       "handle": "nike-kids-team-hustle-d-12-se-little-kid",
-      "title": "Tênis Treino Infantil Nike Team Hustle D",
+      "title": "Tênis Treino Infantil Nike Team SE",
       "brand": "nike-kids",
       "category": "tenis.treino",
       "shelf": "outlet-kids",
@@ -5102,8 +5102,8 @@
           "body": "Material: Mesh · Solado: Borracha · Fechamento: Velcro"
         }
       ],
-      "meta_title": "Tênis Treino Infantil Nike Team Hustle D — Treino | Loja Demo",
-      "meta_description": "Tênis Treino Infantil Nike Team Hustle D — Treino. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Tênis Treino Infantil Nike Team SE — Treino | Loja Demo",
+      "meta_description": "Tênis Treino Infantil Nike Team SE — Treino. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "nike-kids-team-hustle-d-12-se-little-kid-cover.jpg"
       ]
@@ -5575,7 +5575,7 @@
     },
     {
       "handle": "florsheim-kids-reveal-cap-toe-ox-jr-toddler-little-kid-big-kid",
-      "title": "Sapato Social Infantil Florsheim Reveal",
+      "title": "Sapato Infantil Florsheim Reveal Toe Ox",
       "brand": "florsheim-kids",
       "category": "sapatos.social",
       "shelf": "outlet-kids",
@@ -5641,8 +5641,8 @@
           "body": "Material: Couro · Solado: Poliuretano · Fechamento: Cadarço · Peso: 227 g (por pé)"
         }
       ],
-      "meta_title": "Sapato Social Infantil Florsheim Reveal — Social | Loja Demo",
-      "meta_description": "Sapato Social Infantil Florsheim Reveal — Social. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Sapato Infantil Florsheim Reveal Toe Ox — Social | Loja Demo",
+      "meta_description": "Sapato Infantil Florsheim Reveal Toe Ox — Social. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "florsheim-kids-reveal-cap-toe-ox-jr-toddler-little-kid-big-kid-cover.jpg"
       ]

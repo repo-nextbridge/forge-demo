@@ -18,6 +18,10 @@
 // is allowed to touch none of them, so their fingerprint is pinned below as measured on the dataset BEFORE the
 // rename. A change that moves one of them must be a decision, and this test is where it gets made.
 //
+// ★ NO TWO PRODUCTS SHARE A TITLE. Five identical cards for one searched name cannot be told apart.
+// Where the rename alone cannot tell a family apart, the shop chose the names itself
+// (`dataset-names.approved.json → titles`, kept verbatim by the rename) and this test holds them.
+//
 // ★ THE DUPLICATE LISTINGS ARE GONE, BY DECISION. The source carried some products two or three times under
 // handles that differ by a numeric suffix. `dataset-names.approved.json → remove` names the ones this shop
 // dropped; the fingerprint is the measured one minus exactly those, and the photo manifest (what a cold box
@@ -50,12 +54,12 @@ const AXIS = /^[A-Z0-9]+$/;
 
 /**
  * Handles, photo keys and EANs, in catalogue order — measured on the dataset before the rename (2 790
- * products, 44 427 SKUs) with the dropped duplicate listings left out (2 742 products, 44 069 SKUs). Typed on
+ * products, 44 427 SKUs) with the dropped duplicate listings left out (2 741 products, 44 061 SKUs). Typed on
  * purpose: deriving it from the file would agree with whatever the file says.
  */
-const IDENTITY_FINGERPRINT = '54adc5b495db42384dd7695df78a2e67d5ee8c35dbfab11d2a2cdead805f6ebe';
-const PRODUCTS = 2742;
-const SKUS = 44069;
+const IDENTITY_FINGERPRINT = 'ea4d662e4c697104934498806eb672f56def5d86ef5af83961f15d4d24648b09';
+const PRODUCTS = 2741;
+const SKUS = 44061;
 
 const clone = (value) => JSON.parse(JSON.stringify(value));
 const keys = (media) => (media ?? []).map((m) => m.provider_key);
@@ -143,6 +147,24 @@ function outletProblems(outletProducts, list) {
   return problems;
 }
 
+/** Titles shared by more than one product (case and spacing ignored), and approved titles the catalogue lost. */
+export function sharedTitleProblems(list, decision) {
+  const problems = [];
+  const by = new Map();
+  for (const p of list) {
+    const key = p.title.toLowerCase().replace(/\s+/g, ' ').trim();
+    by.set(key, [...(by.get(key) ?? []), p.handle]);
+  }
+  for (const [title, handles] of by) if (handles.length > 1) problems.push(`"${title}" is the title of ${handles.join(', ')}`);
+  const byHandle = new Map(list.map((p) => [p.handle, p]));
+  for (const [handle, title] of Object.entries(decision.titles ?? {})) {
+    const p = byHandle.get(handle);
+    if (!p) problems.push(`${handle}: has an approved title and is not in the catalogue`);
+    else if (p.title !== title) problems.push(`${handle}: titled "${p.title}", the shop approved "${title}"`);
+  }
+  return problems;
+}
+
 /** A dropped listing still in the catalogue, the manifest off the catalogue, or a handle both dropped and named. */
 export function droppedListingProblems(list, photoIndex, decision) {
   const problems = [];
@@ -165,8 +187,12 @@ test('handles, photo keys and EANs are the ones measured before the rename', () 
   assert.equal(identityFingerprint(products), IDENTITY_FINGERPRINT);
 });
 
+test('no two products share a title, and every approved title is the one the catalogue carries', () => {
+  assert.deepEqual(sharedTitleProblems(products, approved), []);
+});
+
 test('the dropped duplicate listings are out of the catalogue and of the photo manifest', () => {
-  assert.equal(approved.remove.length, 48);
+  assert.equal(approved.remove.length, 49);
   assert.deepEqual(droppedListingProblems(products, manifest, approved), []);
 });
 
@@ -216,6 +242,14 @@ test('a dropped listing left in the catalogue, an orphan manifest entry and a dr
   index.products['orphan-photos'] = {};
   assert.match(droppedListingProblems(kept, index, decision).join('\n'), /manifest orphan-photos: indexes photos/);
   assert.match(droppedListingProblems(kept, index, { remove: [kept[1].handle], titles: { [kept[1].handle]: 'X' } }).join('\n'), /dropped and given a title at once/);
+});
+
+test('a shared title and an approved title the catalogue lost are named', () => {
+  const two = clone(products.slice(0, 2));
+  assert.deepEqual(sharedTitleProblems(two, { titles: { [two[0].handle]: two[0].title } }), []);
+  two[1].title = `  ${two[0].title.toUpperCase()} `;
+  assert.match(sharedTitleProblems(two, { titles: {} }).join('\n'), new RegExp(`is the title of ${two[0].handle}, ${two[1].handle}`));
+  assert.match(sharedTitleProblems(two, { titles: { [two[0].handle]: 'Another Name' } }).join('\n'), /the shop approved "Another Name"/);
 });
 
 test('a title over the limit is named', () => {
