@@ -4,9 +4,9 @@
   "name": "Loja Demo (calcados, PT-BR)",
   "baseUrl": "https://media.forgecommerce.pro/demo-catalog",
   "catalog": {
-    "version": "d9c80972bfe27162",
+    "version": "66df8036723bb085",
     "count": 26,
-    "totalBytes": 38367337,
+    "totalBytes": 38061668,
     "files": [
       "assets/banners/banner-bota.jpg",
       "assets/banners/banner-grande-jordan-M.jpg",
@@ -37,9 +37,9 @@
     ]
   },
   "photos": {
-    "version": "9aa8af0d782b82ec",
-    "count": 18582,
-    "totalBytes": 3627725256
+    "version": "aab2da5e26257d14",
+    "count": 18331,
+    "totalBytes": 3571411315
   },
-  "generatedAt": "2026-12-13T17:52:27.542Z"
+  "generatedAt": "2026-12-13T21:03:38.510Z"
 }
