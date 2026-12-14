@@ -133,6 +133,21 @@ jobs:
           (cd totem && npm ci --no-audit --no-fund)
           node bin/link-instance-apps.mjs totem
 
+      # ⛔ WHAT A FRESH RUNNER LACKS AND THREE GUARDS NEED. Strict, a rule that cannot run is a red, and these say
+      # so by name: `bin/backup-box.guard.mjs` needs a `restic` binary (its restic half), the stale-mount repair
+      # guard needs `busybox:1` (real containers, real bind mounts) and the trusted-peer edge rule needs `caddy:2`
+      # (it never pulls by itself). A laptop had all three, so the 11 rules ran there and were NOT CHECKED here.
+      - name: The tools the proof needs that a runner lacks
+        run: |
+          # restic: the version and sha256 the product pins (infra/backup/install-restic.sh), the binary the box runs.
+          v=0.20.0; sha=0ccd9fa7885074a24603b051e01bf9bd8b5e45d6a1791e9d9887e9e9372107f7
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/restic.bz2" "https://github.com/restic/restic/releases/download/v$v/restic_${v}_linux_amd64.bz2"
+          echo "$sha  $RUNNER_TEMP/restic.bz2" | sha256sum -c --quiet -
+          bunzip2 -c "$RUNNER_TEMP/restic.bz2" > "$RUNNER_TEMP/restic" && chmod 0755 "$RUNNER_TEMP/restic"
+          sudo mv "$RUNNER_TEMP/restic" /usr/local/bin/restic && restic version
+          docker pull -q busybox:1
+          docker pull -q caddy:2
+
       - name: The strict proof against the pinned release
         env:
           FORGE_OVEN_IMAGE: ${{ steps.oven.outputs.ref }}
