@@ -120,10 +120,18 @@ jobs:
       # that could not read one manifest. Strict, a rule that cannot run is a red, so: both forks installed
       # (their suites), the release's oven as the release tree, and no bench override. A red publishes nothing.
       # `bin/bake-strict.guard.mjs` holds this step here and ahead of the bake.
+      #
+      # ⛔ AND THE APPS EACH FORK COMPILES ARE LINKED HERE, the same gesture `bin/bake.sh` makes before each build.
+      # Both forks compile `apps/demo-setup`, whose `node_modules/` is gitignored and written only by
+      # `bin/link-instance-apps.mjs`. Without it, on a fresh runner, `bin/fork-typecheck.guard.mjs` cannot resolve
+      # `react` or the kit from the app and the proof is red; on a laptop it stayed green on links an earlier run
+      # had left behind, so the gap showed only here.
       - name: Install the forks
         run: |
           (cd storefront-coffee && npm ci --no-audit --no-fund)
+          node bin/link-instance-apps.mjs storefront-coffee
           (cd totem && npm ci --no-audit --no-fund)
+          node bin/link-instance-apps.mjs totem
 
       - name: The strict proof against the pinned release
         env:
