@@ -47,3 +47,17 @@ test('★ with what it needs to grade everything: both forks installed, the oven
   assert.match(strict, /FORGE_OVEN_IMAGE:\s*\$\{\{\s*steps\.oven\.outputs\.ref\s*\}\}/, 'the release tree is not handed over');
   assert.match(strict, /env -u FORGE_MONOREPO /, 'a bench override could stand in for the release tree');
 });
+
+// ⛔ A FRESH RUNNER HAS NO `apps/*/node_modules`. Both forks compile `apps/demo-setup`, and only
+// `bin/link-instance-apps.mjs` writes its `node_modules/`; `bin/bake.sh` calls it, but AFTER this proof. A laptop
+// kept links from earlier runs, so the fork typecheck was green there and red on every bake of the runner.
+test('★★ and each fork\'s instance apps are linked after its install and before the proof', () => {
+  const all = steps();
+  const before = all.slice(0, strictIndex() + 1).join('\n');
+  for (const fork of ['storefront-coffee', 'totem']) {
+    const install = before.indexOf(`cd ${fork} && npm ci`);
+    const link = before.indexOf(`node bin/link-instance-apps.mjs ${fork}`);
+    assert.ok(link >= 0, `${fork}: its instance apps are not linked before the strict proof — the fork typecheck cannot resolve them on a fresh runner`);
+    assert.ok(install >= 0 && install < link, `${fork}: the link runs before the fork is installed — it links from an empty node_modules`);
+  }
+});
