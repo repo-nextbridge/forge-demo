@@ -61,3 +61,14 @@ test('★★ and each fork\'s instance apps are linked after its install and bef
     assert.ok(install >= 0 && install < link, `${fork}: the link runs before the fork is installed — it links from an empty node_modules`);
   }
 });
+
+// ⛔ A FRESH RUNNER HAS NO `restic`, NO `busybox:1` AND NO `caddy:2`, and three guards need them to run at all.
+// Strict, a rule that cannot run is a red: every bake of the runner stopped at NOT CHECKED 11 while a laptop
+// that had all three graded everything.
+test('★★ and what three guards need (restic, busybox:1, caddy:2) is put on the runner before the proof', () => {
+  const before = steps().slice(0, strictIndex()).join('\n');
+  assert.match(before, /restic_\$\{v\}_linux_amd64\.bz2[\s\S]*sha256sum -c[\s\S]*\/usr\/local\/bin\/restic/, 'no restic before the strict proof — bin/backup-box.guard.mjs is NOT CHECKED');
+  assert.match(before, /docker pull[^\n]*\bbusybox:1\b/, 'no busybox:1 before the strict proof — the stale-mount repair guard is NOT CHECKED');
+  assert.match(before, /docker pull[^\n]*\bcaddy:2\b/, 'no caddy:2 before the strict proof — the trusted-peer edge rule is NOT CHECKED');
+});
+
