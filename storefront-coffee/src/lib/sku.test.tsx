@@ -133,10 +133,12 @@ test("the PRODUCT's own media always WINS over the star — the default only fil
 /**
  * ★★ P3A-8 — NO STAR AND NO PRODUCT MEDIA USED TO MEAN AN EMPTY TILE, on a product that HAS photos.
  *
- * Measured on Staging: "adidas Adizero Evolution SL Exo Suede" drew a blank image box in the PDP's "Você
- * também pode gostar", among neighbours that had loaded. It carries no product-level image and nobody
- * starred a SKU, so this function answered `[]` and every caller degraded to the placeholder — the
- * behaviour this file used to pin as "exactly as today".
+ * Measured on Staging: "adidas Adizero Evolution SL Exo Suede" (handle
+ * `mens-adidas-adizero-evolution-sl-exo-suede`, titled "Tênis Corrida adidas Adizero Camurça" since the
+ * dataset took store names) drew a blank image box in the PDP's "Você também pode gostar", among neighbours
+ * that had loaded. It carries no product-level image and nobody starred a SKU, so this function answered
+ * `[]` and every caller degraded to the placeholder — the behaviour this file used to pin as "exactly as
+ * today".
  *
  * ⚠️ WHAT "NEVER A RANDOM VARIANT" WAS PROTECTING, AND WHY THIS IS NOT THAT. The rule PRE-S7-DEFAULT-SKU
  * removed was `skus[0]`, which is `order by id` — an arbitrary photo that could change between deploys for

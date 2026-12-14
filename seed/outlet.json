@@ -893,14 +893,14 @@
   "products": [
     {
       "handle": "mens-nike-air-zoom-pegasus-42-road-running",
-      "title": "Nike Air Zoom Pegasus 42 Road Running",
+      "title": "Tênis Corrida Nike Air Zoom Pegasus Road",
       "brand": "nike",
       "category": "tenis.corrida",
       "shelf": "quase-de-graca",
       "amount": 27990,
       "compare_at_amount": 90990,
       "stock": 18,
-      "description": "Criado para desempenho leve, sensação de respirabilidade e conforto duradouro, o Nike Air Zoom Pegasus 42 Road Running é a adição perfeita à sua coleção de calçados. Feito com cabedal em mesh",
+      "description": "Criado para desempenho leve, sensação de respirabilidade e conforto duradouro, o Tênis Corrida Nike Air Zoom Pegasus Road é a adição perfeita à sua coleção de calçados. Feito com cabedal em mesh",
       "options": [
         {
           "name": "Tamanho",
@@ -918,7 +918,8 @@
       ],
       "skus": [
         {
-          "code": "MENS_NIKE_AIR_ZOOM_PEGASUS_42_ROAD_RUNNING-39",
+          "code": "TCO0905-39",
+          "ref": "TCO0905",
           "ean": "7890000108874",
           "option_values": [
             {
@@ -928,7 +929,8 @@
           ]
         },
         {
-          "code": "MENS_NIKE_AIR_ZOOM_PEGASUS_42_ROAD_RUNNING-40",
+          "code": "TCO0905-40",
+          "ref": "TCO0905",
           "ean": "7890000108881",
           "option_values": [
             {
@@ -938,7 +940,8 @@
           ]
         },
         {
-          "code": "MENS_NIKE_AIR_ZOOM_PEGASUS_42_ROAD_RUNNING-41",
+          "code": "TCO0905-41",
+          "ref": "TCO0905",
           "ean": "7890000108898",
           "option_values": [
             {
@@ -948,7 +951,8 @@
           ]
         },
         {
-          "code": "MENS_NIKE_AIR_ZOOM_PEGASUS_42_ROAD_RUNNING-42",
+          "code": "TCO0905-42",
+          "ref": "TCO0905",
           "ean": "7890000108904",
           "option_values": [
             {
@@ -958,7 +962,8 @@
           ]
         },
         {
-          "code": "MENS_NIKE_AIR_ZOOM_PEGASUS_42_ROAD_RUNNING-43",
+          "code": "TCO0905-43",
+          "ref": "TCO0905",
           "ean": "7890000108911",
           "option_values": [
             {
@@ -968,7 +973,8 @@
           ]
         },
         {
-          "code": "MENS_NIKE_AIR_ZOOM_PEGASUS_42_ROAD_RUNNING-44",
+          "code": "TCO0905-44",
+          "ref": "TCO0905",
           "ean": "7890000108928",
           "option_values": [
             {
@@ -978,7 +984,8 @@
           ]
         },
         {
-          "code": "MENS_NIKE_AIR_ZOOM_PEGASUS_42_ROAD_RUNNING-45",
+          "code": "TCO0905-45",
+          "ref": "TCO0905",
           "ean": "7890000108935",
           "option_values": [
             {
@@ -988,7 +995,8 @@
           ]
         },
         {
-          "code": "MENS_NIKE_AIR_ZOOM_PEGASUS_42_ROAD_RUNNING-46",
+          "code": "TCO0905-46",
+          "ref": "TCO0905",
           "ean": "7890000108942",
           "option_values": [
             {
@@ -1013,8 +1021,8 @@
           "body": "Material: Mesh · Solado: Borracha · Fechamento: Cadarço · Peso: 295 g (por pé)"
         }
       ],
-      "meta_title": "Nike Air Zoom Pegasus 42 Road Running — Corrida | Loja Demo",
-      "meta_description": "Nike Air Zoom Pegasus 42 Road Running — Corrida. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Tênis Corrida Nike Air Zoom Pegasus Road — Corrida | Loja Demo",
+      "meta_description": "Tênis Corrida Nike Air Zoom Pegasus Road — Corrida. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "mens-nike-air-zoom-pegasus-42-road-running-cover.jpg",
         "mens-nike-air-zoom-pegasus-42-road-running-gallery-2.jpg",
@@ -1024,7 +1032,7 @@
     },
     {
       "handle": "mens-adidas-supernova-rise-3-running-shoes",
-      "title": "adidas Supernova Rise 3 Running Shoes",
+      "title": "Tênis Corrida adidas Supernova Masculino",
       "brand": "adidas",
       "category": "tenis.corrida",
       "shelf": "quase-de-graca",
@@ -1047,7 +1055,8 @@
       ],
       "skus": [
         {
-          "code": "MENS_ADIDAS_SUPERNOVA_RISE_3_RUNNING_SHOES-39",
+          "code": "TCO0446-39",
+          "ref": "TCO0446",
           "ean": "7890000034227",
           "option_values": [
             {
@@ -1057,7 +1066,8 @@
           ]
         },
         {
-          "code": "MENS_ADIDAS_SUPERNOVA_RISE_3_RUNNING_SHOES-40",
+          "code": "TCO0446-40",
+          "ref": "TCO0446",
           "ean": "7890000034234",
           "option_values": [
             {
@@ -1067,7 +1077,8 @@
           ]
         },
         {
-          "code": "MENS_ADIDAS_SUPERNOVA_RISE_3_RUNNING_SHOES-41",
+          "code": "TCO0446-41",
+          "ref": "TCO0446",
           "ean": "7890000034241",
           "option_values": [
             {
@@ -1077,7 +1088,8 @@
           ]
         },
         {
-          "code": "MENS_ADIDAS_SUPERNOVA_RISE_3_RUNNING_SHOES-42",
+          "code": "TCO0446-42",
+          "ref": "TCO0446",
           "ean": "7890000034258",
           "option_values": [
             {
@@ -1087,7 +1099,8 @@
           ]
         },
         {
-          "code": "MENS_ADIDAS_SUPERNOVA_RISE_3_RUNNING_SHOES-43",
+          "code": "TCO0446-43",
+          "ref": "TCO0446",
           "ean": "7890000034265",
           "option_values": [
             {
@@ -1097,7 +1110,8 @@
           ]
         },
         {
-          "code": "MENS_ADIDAS_SUPERNOVA_RISE_3_RUNNING_SHOES-44",
+          "code": "TCO0446-44",
+          "ref": "TCO0446",
           "ean": "7890000034272",
           "option_values": [
             {
@@ -1122,8 +1136,8 @@
           "body": "Material: Mesh · Solado: Borracha · Fechamento: Cadarço · Amortecimento: Alto"
         }
       ],
-      "meta_title": "adidas Supernova Rise 3 Running Shoes — Corrida | Loja Demo",
-      "meta_description": "adidas Supernova Rise 3 Running Shoes — Corrida. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Tênis Corrida adidas Supernova Masculino — Corrida | Loja Demo",
+      "meta_description": "Tênis Corrida adidas Supernova Masculino — Corrida. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "mens-adidas-supernova-rise-3-running-shoes-cover.jpg",
         "mens-adidas-supernova-rise-3-running-shoes-gallery-2.jpg",
@@ -1133,7 +1147,7 @@
     },
     {
       "handle": "mens-asics-gel-nimbus-28-atc",
-      "title": "ASICS Gel-Nimbus 28 ATC",
+      "title": "Tênis Corrida ASICS Gel-Nimbus 28 ATC",
       "brand": "asics",
       "category": "tenis.corrida",
       "shelf": "quase-de-graca",
@@ -1158,7 +1172,8 @@
       ],
       "skus": [
         {
-          "code": "MENS_ASICS_GEL_NIMBUS_28_ATC-39",
+          "code": "TCO0475-39",
+          "ref": "TCO0475",
           "ean": "7890000039499",
           "option_values": [
             {
@@ -1168,7 +1183,8 @@
           ]
         },
         {
-          "code": "MENS_ASICS_GEL_NIMBUS_28_ATC-40",
+          "code": "TCO0475-40",
+          "ref": "TCO0475",
           "ean": "7890000039505",
           "option_values": [
             {
@@ -1178,7 +1194,8 @@
           ]
         },
         {
-          "code": "MENS_ASICS_GEL_NIMBUS_28_ATC-41",
+          "code": "TCO0475-41",
+          "ref": "TCO0475",
           "ean": "7890000039512",
           "option_values": [
             {
@@ -1188,7 +1205,8 @@
           ]
         },
         {
-          "code": "MENS_ASICS_GEL_NIMBUS_28_ATC-42",
+          "code": "TCO0475-42",
+          "ref": "TCO0475",
           "ean": "7890000039529",
           "option_values": [
             {
@@ -1198,7 +1216,8 @@
           ]
         },
         {
-          "code": "MENS_ASICS_GEL_NIMBUS_28_ATC-43",
+          "code": "TCO0475-43",
+          "ref": "TCO0475",
           "ean": "7890000039536",
           "option_values": [
             {
@@ -1208,7 +1227,8 @@
           ]
         },
         {
-          "code": "MENS_ASICS_GEL_NIMBUS_28_ATC-44",
+          "code": "TCO0475-44",
+          "ref": "TCO0475",
           "ean": "7890000039543",
           "option_values": [
             {
@@ -1218,7 +1238,8 @@
           ]
         },
         {
-          "code": "MENS_ASICS_GEL_NIMBUS_28_ATC-45",
+          "code": "TCO0475-45",
+          "ref": "TCO0475",
           "ean": "7890000039550",
           "option_values": [
             {
@@ -1228,7 +1249,8 @@
           ]
         },
         {
-          "code": "MENS_ASICS_GEL_NIMBUS_28_ATC-46",
+          "code": "TCO0475-46",
+          "ref": "TCO0475",
           "ean": "7890000039567",
           "option_values": [
             {
@@ -1251,8 +1273,8 @@
           "body": "Material: Mesh · Fechamento: Cadarço"
         }
       ],
-      "meta_title": "ASICS Gel-Nimbus 28 ATC — Corrida | Loja Demo",
-      "meta_description": "ASICS Gel-Nimbus 28 ATC — Corrida. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Tênis Corrida ASICS Gel-Nimbus 28 ATC — Corrida | Loja Demo",
+      "meta_description": "Tênis Corrida ASICS Gel-Nimbus 28 ATC — Corrida. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "mens-asics-gel-nimbus-28-atc-cover.jpg",
         "mens-asics-gel-nimbus-28-atc-gallery-2.jpg",
@@ -1262,7 +1284,7 @@
     },
     {
       "handle": "mens-new-balance-fresh-foam-x-880-v15-gore-tex",
-      "title": "New Balance Fresh Foam X 880 v15 GORE-TEX",
+      "title": "Tênis New Fresh Foam X 880 v15 Masculino",
       "brand": "new-balance",
       "category": "tenis.corrida",
       "shelf": "quase-de-graca",
@@ -1287,7 +1309,8 @@
       ],
       "skus": [
         {
-          "code": "MENS_NEW_BALANCE_FRESH_FOAM_X_880_V15_GORE_TEX-39",
+          "code": "TCO0897-39",
+          "ref": "TCO0897",
           "ean": "7890000106399",
           "option_values": [
             {
@@ -1297,7 +1320,8 @@
           ]
         },
         {
-          "code": "MENS_NEW_BALANCE_FRESH_FOAM_X_880_V15_GORE_TEX-40",
+          "code": "TCO0897-40",
+          "ref": "TCO0897",
           "ean": "7890000106405",
           "option_values": [
             {
@@ -1307,7 +1331,8 @@
           ]
         },
         {
-          "code": "MENS_NEW_BALANCE_FRESH_FOAM_X_880_V15_GORE_TEX-41",
+          "code": "TCO0897-41",
+          "ref": "TCO0897",
           "ean": "7890000106412",
           "option_values": [
             {
@@ -1317,7 +1342,8 @@
           ]
         },
         {
-          "code": "MENS_NEW_BALANCE_FRESH_FOAM_X_880_V15_GORE_TEX-42",
+          "code": "TCO0897-42",
+          "ref": "TCO0897",
           "ean": "7890000106429",
           "option_values": [
             {
@@ -1327,7 +1353,8 @@
           ]
         },
         {
-          "code": "MENS_NEW_BALANCE_FRESH_FOAM_X_880_V15_GORE_TEX-43",
+          "code": "TCO0897-43",
+          "ref": "TCO0897",
           "ean": "7890000106436",
           "option_values": [
             {
@@ -1337,7 +1364,8 @@
           ]
         },
         {
-          "code": "MENS_NEW_BALANCE_FRESH_FOAM_X_880_V15_GORE_TEX-44",
+          "code": "TCO0897-44",
+          "ref": "TCO0897",
           "ean": "7890000106443",
           "option_values": [
             {
@@ -1347,7 +1375,8 @@
           ]
         },
         {
-          "code": "MENS_NEW_BALANCE_FRESH_FOAM_X_880_V15_GORE_TEX-45",
+          "code": "TCO0897-45",
+          "ref": "TCO0897",
           "ean": "7890000106450",
           "option_values": [
             {
@@ -1357,7 +1386,8 @@
           ]
         },
         {
-          "code": "MENS_NEW_BALANCE_FRESH_FOAM_X_880_V15_GORE_TEX-46",
+          "code": "TCO0897-46",
+          "ref": "TCO0897",
           "ean": "7890000106467",
           "option_values": [
             {
@@ -1381,8 +1411,8 @@
           "body": "Material: Mesh · Solado: Borracha · Fechamento: Cadarço · Impermeável"
         }
       ],
-      "meta_title": "New Balance Fresh Foam X 880 v15 GORE-TEX — Corrida | Loja Demo",
-      "meta_description": "New Balance Fresh Foam X 880 v15 GORE-TEX — Corrida. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Tênis New Fresh Foam X 880 v15 Masculino — Corrida | Loja Demo",
+      "meta_description": "Tênis New Fresh Foam X 880 v15 Masculino — Corrida. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "mens-new-balance-fresh-foam-x-880-v15-gore-tex-cover.jpg",
         "mens-new-balance-fresh-foam-x-880-v15-gore-tex-gallery-2.jpg",
@@ -1392,7 +1422,7 @@
     },
     {
       "handle": "mens-on-cloudrunner-2-waterproof",
-      "title": "On Cloudrunner 2 Waterproof",
+      "title": "Tênis Corrida On Cloudrunner 2",
       "brand": "on",
       "category": "tenis.corrida",
       "shelf": "quase-de-graca",
@@ -1413,7 +1443,8 @@
       ],
       "skus": [
         {
-          "code": "MENS_ON_CLOUDRUNNER_2_WATERPROOF-42",
+          "code": "TCO0958-42",
+          "ref": "TCO0958",
           "ean": "7890000121170",
           "option_values": [
             {
@@ -1423,7 +1454,8 @@
           ]
         },
         {
-          "code": "MENS_ON_CLOUDRUNNER_2_WATERPROOF-43",
+          "code": "TCO0958-43",
+          "ref": "TCO0958",
           "ean": "7890000121187",
           "option_values": [
             {
@@ -1433,7 +1465,8 @@
           ]
         },
         {
-          "code": "MENS_ON_CLOUDRUNNER_2_WATERPROOF-44",
+          "code": "TCO0958-44",
+          "ref": "TCO0958",
           "ean": "7890000121194",
           "option_values": [
             {
@@ -1443,7 +1476,8 @@
           ]
         },
         {
-          "code": "MENS_ON_CLOUDRUNNER_2_WATERPROOF-45",
+          "code": "TCO0958-45",
+          "ref": "TCO0958",
           "ean": "7890000121200",
           "option_values": [
             {
@@ -1468,8 +1502,8 @@
           "body": "Material: Mesh · Solado: EVA · Fechamento: Cadarço · Peso: 312 g (por pé) · Impermeável"
         }
       ],
-      "meta_title": "On Cloudrunner 2 Waterproof — Corrida | Loja Demo",
-      "meta_description": "On Cloudrunner 2 Waterproof — Corrida. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Tênis Corrida On Cloudrunner 2 — Corrida | Loja Demo",
+      "meta_description": "Tênis Corrida On Cloudrunner 2 — Corrida. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "mens-on-cloudrunner-2-waterproof-cover.jpg",
         "mens-on-cloudrunner-2-waterproof-gallery-2.jpg",
@@ -1479,7 +1513,7 @@
     },
     {
       "handle": "mens-keen-wander-trail-running-shoes",
-      "title": "KEEN Wander Trail Running Shoes",
+      "title": "Tênis Trilha KEEN Wander Trail Masculino",
       "brand": "keen",
       "category": "tenis.trilha",
       "shelf": "acabando",
@@ -1513,7 +1547,8 @@
       ],
       "skus": [
         {
-          "code": "MENS_KEEN_WANDER_TRAIL_RUNNING_SHOES-39",
+          "code": "TTL0818-39",
+          "ref": "TTL0818",
           "ean": "7890000093408",
           "option_values": [
             {
@@ -1523,7 +1558,8 @@
           ]
         },
         {
-          "code": "MENS_KEEN_WANDER_TRAIL_RUNNING_SHOES-40",
+          "code": "TTL0818-40",
+          "ref": "TTL0818",
           "ean": "7890000093415",
           "option_values": [
             {
@@ -1533,7 +1569,8 @@
           ]
         },
         {
-          "code": "MENS_KEEN_WANDER_TRAIL_RUNNING_SHOES-41",
+          "code": "TTL0818-41",
+          "ref": "TTL0818",
           "ean": "7890000093422",
           "option_values": [
             {
@@ -1543,7 +1580,8 @@
           ]
         },
         {
-          "code": "MENS_KEEN_WANDER_TRAIL_RUNNING_SHOES-42",
+          "code": "TTL0818-42",
+          "ref": "TTL0818",
           "ean": "7890000093439",
           "option_values": [
             {
@@ -1553,7 +1591,8 @@
           ]
         },
         {
-          "code": "MENS_KEEN_WANDER_TRAIL_RUNNING_SHOES-43",
+          "code": "TTL0818-43",
+          "ref": "TTL0818",
           "ean": "7890000093446",
           "option_values": [
             {
@@ -1563,7 +1602,8 @@
           ]
         },
         {
-          "code": "MENS_KEEN_WANDER_TRAIL_RUNNING_SHOES-44",
+          "code": "TTL0818-44",
+          "ref": "TTL0818",
           "ean": "7890000093453",
           "option_values": [
             {
@@ -1573,7 +1613,8 @@
           ]
         },
         {
-          "code": "MENS_KEEN_WANDER_TRAIL_RUNNING_SHOES-45",
+          "code": "TTL0818-45",
+          "ref": "TTL0818",
           "ean": "7890000093460",
           "option_values": [
             {
@@ -1583,7 +1624,8 @@
           ]
         },
         {
-          "code": "MENS_KEEN_WANDER_TRAIL_RUNNING_SHOES-46",
+          "code": "TTL0818-46",
+          "ref": "TTL0818",
           "ean": "7890000093477",
           "option_values": [
             {
@@ -1607,8 +1649,8 @@
           "body": "Material: Mesh · Solado: Borracha · Amortecimento: Alto"
         }
       ],
-      "meta_title": "KEEN Wander Trail Running Shoes — Trilha | Loja Demo",
-      "meta_description": "KEEN Wander Trail Running Shoes — Trilha. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Tênis Trilha KEEN Wander Trail Masculino — Trilha | Loja Demo",
+      "meta_description": "Tênis Trilha KEEN Wander Trail Masculino — Trilha. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "mens-keen-wander-trail-running-shoes-cover.jpg",
         "mens-keen-wander-trail-running-shoes-gallery-2.jpg",
@@ -1618,7 +1660,7 @@
     },
     {
       "handle": "mens-ecco-byway-2-0-waterproof-lace-up-boots",
-      "title": "ECCO Byway 2.0 Waterproof Lace-up Boots",
+      "title": "Coturno ECCO Byway 2.0 Impermeável",
       "brand": "ecco",
       "category": "botas.coturno",
       "shelf": "acabando",
@@ -1644,7 +1686,8 @@
       ],
       "skus": [
         {
-          "code": "MENS_ECCO_BYWAY_2_0_WATERPROOF_LACE_UP_BOOTS-38",
+          "code": "COT0679-38",
+          "ref": "COT0679",
           "ean": "7890000072045",
           "option_values": [
             {
@@ -1654,7 +1697,8 @@
           ]
         },
         {
-          "code": "MENS_ECCO_BYWAY_2_0_WATERPROOF_LACE_UP_BOOTS-39",
+          "code": "COT0679-39",
+          "ref": "COT0679",
           "ean": "7890000072052",
           "option_values": [
             {
@@ -1664,7 +1708,8 @@
           ]
         },
         {
-          "code": "MENS_ECCO_BYWAY_2_0_WATERPROOF_LACE_UP_BOOTS-40",
+          "code": "COT0679-40",
+          "ref": "COT0679",
           "ean": "7890000072069",
           "option_values": [
             {
@@ -1674,7 +1719,8 @@
           ]
         },
         {
-          "code": "MENS_ECCO_BYWAY_2_0_WATERPROOF_LACE_UP_BOOTS-41",
+          "code": "COT0679-41",
+          "ref": "COT0679",
           "ean": "7890000072076",
           "option_values": [
             {
@@ -1699,8 +1745,8 @@
           "body": "Material: Couro · Solado: EVA · Fechamento: Cadarço · Impermeável"
         }
       ],
-      "meta_title": "ECCO Byway 2.0 Waterproof Lace-up Boots — Coturno | Loja Demo",
-      "meta_description": "ECCO Byway 2.0 Waterproof Lace-up Boots — Coturno. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Coturno ECCO Byway 2.0 Impermeável — Coturno | Loja Demo",
+      "meta_description": "Coturno ECCO Byway 2.0 Impermeável — Coturno. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "mens-ecco-byway-2-0-waterproof-lace-up-boots-cover.jpg",
         "mens-ecco-byway-2-0-waterproof-lace-up-boots-gallery-2.jpg",
@@ -1710,7 +1756,7 @@
     },
     {
       "handle": "mens-nike-vapor-16-club",
-      "title": "Nike Vapor 16 Club",
+      "title": "Chuteira Nike Vapor 16",
       "brand": "nike",
       "category": "tenis.futebol",
       "shelf": "acabando",
@@ -1724,7 +1770,7 @@
         2,
         0
       ],
-      "description": "Liberte seu lado armador de jogadas usando as chuteiras Nike Vapor 16 Club MG Low-Top. Desenvolvidas com cabedal em resina sintética moldada com textura sticky touch, essas chuteiras oferecem a você um domínio supremo",
+      "description": "Liberte seu lado armador de jogadas usando as chuteiras Chuteira Nike Vapor 16 MG Low-Top. Desenvolvidas com cabedal em resina sintética moldada com textura sticky touch, essas chuteiras oferecem a você um domínio supremo",
       "options": [
         {
           "name": "Tamanho",
@@ -1740,7 +1786,8 @@
       ],
       "skus": [
         {
-          "code": "MENS_NIKE_VAPOR_16_CLUB-39",
+          "code": "CHU0920-39",
+          "ref": "CHU0920",
           "ean": "7890000112697",
           "option_values": [
             {
@@ -1750,7 +1797,8 @@
           ]
         },
         {
-          "code": "MENS_NIKE_VAPOR_16_CLUB-40",
+          "code": "CHU0920-40",
+          "ref": "CHU0920",
           "ean": "7890000112703",
           "option_values": [
             {
@@ -1760,7 +1808,8 @@
           ]
         },
         {
-          "code": "MENS_NIKE_VAPOR_16_CLUB-41",
+          "code": "CHU0920-41",
+          "ref": "CHU0920",
           "ean": "7890000112710",
           "option_values": [
             {
@@ -1770,7 +1819,8 @@
           ]
         },
         {
-          "code": "MENS_NIKE_VAPOR_16_CLUB-42",
+          "code": "CHU0920-42",
+          "ref": "CHU0920",
           "ean": "7890000112727",
           "option_values": [
             {
@@ -1780,7 +1830,8 @@
           ]
         },
         {
-          "code": "MENS_NIKE_VAPOR_16_CLUB-43",
+          "code": "CHU0920-43",
+          "ref": "CHU0920",
           "ean": "7890000112734",
           "option_values": [
             {
@@ -1790,7 +1841,8 @@
           ]
         },
         {
-          "code": "MENS_NIKE_VAPOR_16_CLUB-44",
+          "code": "CHU0920-44",
+          "ref": "CHU0920",
           "ean": "7890000112741",
           "option_values": [
             {
@@ -1815,8 +1867,8 @@
           "body": "Material: Sintético · Solado: Borracha · Fechamento: Cadarço · Peso: 204 g (por pé)"
         }
       ],
-      "meta_title": "Nike Vapor 16 Club — Futebol | Loja Demo",
-      "meta_description": "Nike Vapor 16 Club — Futebol. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Chuteira Nike Vapor 16 — Futebol | Loja Demo",
+      "meta_description": "Chuteira Nike Vapor 16 — Futebol. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "mens-nike-vapor-16-club-cover.jpg",
         "mens-nike-vapor-16-club-gallery-2.jpg",
@@ -1826,7 +1878,7 @@
     },
     {
       "handle": "mens-adidas-advantage-2-0",
-      "title": "adidas Advantage 2.0",
+      "title": "Tênis adidas Advantage 2.0",
       "brand": "adidas",
       "category": "tenis.casual",
       "shelf": "acabando",
@@ -1851,7 +1903,8 @@
       ],
       "skus": [
         {
-          "code": "MENS_ADIDAS_ADVANTAGE_2_0-39",
+          "code": "TEN0434-39",
+          "ref": "TEN0434",
           "ean": "7890000032483",
           "option_values": [
             {
@@ -1861,7 +1914,8 @@
           ]
         },
         {
-          "code": "MENS_ADIDAS_ADVANTAGE_2_0-40",
+          "code": "TEN0434-40",
+          "ref": "TEN0434",
           "ean": "7890000032490",
           "option_values": [
             {
@@ -1871,7 +1925,8 @@
           ]
         },
         {
-          "code": "MENS_ADIDAS_ADVANTAGE_2_0-41",
+          "code": "TEN0434-41",
+          "ref": "TEN0434",
           "ean": "7890000032506",
           "option_values": [
             {
@@ -1881,7 +1936,8 @@
           ]
         },
         {
-          "code": "MENS_ADIDAS_ADVANTAGE_2_0-42",
+          "code": "TEN0434-42",
+          "ref": "TEN0434",
           "ean": "7890000032513",
           "option_values": [
             {
@@ -1891,7 +1947,8 @@
           ]
         },
         {
-          "code": "MENS_ADIDAS_ADVANTAGE_2_0-43",
+          "code": "TEN0434-43",
+          "ref": "TEN0434",
           "ean": "7890000032520",
           "option_values": [
             {
@@ -1901,7 +1958,8 @@
           ]
         },
         {
-          "code": "MENS_ADIDAS_ADVANTAGE_2_0-44",
+          "code": "TEN0434-44",
+          "ref": "TEN0434",
           "ean": "7890000032537",
           "option_values": [
             {
@@ -1911,7 +1969,8 @@
           ]
         },
         {
-          "code": "MENS_ADIDAS_ADVANTAGE_2_0-45",
+          "code": "TEN0434-45",
+          "ref": "TEN0434",
           "ean": "7890000032544",
           "option_values": [
             {
@@ -1921,7 +1980,8 @@
           ]
         },
         {
-          "code": "MENS_ADIDAS_ADVANTAGE_2_0-46",
+          "code": "TEN0434-46",
+          "ref": "TEN0434",
           "ean": "7890000032551",
           "option_values": [
             {
@@ -1944,22 +2004,22 @@
           "body": "Material: Couro · Solado: Borracha · Fechamento: Cadarço · Peso: 283 g (por pé)"
         }
       ],
-      "meta_title": "adidas Advantage 2.0 — Casual | Loja Demo",
-      "meta_description": "adidas Advantage 2.0 — Casual. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Tênis adidas Advantage 2.0 — Casual | Loja Demo",
+      "meta_description": "Tênis adidas Advantage 2.0 — Casual. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "mens-adidas-advantage-2-0-cover.jpg"
       ]
     },
     {
       "handle": "mens-new-balance-608v5-slip-resistant",
-      "title": "New Balance 608v5 Slip Resistant",
+      "title": "Tênis Treino New Balance 608v5 Slip",
       "brand": "new-balance",
       "category": "tenis.treino",
       "shelf": "acabando",
       "amount": 19190,
       "compare_at_amount": 40000,
       "stock": 7,
-      "description": "Os tênis New Balance 608v5 Slip Resistant oferecem suporte estabilizador para o seu treino.",
+      "description": "Os tênis New Balance 608v5 Slip oferecem suporte estabilizador para o seu treino.",
       "options": [
         {
           "name": "Tamanho",
@@ -1977,7 +2037,8 @@
       ],
       "skus": [
         {
-          "code": "MENS_NEW_BALANCE_608V5_SLIP_RESISTANT-39",
+          "code": "TTR0890-39",
+          "ref": "TTR0890",
           "ean": "7890000104715",
           "option_values": [
             {
@@ -1987,7 +2048,8 @@
           ]
         },
         {
-          "code": "MENS_NEW_BALANCE_608V5_SLIP_RESISTANT-40",
+          "code": "TTR0890-40",
+          "ref": "TTR0890",
           "ean": "7890000104722",
           "option_values": [
             {
@@ -1997,7 +2059,8 @@
           ]
         },
         {
-          "code": "MENS_NEW_BALANCE_608V5_SLIP_RESISTANT-41",
+          "code": "TTR0890-41",
+          "ref": "TTR0890",
           "ean": "7890000104739",
           "option_values": [
             {
@@ -2007,7 +2070,8 @@
           ]
         },
         {
-          "code": "MENS_NEW_BALANCE_608V5_SLIP_RESISTANT-42",
+          "code": "TTR0890-42",
+          "ref": "TTR0890",
           "ean": "7890000104746",
           "option_values": [
             {
@@ -2017,7 +2081,8 @@
           ]
         },
         {
-          "code": "MENS_NEW_BALANCE_608V5_SLIP_RESISTANT-43",
+          "code": "TTR0890-43",
+          "ref": "TTR0890",
           "ean": "7890000104753",
           "option_values": [
             {
@@ -2027,7 +2092,8 @@
           ]
         },
         {
-          "code": "MENS_NEW_BALANCE_608V5_SLIP_RESISTANT-44",
+          "code": "TTR0890-44",
+          "ref": "TTR0890",
           "ean": "7890000104760",
           "option_values": [
             {
@@ -2037,7 +2103,8 @@
           ]
         },
         {
-          "code": "MENS_NEW_BALANCE_608V5_SLIP_RESISTANT-45",
+          "code": "TTR0890-45",
+          "ref": "TTR0890",
           "ean": "7890000104777",
           "option_values": [
             {
@@ -2047,7 +2114,8 @@
           ]
         },
         {
-          "code": "MENS_NEW_BALANCE_608V5_SLIP_RESISTANT-46",
+          "code": "TTR0890-46",
+          "ref": "TTR0890",
           "ean": "7890000104784",
           "option_values": [
             {
@@ -2071,15 +2139,15 @@
           "body": "Material: Couro · Solado: Borracha · Fechamento: Cadarço · Peso: 397 g (por pé)"
         }
       ],
-      "meta_title": "New Balance 608v5 Slip Resistant — Treino | Loja Demo",
-      "meta_description": "New Balance 608v5 Slip Resistant — Treino. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Tênis Treino New Balance 608v5 Slip — Treino | Loja Demo",
+      "meta_description": "Tênis Treino New Balance 608v5 Slip — Treino. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "mens-new-balance-608v5-slip-resistant-cover.jpg"
       ]
     },
     {
       "handle": "mens-airwalk-work-airwalk-camino-int-met-mens-ct-eh",
-      "title": "Airwalk Work AIRWALK CAMINO INT MET - MEN'S CT EH",
+      "title": "Botina Airwalk Camino Masculino",
       "brand": "airwalk-work",
       "category": "botas.trabalho",
       "shelf": "acabando",
@@ -2104,7 +2172,8 @@
       ],
       "skus": [
         {
-          "code": "MENS_AIRWALK_WORK_AIRWALK_CAMINO_INT_MET_MENS_CT_EH-39",
+          "code": "BOT0448-39",
+          "ref": "BOT0448",
           "ean": "7890000034524",
           "option_values": [
             {
@@ -2114,7 +2183,8 @@
           ]
         },
         {
-          "code": "MENS_AIRWALK_WORK_AIRWALK_CAMINO_INT_MET_MENS_CT_EH-40",
+          "code": "BOT0448-40",
+          "ref": "BOT0448",
           "ean": "7890000034531",
           "option_values": [
             {
@@ -2124,7 +2194,8 @@
           ]
         },
         {
-          "code": "MENS_AIRWALK_WORK_AIRWALK_CAMINO_INT_MET_MENS_CT_EH-41",
+          "code": "BOT0448-41",
+          "ref": "BOT0448",
           "ean": "7890000034548",
           "option_values": [
             {
@@ -2134,7 +2205,8 @@
           ]
         },
         {
-          "code": "MENS_AIRWALK_WORK_AIRWALK_CAMINO_INT_MET_MENS_CT_EH-42",
+          "code": "BOT0448-42",
+          "ref": "BOT0448",
           "ean": "7890000034555",
           "option_values": [
             {
@@ -2144,7 +2216,8 @@
           ]
         },
         {
-          "code": "MENS_AIRWALK_WORK_AIRWALK_CAMINO_INT_MET_MENS_CT_EH-43",
+          "code": "BOT0448-43",
+          "ref": "BOT0448",
           "ean": "7890000034562",
           "option_values": [
             {
@@ -2154,7 +2227,8 @@
           ]
         },
         {
-          "code": "MENS_AIRWALK_WORK_AIRWALK_CAMINO_INT_MET_MENS_CT_EH-44",
+          "code": "BOT0448-44",
+          "ref": "BOT0448",
           "ean": "7890000034579",
           "option_values": [
             {
@@ -2164,7 +2238,8 @@
           ]
         },
         {
-          "code": "MENS_AIRWALK_WORK_AIRWALK_CAMINO_INT_MET_MENS_CT_EH-45",
+          "code": "BOT0448-45",
+          "ref": "BOT0448",
           "ean": "7890000034586",
           "option_values": [
             {
@@ -2174,7 +2249,8 @@
           ]
         },
         {
-          "code": "MENS_AIRWALK_WORK_AIRWALK_CAMINO_INT_MET_MENS_CT_EH-46",
+          "code": "BOT0448-46",
+          "ref": "BOT0448",
           "ean": "7890000034593",
           "option_values": [
             {
@@ -2196,15 +2272,15 @@
           "body": "Material: Couro · Solado: Borracha · Impermeável"
         }
       ],
-      "meta_title": "Airwalk Work AIRWALK CAMINO INT MET - MEN'S CT EH — Trabalho | Loja Demo",
-      "meta_description": "Airwalk Work AIRWALK CAMINO INT MET - MEN'S CT EH — Trabalho. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Botina Airwalk Camino Masculino — Trabalho | Loja Demo",
+      "meta_description": "Botina Airwalk Camino Masculino — Trabalho. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "mens-airwalk-work-airwalk-camino-int-met-mens-ct-eh-cover.jpg"
       ]
     },
     {
       "handle": "mens-anodyne-no-56-trail-boots",
-      "title": "Anodyne No. 56 Trail Boots",
+      "title": "Bota Trilha Anodyne No. 56",
       "brand": "anodyne",
       "category": "botas.trilha",
       "shelf": "quase-de-graca",
@@ -2214,7 +2290,8 @@
       "description": "Você estará preparado e protegido em qualquer terreno usando a Bota de Trilha Anodyne No. 56.",
       "skus": [
         {
-          "code": "MENS_ANODYNE_NO_56_TRAIL_BOOTS",
+          "code": "BTR0467",
+          "ref": "BTR0467",
           "ean": "7890000038164"
         }
       ],
@@ -2231,15 +2308,15 @@
           "body": "Material: Couro · Fechamento: Velcro"
         }
       ],
-      "meta_title": "Anodyne No. 56 Trail Boots — Trilha | Loja Demo",
-      "meta_description": "Anodyne No. 56 Trail Boots — Trilha. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Bota Trilha Anodyne No. 56 — Trilha | Loja Demo",
+      "meta_description": "Bota Trilha Anodyne No. 56 — Trilha. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "mens-anodyne-no-56-trail-boots-cover.jpg"
       ]
     },
     {
       "handle": "mens-avenger-work-boots-foreman-chelsea-ct",
-      "title": "Avenger Work Boots Foreman Chelsea CT",
+      "title": "Bota Chelsea Avenger Foreman",
       "brand": "avenger-work-boots",
       "category": "botas.chelsea",
       "shelf": "acabando",
@@ -2249,7 +2326,8 @@
       "description": "As botas de trabalho Avenger Foreman Chelsea CT apresentam um cabedal resistente em couro full grain, bico de segurança confiável e proteção EH para mantê-lo confortável e estável durante toda a jornada de trabalho.",
       "skus": [
         {
-          "code": "MENS_AVENGER_WORK_BOOTS_FOREMAN_CHELSEA_CT",
+          "code": "BCH0493",
+          "ref": "BCH0493",
           "ean": "7890000041720"
         }
       ],
@@ -2265,22 +2343,22 @@
           "body": "Material: Couro · Solado: Borracha · Fechamento: Sem fechamento"
         }
       ],
-      "meta_title": "Avenger Work Boots Foreman Chelsea CT — Chelsea | Loja Demo",
-      "meta_description": "Avenger Work Boots Foreman Chelsea CT — Chelsea. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Bota Chelsea Avenger Foreman — Chelsea | Loja Demo",
+      "meta_description": "Bota Chelsea Avenger Foreman — Chelsea. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "mens-avenger-work-boots-foreman-chelsea-ct-cover.jpg"
       ]
     },
     {
       "handle": "mens-ariat-spitfire-all-terrain-waterproof",
-      "title": "Ariat Spitfire All Terrain Waterproof",
+      "title": "Bota Chukka Ariat Spitfire All Terrain",
       "brand": "ariat",
       "category": "botas.chukka",
       "shelf": "acabando",
       "amount": 37990,
       "compare_at_amount": 89000,
       "stock": 3,
-      "description": "Emane charme e estilo usando as clássicas botas western Ariat Spitfire All Terrain Waterproof. O calçado com cadarço apresenta cabedal em couro e forro em mesh respirável para conforto o dia todo",
+      "description": "Emane charme e estilo usando as clássicas botas western Bota Chukka Ariat Spitfire All Terrain. O calçado com cadarço apresenta cabedal em couro e forro em mesh respirável para conforto o dia todo",
       "options": [
         {
           "name": "Tamanho",
@@ -2296,7 +2374,8 @@
       ],
       "skus": [
         {
-          "code": "MENS_ARIAT_SPITFIRE_ALL_TERRAIN_WATERPROOF-39",
+          "code": "BCK0470-39",
+          "ref": "BCK0470",
           "ean": "7890000038485",
           "option_values": [
             {
@@ -2306,7 +2385,8 @@
           ]
         },
         {
-          "code": "MENS_ARIAT_SPITFIRE_ALL_TERRAIN_WATERPROOF-40",
+          "code": "BCK0470-40",
+          "ref": "BCK0470",
           "ean": "7890000038492",
           "option_values": [
             {
@@ -2316,7 +2396,8 @@
           ]
         },
         {
-          "code": "MENS_ARIAT_SPITFIRE_ALL_TERRAIN_WATERPROOF-41",
+          "code": "BCK0470-41",
+          "ref": "BCK0470",
           "ean": "7890000038508",
           "option_values": [
             {
@@ -2326,7 +2407,8 @@
           ]
         },
         {
-          "code": "MENS_ARIAT_SPITFIRE_ALL_TERRAIN_WATERPROOF-42",
+          "code": "BCK0470-42",
+          "ref": "BCK0470",
           "ean": "7890000038515",
           "option_values": [
             {
@@ -2336,7 +2418,8 @@
           ]
         },
         {
-          "code": "MENS_ARIAT_SPITFIRE_ALL_TERRAIN_WATERPROOF-43",
+          "code": "BCK0470-43",
+          "ref": "BCK0470",
           "ean": "7890000038522",
           "option_values": [
             {
@@ -2346,7 +2429,8 @@
           ]
         },
         {
-          "code": "MENS_ARIAT_SPITFIRE_ALL_TERRAIN_WATERPROOF-44",
+          "code": "BCK0470-44",
+          "ref": "BCK0470",
           "ean": "7890000038539",
           "option_values": [
             {
@@ -2370,22 +2454,22 @@
           "body": "Material: Couro · Solado: Borracha · Fechamento: Cadarço · Impermeável"
         }
       ],
-      "meta_title": "Ariat Spitfire All Terrain Waterproof — Chukka | Loja Demo",
-      "meta_description": "Ariat Spitfire All Terrain Waterproof — Chukka. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Bota Chukka Ariat Spitfire All Terrain — Chukka | Loja Demo",
+      "meta_description": "Bota Chukka Ariat Spitfire All Terrain — Chukka. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "mens-ariat-spitfire-all-terrain-waterproof-cover.jpg"
       ]
     },
     {
       "handle": "womens-david-tate-lasso",
-      "title": "David Tate Lasso",
+      "title": "Bota Cano Longo David Tate Lasso",
       "brand": "david-tate",
       "category": "botas.cano_longo",
       "shelf": "quase-de-graca",
       "amount": 26990,
       "compare_at_amount": 89000,
       "stock": 22,
-      "description": "Volte no tempo com a David Tate Lasso, uma bota de couro cano alto até o joelho com detalhes rústicos que você vai adorar, como um painel com cadarço nas costas e fivela no tornozelo.",
+      "description": "Volte no tempo com a Bota Cano Longo David Tate Lasso, uma bota de couro cano alto até o joelho com detalhes rústicos que você vai adorar, como um painel com cadarço nas costas e fivela no tornozelo.",
       "options": [
         {
           "name": "Tamanho",
@@ -2401,7 +2485,8 @@
       ],
       "skus": [
         {
-          "code": "WOMENS_DAVID_TATE_LASSO-35",
+          "code": "BCL2048-35",
+          "ref": "BCL2048",
           "ean": "7890000284875",
           "option_values": [
             {
@@ -2411,7 +2496,8 @@
           ]
         },
         {
-          "code": "WOMENS_DAVID_TATE_LASSO-36",
+          "code": "BCL2048-36",
+          "ref": "BCL2048",
           "ean": "7890000284882",
           "option_values": [
             {
@@ -2421,7 +2507,8 @@
           ]
         },
         {
-          "code": "WOMENS_DAVID_TATE_LASSO-37",
+          "code": "BCL2048-37",
+          "ref": "BCL2048",
           "ean": "7890000284899",
           "option_values": [
             {
@@ -2431,7 +2518,8 @@
           ]
         },
         {
-          "code": "WOMENS_DAVID_TATE_LASSO-38",
+          "code": "BCL2048-38",
+          "ref": "BCL2048",
           "ean": "7890000284905",
           "option_values": [
             {
@@ -2441,7 +2529,8 @@
           ]
         },
         {
-          "code": "WOMENS_DAVID_TATE_LASSO-39",
+          "code": "BCL2048-39",
+          "ref": "BCL2048",
           "ean": "7890000284912",
           "option_values": [
             {
@@ -2451,7 +2540,8 @@
           ]
         },
         {
-          "code": "WOMENS_DAVID_TATE_LASSO-40",
+          "code": "BCL2048-40",
+          "ref": "BCL2048",
           "ean": "7890000284929",
           "option_values": [
             {
@@ -2475,22 +2565,22 @@
           "body": "Material: Couro · Solado: Borracha · Fechamento: Cadarço · Peso: 425 g (por pé)"
         }
       ],
-      "meta_title": "David Tate Lasso — Cano longo | Loja Demo",
-      "meta_description": "David Tate Lasso — Cano longo. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Bota Cano Longo David Tate Lasso — Cano longo | Loja Demo",
+      "meta_description": "Bota Cano Longo David Tate Lasso — Cano longo. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "womens-david-tate-lasso-cover.jpg"
       ]
     },
     {
       "handle": "womens-bogs-whiteout-plaid",
-      "title": "Bogs Whiteout Plaid",
+      "title": "Galocha Bogs Whiteout",
       "brand": "bogs",
       "category": "botas.chuva",
       "shelf": "acabando",
       "amount": 52990,
       "compare_at_amount": 90000,
       "stock": 6,
-      "description": "As botas Bogs Whiteout Plaid são tão resistentes quanto estilosas. Projetada para quem gosta de estar com boa aparência mesmo colocando a mão na massa, não importa a previsão do tempo, esta bota combina toda a impermeabilidade",
+      "description": "As botas Galocha Bogs Whiteout são tão resistentes quanto estilosas. Projetada para quem gosta de estar com boa aparência mesmo colocando a mão na massa, não importa a previsão do tempo, esta bota combina toda a impermeabilidade",
       "options": [
         {
           "name": "Tamanho",
@@ -2508,7 +2598,8 @@
       ],
       "skus": [
         {
-          "code": "WOMENS_BOGS_WHITEOUT_PLAID-35",
+          "code": "GAL1871-35",
+          "ref": "GAL1871",
           "ean": "7890000258920",
           "option_values": [
             {
@@ -2518,7 +2609,8 @@
           ]
         },
         {
-          "code": "WOMENS_BOGS_WHITEOUT_PLAID-36",
+          "code": "GAL1871-36",
+          "ref": "GAL1871",
           "ean": "7890000258937",
           "option_values": [
             {
@@ -2528,7 +2620,8 @@
           ]
         },
         {
-          "code": "WOMENS_BOGS_WHITEOUT_PLAID-37",
+          "code": "GAL1871-37",
+          "ref": "GAL1871",
           "ean": "7890000258944",
           "option_values": [
             {
@@ -2538,7 +2631,8 @@
           ]
         },
         {
-          "code": "WOMENS_BOGS_WHITEOUT_PLAID-38",
+          "code": "GAL1871-38",
+          "ref": "GAL1871",
           "ean": "7890000258951",
           "option_values": [
             {
@@ -2548,7 +2642,8 @@
           ]
         },
         {
-          "code": "WOMENS_BOGS_WHITEOUT_PLAID-39",
+          "code": "GAL1871-39",
+          "ref": "GAL1871",
           "ean": "7890000258968",
           "option_values": [
             {
@@ -2558,7 +2653,8 @@
           ]
         },
         {
-          "code": "WOMENS_BOGS_WHITEOUT_PLAID-40",
+          "code": "GAL1871-40",
+          "ref": "GAL1871",
           "ean": "7890000258975",
           "option_values": [
             {
@@ -2568,7 +2664,8 @@
           ]
         },
         {
-          "code": "WOMENS_BOGS_WHITEOUT_PLAID-41",
+          "code": "GAL1871-41",
+          "ref": "GAL1871",
           "ean": "7890000258982",
           "option_values": [
             {
@@ -2578,7 +2675,8 @@
           ]
         },
         {
-          "code": "WOMENS_BOGS_WHITEOUT_PLAID-42",
+          "code": "GAL1871-42",
+          "ref": "GAL1871",
           "ean": "7890000258999",
           "option_values": [
             {
@@ -2600,15 +2698,15 @@
           "body": "Solado: Borracha · Fechamento: Sem fechamento · Impermeável"
         }
       ],
-      "meta_title": "Bogs Whiteout Plaid — Chuva | Loja Demo",
-      "meta_description": "Bogs Whiteout Plaid — Chuva. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Galocha Bogs Whiteout — Chuva | Loja Demo",
+      "meta_description": "Galocha Bogs Whiteout — Chuva. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "womens-bogs-whiteout-plaid-cover.jpg"
       ]
     },
     {
       "handle": "mens-allen-edmonds-davenport-fisherman-sandals",
-      "title": "Allen Edmonds Davenport Fisherman Sandals",
+      "title": "Sandália Allen Edmonds Davenport",
       "brand": "allen-edmonds",
       "category": "sandalias.sandalia",
       "shelf": "acabando",
@@ -2638,7 +2736,8 @@
       ],
       "skus": [
         {
-          "code": "MENS_ALLEN_EDMONDS_DAVENPORT_FISHERMAN_SANDALS-40-MARROM",
+          "code": "SAN0459-MRR-40",
+          "ref": "SAN0459",
           "ean": "7890000036771",
           "option_values": [
             {
@@ -2652,7 +2751,8 @@
           ]
         },
         {
-          "code": "MENS_ALLEN_EDMONDS_DAVENPORT_FISHERMAN_SANDALS-40-PRETO",
+          "code": "SAN0459-PRE-40",
+          "ref": "SAN0459",
           "ean": "7890000036788",
           "option_values": [
             {
@@ -2666,7 +2766,8 @@
           ]
         },
         {
-          "code": "MENS_ALLEN_EDMONDS_DAVENPORT_FISHERMAN_SANDALS-41-MARROM",
+          "code": "SAN0459-MRR-41",
+          "ref": "SAN0459",
           "ean": "7890000036795",
           "option_values": [
             {
@@ -2680,7 +2781,8 @@
           ]
         },
         {
-          "code": "MENS_ALLEN_EDMONDS_DAVENPORT_FISHERMAN_SANDALS-41-PRETO",
+          "code": "SAN0459-PRE-41",
+          "ref": "SAN0459",
           "ean": "7890000036801",
           "option_values": [
             {
@@ -2694,7 +2796,8 @@
           ]
         },
         {
-          "code": "MENS_ALLEN_EDMONDS_DAVENPORT_FISHERMAN_SANDALS-42-MARROM",
+          "code": "SAN0459-MRR-42",
+          "ref": "SAN0459",
           "ean": "7890000036818",
           "option_values": [
             {
@@ -2708,7 +2811,8 @@
           ]
         },
         {
-          "code": "MENS_ALLEN_EDMONDS_DAVENPORT_FISHERMAN_SANDALS-42-PRETO",
+          "code": "SAN0459-PRE-42",
+          "ref": "SAN0459",
           "ean": "7890000036825",
           "option_values": [
             {
@@ -2722,7 +2826,8 @@
           ]
         },
         {
-          "code": "MENS_ALLEN_EDMONDS_DAVENPORT_FISHERMAN_SANDALS-43-MARROM",
+          "code": "SAN0459-MRR-43",
+          "ref": "SAN0459",
           "ean": "7890000036832",
           "option_values": [
             {
@@ -2736,7 +2841,8 @@
           ]
         },
         {
-          "code": "MENS_ALLEN_EDMONDS_DAVENPORT_FISHERMAN_SANDALS-43-PRETO",
+          "code": "SAN0459-PRE-43",
+          "ref": "SAN0459",
           "ean": "7890000036849",
           "option_values": [
             {
@@ -2750,7 +2856,8 @@
           ]
         },
         {
-          "code": "MENS_ALLEN_EDMONDS_DAVENPORT_FISHERMAN_SANDALS-44-MARROM",
+          "code": "SAN0459-MRR-44",
+          "ref": "SAN0459",
           "ean": "7890000036856",
           "option_values": [
             {
@@ -2764,7 +2871,8 @@
           ]
         },
         {
-          "code": "MENS_ALLEN_EDMONDS_DAVENPORT_FISHERMAN_SANDALS-44-PRETO",
+          "code": "SAN0459-PRE-44",
+          "ref": "SAN0459",
           "ean": "7890000036863",
           "option_values": [
             {
@@ -2778,7 +2886,8 @@
           ]
         },
         {
-          "code": "MENS_ALLEN_EDMONDS_DAVENPORT_FISHERMAN_SANDALS-45-MARROM",
+          "code": "SAN0459-MRR-45",
+          "ref": "SAN0459",
           "ean": "7890000036870",
           "option_values": [
             {
@@ -2792,7 +2901,8 @@
           ]
         },
         {
-          "code": "MENS_ALLEN_EDMONDS_DAVENPORT_FISHERMAN_SANDALS-45-PRETO",
+          "code": "SAN0459-PRE-45",
+          "ref": "SAN0459",
           "ean": "7890000036887",
           "option_values": [
             {
@@ -2820,15 +2930,15 @@
           "body": "Material: Couro · Solado: Borracha · Fechamento: Velcro · Peso: 295 g (por pé)"
         }
       ],
-      "meta_title": "Allen Edmonds Davenport Fisherman Sandals — Sandália | Loja Demo",
-      "meta_description": "Allen Edmonds Davenport Fisherman Sandals — Sandália. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Sandália Allen Edmonds Davenport — Sandália | Loja Demo",
+      "meta_description": "Sandália Allen Edmonds Davenport — Sandália. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "mens-allen-edmonds-davenport-fisherman-sandals-cover.jpg"
       ]
     },
     {
       "handle": "mens-birkenstock-arizona-eva-essentials",
-      "title": "Birkenstock Arizona EVA Essentials",
+      "title": "Slide Birkenstock Arizona EVA Essentials",
       "brand": "birkenstock",
       "category": "sandalias.slide",
       "shelf": "quase-de-graca",
@@ -2851,7 +2961,8 @@
       ],
       "skus": [
         {
-          "code": "MENS_BIRKENSTOCK_ARIZONA_EVA_ESSENTIALS-41",
+          "code": "SLI0505-41",
+          "ref": "SLI0505",
           "ean": "7890000042451",
           "option_values": [
             {
@@ -2861,7 +2972,8 @@
           ]
         },
         {
-          "code": "MENS_BIRKENSTOCK_ARIZONA_EVA_ESSENTIALS-42",
+          "code": "SLI0505-42",
+          "ref": "SLI0505",
           "ean": "7890000042468",
           "option_values": [
             {
@@ -2871,7 +2983,8 @@
           ]
         },
         {
-          "code": "MENS_BIRKENSTOCK_ARIZONA_EVA_ESSENTIALS-43",
+          "code": "SLI0505-43",
+          "ref": "SLI0505",
           "ean": "7890000042475",
           "option_values": [
             {
@@ -2881,7 +2994,8 @@
           ]
         },
         {
-          "code": "MENS_BIRKENSTOCK_ARIZONA_EVA_ESSENTIALS-44",
+          "code": "SLI0505-44",
+          "ref": "SLI0505",
           "ean": "7890000042482",
           "option_values": [
             {
@@ -2891,7 +3005,8 @@
           ]
         },
         {
-          "code": "MENS_BIRKENSTOCK_ARIZONA_EVA_ESSENTIALS-45",
+          "code": "SLI0505-45",
+          "ref": "SLI0505",
           "ean": "7890000042499",
           "option_values": [
             {
@@ -2901,7 +3016,8 @@
           ]
         },
         {
-          "code": "MENS_BIRKENSTOCK_ARIZONA_EVA_ESSENTIALS-46",
+          "code": "SLI0505-46",
+          "ref": "SLI0505",
           "ean": "7890000042505",
           "option_values": [
             {
@@ -2924,15 +3040,15 @@
           "body": "Solado: EVA · Fechamento: Sem fechamento · Impermeável"
         }
       ],
-      "meta_title": "Birkenstock Arizona EVA Essentials — Slide | Loja Demo",
-      "meta_description": "Birkenstock Arizona EVA Essentials — Slide. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Slide Birkenstock Arizona EVA Essentials — Slide | Loja Demo",
+      "meta_description": "Slide Birkenstock Arizona EVA Essentials — Slide. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "mens-birkenstock-arizona-eva-essentials-cover.jpg"
       ]
     },
     {
       "handle": "mens-orthofeet-hudson",
-      "title": "Orthofeet Hudson",
+      "title": "Tamanco Orthofeet Hudson",
       "brand": "orthofeet",
       "category": "sandalias.tamanco",
       "shelf": "acabando",
@@ -2951,7 +3067,8 @@
       ],
       "skus": [
         {
-          "code": "MENS_ORTHOFEET_HUDSON-39",
+          "code": "TAM0962-39",
+          "ref": "TAM0962",
           "ean": "7890000122412",
           "option_values": [
             {
@@ -2961,7 +3078,8 @@
           ]
         },
         {
-          "code": "MENS_ORTHOFEET_HUDSON-40",
+          "code": "TAM0962-40",
+          "ref": "TAM0962",
           "ean": "7890000122429",
           "option_values": [
             {
@@ -2983,22 +3101,22 @@
           "body": "Material: Couro · Solado: Borracha · Fechamento: Sem fechamento"
         }
       ],
-      "meta_title": "Orthofeet Hudson — Tamanco | Loja Demo",
-      "meta_description": "Orthofeet Hudson — Tamanco. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Tamanco Orthofeet Hudson — Tamanco | Loja Demo",
+      "meta_description": "Tamanco Orthofeet Hudson — Tamanco. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "mens-orthofeet-hudson-cover.jpg"
       ]
     },
     {
       "handle": "mens-clarks-wesley-sun",
-      "title": "Clarks Wesley Sun",
+      "title": "Rasteira Clarks Wesley",
       "brand": "clarks",
       "category": "sandalias.rasteira",
       "shelf": "acabando",
       "amount": 13490,
       "compare_at_amount": 30000,
       "stock": 8,
-      "description": "Aproveite a estação com estilo e conforto incomparável com o Clarks Wesley Sun, o auge dos chinelos de couro atemporais. Perfeito para qualquer ocasião, esta nova adição à família Wesley apresenta",
+      "description": "Aproveite a estação com estilo e conforto incomparável com o Rasteira Clarks Wesley, o auge dos chinelos de couro atemporais. Perfeito para qualquer ocasião, esta nova adição à família Wesley apresenta",
       "options": [
         {
           "name": "Tamanho",
@@ -3021,7 +3139,8 @@
       ],
       "skus": [
         {
-          "code": "MENS_CLARKS_WESLEY_SUN-39-GRAFITE",
+          "code": "RAS0555-GRA-39",
+          "ref": "RAS0555",
           "ean": "7890000051408",
           "option_values": [
             {
@@ -3035,7 +3154,8 @@
           ]
         },
         {
-          "code": "MENS_CLARKS_WESLEY_SUN-39-PRETO",
+          "code": "RAS0555-PRE-39",
+          "ref": "RAS0555",
           "ean": "7890000051415",
           "option_values": [
             {
@@ -3049,7 +3169,8 @@
           ]
         },
         {
-          "code": "MENS_CLARKS_WESLEY_SUN-40-GRAFITE",
+          "code": "RAS0555-GRA-40",
+          "ref": "RAS0555",
           "ean": "7890000051422",
           "option_values": [
             {
@@ -3063,7 +3184,8 @@
           ]
         },
         {
-          "code": "MENS_CLARKS_WESLEY_SUN-40-PRETO",
+          "code": "RAS0555-PRE-40",
+          "ref": "RAS0555",
           "ean": "7890000051439",
           "option_values": [
             {
@@ -3077,7 +3199,8 @@
           ]
         },
         {
-          "code": "MENS_CLARKS_WESLEY_SUN-41-GRAFITE",
+          "code": "RAS0555-GRA-41",
+          "ref": "RAS0555",
           "ean": "7890000051446",
           "option_values": [
             {
@@ -3091,7 +3214,8 @@
           ]
         },
         {
-          "code": "MENS_CLARKS_WESLEY_SUN-41-PRETO",
+          "code": "RAS0555-PRE-41",
+          "ref": "RAS0555",
           "ean": "7890000051453",
           "option_values": [
             {
@@ -3105,7 +3229,8 @@
           ]
         },
         {
-          "code": "MENS_CLARKS_WESLEY_SUN-42-GRAFITE",
+          "code": "RAS0555-GRA-42",
+          "ref": "RAS0555",
           "ean": "7890000051460",
           "option_values": [
             {
@@ -3119,7 +3244,8 @@
           ]
         },
         {
-          "code": "MENS_CLARKS_WESLEY_SUN-42-PRETO",
+          "code": "RAS0555-PRE-42",
+          "ref": "RAS0555",
           "ean": "7890000051477",
           "option_values": [
             {
@@ -3133,7 +3259,8 @@
           ]
         },
         {
-          "code": "MENS_CLARKS_WESLEY_SUN-43-GRAFITE",
+          "code": "RAS0555-GRA-43",
+          "ref": "RAS0555",
           "ean": "7890000051484",
           "option_values": [
             {
@@ -3147,7 +3274,8 @@
           ]
         },
         {
-          "code": "MENS_CLARKS_WESLEY_SUN-43-PRETO",
+          "code": "RAS0555-PRE-43",
+          "ref": "RAS0555",
           "ean": "7890000051491",
           "option_values": [
             {
@@ -3161,7 +3289,8 @@
           ]
         },
         {
-          "code": "MENS_CLARKS_WESLEY_SUN-44-GRAFITE",
+          "code": "RAS0555-GRA-44",
+          "ref": "RAS0555",
           "ean": "7890000051507",
           "option_values": [
             {
@@ -3175,7 +3304,8 @@
           ]
         },
         {
-          "code": "MENS_CLARKS_WESLEY_SUN-44-PRETO",
+          "code": "RAS0555-PRE-44",
+          "ref": "RAS0555",
           "ean": "7890000051514",
           "option_values": [
             {
@@ -3203,22 +3333,22 @@
           "body": "Material: Couro · Solado: EVA · Fechamento: Sem fechamento · Peso: 225 g (por pé)"
         }
       ],
-      "meta_title": "Clarks Wesley Sun — Rasteira | Loja Demo",
-      "meta_description": "Clarks Wesley Sun — Rasteira. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Rasteira Clarks Wesley — Rasteira | Loja Demo",
+      "meta_description": "Rasteira Clarks Wesley — Rasteira. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "mens-clarks-wesley-sun-cover.jpg"
       ]
     },
     {
       "handle": "womens-anne-klein-islander",
-      "title": "Anne Klein Islander",
+      "title": "Sapato Salto Anne Klein Islander",
       "brand": "anne-klein",
       "category": "sapatos.salto",
       "shelf": "acabando",
       "amount": 19990,
       "compare_at_amount": 39000,
       "stock": 16,
-      "description": "Alcance um visual elegante e impecável sem esforço usando o Anne Klein Islander. Estes saltos de bico fino contam com a tecnologia Iflex para flexão de 90 graus, estilo slip-on com fechamento em faixa elástica, e",
+      "description": "Alcance um visual elegante e impecável sem esforço usando o Sapato Salto Anne Klein Islander. Estes saltos de bico fino contam com a tecnologia Iflex para flexão de 90 graus, estilo slip-on com fechamento em faixa elástica, e",
       "options": [
         {
           "name": "Tamanho",
@@ -3234,7 +3364,8 @@
       ],
       "skus": [
         {
-          "code": "WOMENS_ANNE_KLEIN_ISLANDER-35",
+          "code": "SSA1807-35",
+          "ref": "SSA1807",
           "ean": "7890000247894",
           "option_values": [
             {
@@ -3244,7 +3375,8 @@
           ]
         },
         {
-          "code": "WOMENS_ANNE_KLEIN_ISLANDER-36",
+          "code": "SSA1807-36",
+          "ref": "SSA1807",
           "ean": "7890000247900",
           "option_values": [
             {
@@ -3254,7 +3386,8 @@
           ]
         },
         {
-          "code": "WOMENS_ANNE_KLEIN_ISLANDER-37",
+          "code": "SSA1807-37",
+          "ref": "SSA1807",
           "ean": "7890000247917",
           "option_values": [
             {
@@ -3264,7 +3397,8 @@
           ]
         },
         {
-          "code": "WOMENS_ANNE_KLEIN_ISLANDER-38",
+          "code": "SSA1807-38",
+          "ref": "SSA1807",
           "ean": "7890000247924",
           "option_values": [
             {
@@ -3274,7 +3408,8 @@
           ]
         },
         {
-          "code": "WOMENS_ANNE_KLEIN_ISLANDER-39",
+          "code": "SSA1807-39",
+          "ref": "SSA1807",
           "ean": "7890000247931",
           "option_values": [
             {
@@ -3284,7 +3419,8 @@
           ]
         },
         {
-          "code": "WOMENS_ANNE_KLEIN_ISLANDER-40",
+          "code": "SSA1807-40",
+          "ref": "SSA1807",
           "ean": "7890000247948",
           "option_values": [
             {
@@ -3307,22 +3443,22 @@
           "body": "Material: Couro · Solado: Borracha · Fechamento: Sem fechamento · Peso: 283 g (por pé)"
         }
       ],
-      "meta_title": "Anne Klein Islander — Salto | Loja Demo",
-      "meta_description": "Anne Klein Islander — Salto. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Sapato Salto Anne Klein Islander — Salto | Loja Demo",
+      "meta_description": "Sapato Salto Anne Klein Islander — Salto. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "womens-anne-klein-islander-cover.jpg"
       ]
     },
     {
       "handle": "mens-cole-haan-american-classics-hampton-penny-loafers",
-      "title": "Cole Haan American Classics Hampton Penny Loafers",
+      "title": "Mocassim Cole Haan American",
       "brand": "cole-haan",
       "category": "sapatos.mocassim",
       "shelf": "quase-de-graca",
       "amount": 22990,
       "compare_at_amount": 69000,
       "stock": 4,
-      "description": "Os Cole Haan American Classics Hampton Penny Loafers combinam a sofisticação atemporal de um sapato social com inovação moderna, criando o equilíbrio perfeito entre estilo e conforto. Estes mocassins de couro apresentam",
+      "description": "Os Mocassim Cole Haan American combinam a sofisticação atemporal de um sapato social com inovação moderna, criando o equilíbrio perfeito entre estilo e conforto. Estes mocassins de couro apresentam",
       "options": [
         {
           "name": "Tamanho",
@@ -3339,7 +3475,8 @@
       ],
       "skus": [
         {
-          "code": "MENS_COLE_HAAN_AMERICAN_CLASSICS_HAMPTON_PENNY_LOAFERS-39",
+          "code": "MOC0558-39",
+          "ref": "MOC0558",
           "ean": "7890000051828",
           "option_values": [
             {
@@ -3349,7 +3486,8 @@
           ]
         },
         {
-          "code": "MENS_COLE_HAAN_AMERICAN_CLASSICS_HAMPTON_PENNY_LOAFERS-40",
+          "code": "MOC0558-40",
+          "ref": "MOC0558",
           "ean": "7890000051835",
           "option_values": [
             {
@@ -3359,7 +3497,8 @@
           ]
         },
         {
-          "code": "MENS_COLE_HAAN_AMERICAN_CLASSICS_HAMPTON_PENNY_LOAFERS-41",
+          "code": "MOC0558-41",
+          "ref": "MOC0558",
           "ean": "7890000051842",
           "option_values": [
             {
@@ -3369,7 +3508,8 @@
           ]
         },
         {
-          "code": "MENS_COLE_HAAN_AMERICAN_CLASSICS_HAMPTON_PENNY_LOAFERS-42",
+          "code": "MOC0558-42",
+          "ref": "MOC0558",
           "ean": "7890000051859",
           "option_values": [
             {
@@ -3379,7 +3519,8 @@
           ]
         },
         {
-          "code": "MENS_COLE_HAAN_AMERICAN_CLASSICS_HAMPTON_PENNY_LOAFERS-43",
+          "code": "MOC0558-43",
+          "ref": "MOC0558",
           "ean": "7890000051866",
           "option_values": [
             {
@@ -3389,7 +3530,8 @@
           ]
         },
         {
-          "code": "MENS_COLE_HAAN_AMERICAN_CLASSICS_HAMPTON_PENNY_LOAFERS-44",
+          "code": "MOC0558-44",
+          "ref": "MOC0558",
           "ean": "7890000051873",
           "option_values": [
             {
@@ -3399,7 +3541,8 @@
           ]
         },
         {
-          "code": "MENS_COLE_HAAN_AMERICAN_CLASSICS_HAMPTON_PENNY_LOAFERS-45",
+          "code": "MOC0558-45",
+          "ref": "MOC0558",
           "ean": "7890000051880",
           "option_values": [
             {
@@ -3423,22 +3566,22 @@
           "body": "Material: Couro · Solado: Couro · Fechamento: Sem fechamento"
         }
       ],
-      "meta_title": "Cole Haan American Classics Hampton Penny Loafers — Mocassim | Loja Demo",
-      "meta_description": "Cole Haan American Classics Hampton Penny Loafers — Mocassim. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Mocassim Cole Haan American — Mocassim | Loja Demo",
+      "meta_description": "Mocassim Cole Haan American — Mocassim. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "mens-cole-haan-american-classics-hampton-penny-loafers-cover.jpg"
       ]
     },
     {
       "handle": "mens-calvin-klein-brodie-2",
-      "title": "Calvin Klein Brodie 2",
+      "title": "Sapato Social Calvin Klein Brodie 2",
       "brand": "calvin-klein",
       "category": "sapatos.social",
       "shelf": "acabando",
       "amount": 21990,
       "compare_at_amount": 39000,
       "stock": 10,
-      "description": "É sempre bom ter um bom sapato social coringa à disposição, como o Calvin Klein Brodie 2, com linhas clássicas e limpas, pronto para qualquer ocasião.",
+      "description": "É sempre bom ter um bom sapato social coringa à disposição, como o Sapato Social Calvin Klein Brodie 2, com linhas clássicas e limpas, pronto para qualquer ocasião.",
       "options": [
         {
           "name": "Tamanho",
@@ -3455,7 +3598,8 @@
       ],
       "skus": [
         {
-          "code": "MENS_CALVIN_KLEIN_BRODIE_2-39",
+          "code": "SSO0537-39",
+          "ref": "SSO0537",
           "ean": "7890000048781",
           "option_values": [
             {
@@ -3465,7 +3609,8 @@
           ]
         },
         {
-          "code": "MENS_CALVIN_KLEIN_BRODIE_2-40",
+          "code": "SSO0537-40",
+          "ref": "SSO0537",
           "ean": "7890000048798",
           "option_values": [
             {
@@ -3475,7 +3620,8 @@
           ]
         },
         {
-          "code": "MENS_CALVIN_KLEIN_BRODIE_2-41",
+          "code": "SSO0537-41",
+          "ref": "SSO0537",
           "ean": "7890000048804",
           "option_values": [
             {
@@ -3485,7 +3631,8 @@
           ]
         },
         {
-          "code": "MENS_CALVIN_KLEIN_BRODIE_2-42",
+          "code": "SSO0537-42",
+          "ref": "SSO0537",
           "ean": "7890000048811",
           "option_values": [
             {
@@ -3495,7 +3642,8 @@
           ]
         },
         {
-          "code": "MENS_CALVIN_KLEIN_BRODIE_2-43",
+          "code": "SSO0537-43",
+          "ref": "SSO0537",
           "ean": "7890000048828",
           "option_values": [
             {
@@ -3505,7 +3653,8 @@
           ]
         },
         {
-          "code": "MENS_CALVIN_KLEIN_BRODIE_2-44",
+          "code": "SSO0537-44",
+          "ref": "SSO0537",
           "ean": "7890000048835",
           "option_values": [
             {
@@ -3515,7 +3664,8 @@
           ]
         },
         {
-          "code": "MENS_CALVIN_KLEIN_BRODIE_2-45",
+          "code": "SSO0537-45",
+          "ref": "SSO0537",
           "ean": "7890000048842",
           "option_values": [
             {
@@ -3539,22 +3689,22 @@
           "body": "Material: Couro · Solado: Borracha · Fechamento: Cadarço · Peso: 397 g (por pé)"
         }
       ],
-      "meta_title": "Calvin Klein Brodie 2 — Social | Loja Demo",
-      "meta_description": "Calvin Klein Brodie 2 — Social. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Sapato Social Calvin Klein Brodie 2 — Social | Loja Demo",
+      "meta_description": "Sapato Social Calvin Klein Brodie 2 — Social. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "mens-calvin-klein-brodie-2-cover.jpg"
       ]
     },
     {
       "handle": "womens-dansko-matilda",
-      "title": "Dansko Matilda",
+      "title": "Sapatilha Dansko Matilda",
       "brand": "dansko",
       "category": "sapatos.sapatilha",
       "shelf": "acabando",
       "amount": 31990,
       "compare_at_amount": 79000,
       "stock": 20,
-      "description": "A Dansko Matilda é uma Mary Jane rasteira com uma fivela marcante e uma silhueta clean e clássica. Confeccionada em couro macio e trabalhado, apresenta ferragens ergonômicas e fechamento em velcro.",
+      "description": "A Sapatilha Dansko Matilda é uma Mary Jane rasteira com uma fivela marcante e uma silhueta clean e clássica. Confeccionada em couro macio e trabalhado, apresenta ferragens ergonômicas e fechamento em velcro.",
       "options": [
         {
           "name": "Tamanho",
@@ -3575,7 +3725,8 @@
       ],
       "skus": [
         {
-          "code": "WOMENS_DANSKO_MATILDA-34-PRETO",
+          "code": "SAP2033-PRE-34",
+          "ref": "SAP2033",
           "ean": "7890000283151",
           "option_values": [
             {
@@ -3589,7 +3740,8 @@
           ]
         },
         {
-          "code": "WOMENS_DANSKO_MATILDA-34-MARROM",
+          "code": "SAP2033-MRR-34",
+          "ref": "SAP2033",
           "ean": "7890000283168",
           "option_values": [
             {
@@ -3603,7 +3755,8 @@
           ]
         },
         {
-          "code": "WOMENS_DANSKO_MATILDA-34-MARINHO",
+          "code": "SAP2033-MAR-34",
+          "ref": "SAP2033",
           "ean": "7890000283175",
           "option_values": [
             {
@@ -3617,7 +3770,8 @@
           ]
         },
         {
-          "code": "WOMENS_DANSKO_MATILDA-35-PRETO",
+          "code": "SAP2033-PRE-35",
+          "ref": "SAP2033",
           "ean": "7890000283182",
           "option_values": [
             {
@@ -3631,7 +3785,8 @@
           ]
         },
         {
-          "code": "WOMENS_DANSKO_MATILDA-35-MARROM",
+          "code": "SAP2033-MRR-35",
+          "ref": "SAP2033",
           "ean": "7890000283199",
           "option_values": [
             {
@@ -3645,7 +3800,8 @@
           ]
         },
         {
-          "code": "WOMENS_DANSKO_MATILDA-35-MARINHO",
+          "code": "SAP2033-MAR-35",
+          "ref": "SAP2033",
           "ean": "7890000283205",
           "option_values": [
             {
@@ -3659,7 +3815,8 @@
           ]
         },
         {
-          "code": "WOMENS_DANSKO_MATILDA-36-PRETO",
+          "code": "SAP2033-PRE-36",
+          "ref": "SAP2033",
           "ean": "7890000283212",
           "option_values": [
             {
@@ -3673,7 +3830,8 @@
           ]
         },
         {
-          "code": "WOMENS_DANSKO_MATILDA-36-MARROM",
+          "code": "SAP2033-MRR-36",
+          "ref": "SAP2033",
           "ean": "7890000283229",
           "option_values": [
             {
@@ -3687,7 +3845,8 @@
           ]
         },
         {
-          "code": "WOMENS_DANSKO_MATILDA-36-MARINHO",
+          "code": "SAP2033-MAR-36",
+          "ref": "SAP2033",
           "ean": "7890000283236",
           "option_values": [
             {
@@ -3713,25 +3872,26 @@
           "body": "Material: Couro · Solado: Borracha · Fechamento: Velcro"
         }
       ],
-      "meta_title": "Dansko Matilda — Sapatilha | Loja Demo",
-      "meta_description": "Dansko Matilda — Sapatilha. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Sapatilha Dansko Matilda — Sapatilha | Loja Demo",
+      "meta_description": "Sapatilha Dansko Matilda — Sapatilha. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "womens-dansko-matilda-cover.jpg"
       ]
     },
     {
       "handle": "mens-deer-stags-spun-slipper",
-      "title": "Deer Stags Spun Slipper",
+      "title": "Pantufa Deer Stags Spun",
       "brand": "deer-stags",
       "category": "sapatos.pantufa",
       "shelf": "acabando",
       "amount": 18890,
       "compare_at_amount": 30000,
       "stock": 6,
-      "description": "Fique aquecido o ano todo com o conforto do macio Deer Stags Spun Slipper. Com seu estilo SLIPPEROOZ, esta pantufa de conforto e suporte com sola indoor/outdoor e forro de pele sintética extremamente macio,",
+      "description": "Fique aquecido o ano todo com o conforto do macio Pantufa Deer Stags Spun. Com seu estilo SLIPPEROOZ, esta pantufa de conforto e suporte com sola indoor/outdoor e forro de pele sintética extremamente macio,",
       "skus": [
         {
-          "code": "MENS_DEER_STAGS_SPUN_SLIPPER",
+          "code": "PAN0649",
+          "ref": "PAN0649",
           "ean": "7890000066389"
         }
       ],
@@ -3749,22 +3909,22 @@
           "body": "Material: Camurça · Solado: EVA · Amortecimento: Baixo · Peso: 255 g (por pé)"
         }
       ],
-      "meta_title": "Deer Stags Spun Slipper — Pantufa | Loja Demo",
-      "meta_description": "Deer Stags Spun Slipper — Pantufa. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Pantufa Deer Stags Spun — Pantufa | Loja Demo",
+      "meta_description": "Pantufa Deer Stags Spun — Pantufa. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "mens-deer-stags-spun-slipper-cover.jpg"
       ]
     },
     {
       "handle": "mens-darn-tough-vermont-element-no-show-tab-lightweight-with-cushion",
-      "title": "Darn Tough Vermont Element No Show Tab Lightweight with Cushion",
+      "title": "Meia Darn Tough Element",
       "brand": "darn-tough-vermont",
       "category": "acessorios.meias",
       "shelf": "acabando",
       "amount": 4690,
       "compare_at_amount": 10000,
       "stock": 13,
-      "description": "Se você está pronto para encarar o desafio, as meias Darn Tough Vermont Element No Show Tab Lightweight with Cushion vão te dar toda a cobertura que você precisa.",
+      "description": "Se você está pronto para encarar o desafio, as meias Meia Darn Tough Element vão te dar toda a cobertura que você precisa.",
       "options": [
         {
           "name": "Tamanho",
@@ -3777,7 +3937,8 @@
       ],
       "skus": [
         {
-          "code": "MENS_DARN_TOUGH_VERMONT_ELEMENT_NO_SHOW_TAB_LIGHTWEIGHT_WITH_CUSHION-M",
+          "code": "MEI0639-M",
+          "ref": "MEI0639",
           "ean": "7890000064408",
           "option_values": [
             {
@@ -3787,7 +3948,8 @@
           ]
         },
         {
-          "code": "MENS_DARN_TOUGH_VERMONT_ELEMENT_NO_SHOW_TAB_LIGHTWEIGHT_WITH_CUSHION-G",
+          "code": "MEI0639-G",
+          "ref": "MEI0639",
           "ean": "7890000064415",
           "option_values": [
             {
@@ -3797,7 +3959,8 @@
           ]
         },
         {
-          "code": "MENS_DARN_TOUGH_VERMONT_ELEMENT_NO_SHOW_TAB_LIGHTWEIGHT_WITH_CUSHION-GG",
+          "code": "MEI0639-GG",
+          "ref": "MEI0639",
           "ean": "7890000064422",
           "option_values": [
             {
@@ -3818,25 +3981,26 @@
           "body": "Material: Knit"
         }
       ],
-      "meta_title": "Darn Tough Vermont Element No Show Tab Lightweight with Cushion — Meias | Loja Demo",
-      "meta_description": "Darn Tough Vermont Element No Show Tab Lightweight with Cushion — Meias. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Meia Darn Tough Element — Meias | Loja Demo",
+      "meta_description": "Meia Darn Tough Element — Meias. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "mens-darn-tough-vermont-element-no-show-tab-lightweight-with-cushion-cover.jpg"
       ]
     },
     {
       "handle": "aldo-alesia",
-      "title": "ALDO Alesia",
+      "title": "Bolsa ALDO Alesia",
       "brand": "aldo",
       "category": "acessorios.bolsas",
       "shelf": "quase-de-graca",
       "amount": 10490,
       "compare_at_amount": 30000,
       "stock": 3,
-      "description": "A ALDO Alesia é uma bolsa de ombro elegante com silhueta retangular suavizada por bordas arredondadas. Sua superfície brilhante adiciona um toque moderno.",
+      "description": "A Bolsa ALDO Alesia é uma bolsa de ombro elegante com silhueta retangular suavizada por bordas arredondadas. Sua superfície brilhante adiciona um toque moderno.",
       "skus": [
         {
-          "code": "ALDO_ALESIA",
+          "code": "BOL0031",
+          "ref": "BOL0031",
           "ean": "7890000002011"
         }
       ],
@@ -3851,15 +4015,15 @@
           "body": "Material: Sintético · Solado: Poliuretano"
         }
       ],
-      "meta_title": "ALDO Alesia — Bolsas | Loja Demo",
-      "meta_description": "ALDO Alesia — Bolsas. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Bolsa ALDO Alesia — Bolsas | Loja Demo",
+      "meta_description": "Bolsa ALDO Alesia — Bolsas. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "aldo-alesia-cover.jpg"
       ]
     },
     {
       "handle": "adidas-golf-braided-stretch-belt",
-      "title": "adidas Golf Braided Stretch Belt",
+      "title": "Cinto Trançado adidas Golf",
       "brand": "adidas-golf",
       "category": "acessorios.cintos",
       "shelf": "acabando",
@@ -3879,7 +4043,8 @@
       ],
       "skus": [
         {
-          "code": "ADIDAS_GOLF_BRAIDED_STRETCH_BELT-MARINHO",
+          "code": "CIN0001-MAR",
+          "ref": "CIN0001",
           "ean": "7890000000017",
           "option_values": [
             {
@@ -3889,7 +4054,8 @@
           ]
         },
         {
-          "code": "ADIDAS_GOLF_BRAIDED_STRETCH_BELT-PRETO",
+          "code": "CIN0001-PRE",
+          "ref": "CIN0001",
           "ean": "7890000000024",
           "option_values": [
             {
@@ -3899,7 +4065,8 @@
           ]
         },
         {
-          "code": "ADIDAS_GOLF_BRAIDED_STRETCH_BELT-CINZA",
+          "code": "CIN0001-CIN",
+          "ref": "CIN0001",
           "ean": "7890000000031",
           "option_values": [
             {
@@ -3919,15 +4086,15 @@
           "body": "Material: Camurça"
         }
       ],
-      "meta_title": "adidas Golf Braided Stretch Belt — Cintos | Loja Demo",
-      "meta_description": "adidas Golf Braided Stretch Belt — Cintos. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Cinto Trançado adidas Golf — Cintos | Loja Demo",
+      "meta_description": "Cinto Trançado adidas Golf — Cintos. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "adidas-golf-braided-stretch-belt-cover.jpg"
       ]
     },
     {
       "handle": "arcteryx-rho-gloves",
-      "title": "Arc'teryx Rho Gloves",
+      "title": "Luva Arc'teryx Rho",
       "brand": "arc-teryx",
       "category": "acessorios.luvas",
       "shelf": "acabando",
@@ -3947,7 +4114,8 @@
       ],
       "skus": [
         {
-          "code": "ARCTERYX_RHO_GLOVES-PP",
+          "code": "LUV0044-P",
+          "ref": "LUV0044",
           "ean": "7890000003407",
           "option_values": [
             {
@@ -3957,7 +4125,8 @@
           ]
         },
         {
-          "code": "ARCTERYX_RHO_GLOVES-M",
+          "code": "LUV0044-M",
+          "ref": "LUV0044",
           "ean": "7890000003414",
           "option_values": [
             {
@@ -3967,7 +4136,8 @@
           ]
         },
         {
-          "code": "ARCTERYX_RHO_GLOVES-GG",
+          "code": "LUV0044-G",
+          "ref": "LUV0044",
           "ean": "7890000003421",
           "option_values": [
             {
@@ -3987,15 +4157,15 @@
           "body": "Material: Sintético"
         }
       ],
-      "meta_title": "Arc'teryx Rho Gloves — Luvas | Loja Demo",
-      "meta_description": "Arc'teryx Rho Gloves — Luvas. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Luva Arc'teryx Rho — Luvas | Loja Demo",
+      "meta_description": "Luva Arc'teryx Rho — Luvas. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "arcteryx-rho-gloves-cover.jpg"
       ]
     },
     {
       "handle": "aetrex-speed-orthotic",
-      "title": "Aetrex Speed Orthotic",
+      "title": "Palmilha Aetrex Speed Masculino",
       "brand": "aetrex",
       "category": "acessorios.palmilhas",
       "shelf": "acabando",
@@ -4021,7 +4191,8 @@
       ],
       "skus": [
         {
-          "code": "AETREX_SPEED_ORTHOTIC-7",
+          "code": "PAL0028-7",
+          "ref": "PAL0028",
           "ean": "7890000001755",
           "option_values": [
             {
@@ -4031,7 +4202,8 @@
           ]
         },
         {
-          "code": "AETREX_SPEED_ORTHOTIC-8",
+          "code": "PAL0028-8",
+          "ref": "PAL0028",
           "ean": "7890000001762",
           "option_values": [
             {
@@ -4041,7 +4213,8 @@
           ]
         },
         {
-          "code": "AETREX_SPEED_ORTHOTIC-9",
+          "code": "PAL0028-9",
+          "ref": "PAL0028",
           "ean": "7890000001779",
           "option_values": [
             {
@@ -4051,7 +4224,8 @@
           ]
         },
         {
-          "code": "AETREX_SPEED_ORTHOTIC-10",
+          "code": "PAL0028-10",
+          "ref": "PAL0028",
           "ean": "7890000001786",
           "option_values": [
             {
@@ -4061,7 +4235,8 @@
           ]
         },
         {
-          "code": "AETREX_SPEED_ORTHOTIC-11",
+          "code": "PAL0028-11",
+          "ref": "PAL0028",
           "ean": "7890000001793",
           "option_values": [
             {
@@ -4071,7 +4246,8 @@
           ]
         },
         {
-          "code": "AETREX_SPEED_ORTHOTIC-12",
+          "code": "PAL0028-12",
+          "ref": "PAL0028",
           "ean": "7890000001809",
           "option_values": [
             {
@@ -4081,7 +4257,8 @@
           ]
         },
         {
-          "code": "AETREX_SPEED_ORTHOTIC-13",
+          "code": "PAL0028-13",
+          "ref": "PAL0028",
           "ean": "7890000001816",
           "option_values": [
             {
@@ -4091,7 +4268,8 @@
           ]
         },
         {
-          "code": "AETREX_SPEED_ORTHOTIC-14",
+          "code": "PAL0028-14",
+          "ref": "PAL0028",
           "ean": "7890000001823",
           "option_values": [
             {
@@ -4101,7 +4279,8 @@
           ]
         },
         {
-          "code": "AETREX_SPEED_ORTHOTIC-15",
+          "code": "PAL0028-15",
+          "ref": "PAL0028",
           "ean": "7890000001830",
           "option_values": [
             {
@@ -4124,15 +4303,15 @@
           "body": "Material: Mesh · Solado: Poliuretano · Peso: 57 g (por pé)"
         }
       ],
-      "meta_title": "Aetrex Speed Orthotic — Palmilhas | Loja Demo",
-      "meta_description": "Aetrex Speed Orthotic — Palmilhas. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Palmilha Aetrex Speed Masculino — Palmilhas | Loja Demo",
+      "meta_description": "Palmilha Aetrex Speed Masculino — Palmilhas. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "aetrex-speed-orthotic-cover.jpg"
       ]
     },
     {
       "handle": "black-clover-cyprus-3-snapback-adjustable-hat",
-      "title": "Black Clover Cyprus 3 Snapback Adjustable Hat",
+      "title": "Boné Black Clover Cyprus 3",
       "brand": "black-clover",
       "category": "acessorios.bones",
       "shelf": "acabando",
@@ -4142,7 +4321,8 @@
       "description": "Redefina o seu jogo de headwear com o boné Black Clover Cyprus 3, onde o conforto ajustável encontra um toque afiado e sofisticado. Desenhado no clássico corte Black Clover, este boné é feito para toda ocasi",
       "skus": [
         {
-          "code": "BLACK_CLOVER_CYPRUS_3_SNAPBACK_ADJUSTABLE_HAT",
+          "code": "BON0087",
+          "ref": "BON0087",
           "ean": "7890000006101"
         }
       ],
@@ -4156,15 +4336,15 @@
           "body": "Material: Sintético"
         }
       ],
-      "meta_title": "Black Clover Cyprus 3 Snapback Adjustable Hat — Bones | Loja Demo",
-      "meta_description": "Black Clover Cyprus 3 Snapback Adjustable Hat — Bones. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Boné Black Clover Cyprus 3 — Bones | Loja Demo",
+      "meta_description": "Boné Black Clover Cyprus 3 — Bones. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "black-clover-cyprus-3-snapback-adjustable-hat-cover.jpg"
       ]
     },
     {
       "handle": "barefoot-dreams-cozychic-mosaic-wrap",
-      "title": "Barefoot Dreams CozyChic Mosaic Wrap",
+      "title": "Xale Barefoot Dreams CozyChic",
       "brand": "barefoot-dreams",
       "category": "acessorios.cachecois",
       "shelf": "acabando",
@@ -4183,7 +4363,8 @@
       ],
       "skus": [
         {
-          "code": "BAREFOOT_DREAMS_COZYCHIC_MOSAIC_WRAP-ROSA",
+          "code": "XAL0067-ROS",
+          "ref": "XAL0067",
           "ean": "7890000004237",
           "option_values": [
             {
@@ -4193,7 +4374,8 @@
           ]
         },
         {
-          "code": "BAREFOOT_DREAMS_COZYCHIC_MOSAIC_WRAP-MARROM",
+          "code": "XAL0067-MRR",
+          "ref": "XAL0067",
           "ean": "7890000004244",
           "option_values": [
             {
@@ -4215,15 +4397,15 @@
           "body": "Material: Sintético · Amortecimento: Baixo"
         }
       ],
-      "meta_title": "Barefoot Dreams CozyChic Mosaic Wrap — Cachecóis | Loja Demo",
-      "meta_description": "Barefoot Dreams CozyChic Mosaic Wrap — Cachecóis. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Xale Barefoot Dreams CozyChic — Cachecóis | Loja Demo",
+      "meta_description": "Xale Barefoot Dreams CozyChic — Cachecóis. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "barefoot-dreams-cozychic-mosaic-wrap-cover.jpg"
       ]
     },
     {
       "handle": "adidas-kids-vl-court-3-0-shoes-little-kid-big-kid",
-      "title": "adidas Kids VL Court 3.0 Shoes (Little Kid/Big Kid)",
+      "title": "Tênis Infantil adidas VL Court 3.0",
       "brand": "adidas-kids",
       "category": "tenis.casual",
       "shelf": "outlet-kids",
@@ -4255,7 +4437,8 @@
       ],
       "skus": [
         {
-          "code": "ADIDAS_KIDS_VL_COURT_3_0_SHOES_LITTLE_KID_BIG_KID-27-PINK",
+          "code": "TEN0021-PIN-27",
+          "ref": "TEN0021",
           "ean": "7890000001212",
           "option_values": [
             {
@@ -4269,7 +4452,8 @@
           ]
         },
         {
-          "code": "ADIDAS_KIDS_VL_COURT_3_0_SHOES_LITTLE_KID_BIG_KID-27-MARROM",
+          "code": "TEN0021-MRR-27",
+          "ref": "TEN0021",
           "ean": "7890000001229",
           "option_values": [
             {
@@ -4283,7 +4467,8 @@
           ]
         },
         {
-          "code": "ADIDAS_KIDS_VL_COURT_3_0_SHOES_LITTLE_KID_BIG_KID-28-PINK",
+          "code": "TEN0021-PIN-28",
+          "ref": "TEN0021",
           "ean": "7890000001236",
           "option_values": [
             {
@@ -4297,7 +4482,8 @@
           ]
         },
         {
-          "code": "ADIDAS_KIDS_VL_COURT_3_0_SHOES_LITTLE_KID_BIG_KID-28-MARROM",
+          "code": "TEN0021-MRR-28",
+          "ref": "TEN0021",
           "ean": "7890000001243",
           "option_values": [
             {
@@ -4311,7 +4497,8 @@
           ]
         },
         {
-          "code": "ADIDAS_KIDS_VL_COURT_3_0_SHOES_LITTLE_KID_BIG_KID-29-PINK",
+          "code": "TEN0021-PIN-29",
+          "ref": "TEN0021",
           "ean": "7890000001250",
           "option_values": [
             {
@@ -4325,7 +4512,8 @@
           ]
         },
         {
-          "code": "ADIDAS_KIDS_VL_COURT_3_0_SHOES_LITTLE_KID_BIG_KID-29-MARROM",
+          "code": "TEN0021-MRR-29",
+          "ref": "TEN0021",
           "ean": "7890000001267",
           "option_values": [
             {
@@ -4339,7 +4527,8 @@
           ]
         },
         {
-          "code": "ADIDAS_KIDS_VL_COURT_3_0_SHOES_LITTLE_KID_BIG_KID-30-PINK",
+          "code": "TEN0021-PIN-30",
+          "ref": "TEN0021",
           "ean": "7890000001274",
           "option_values": [
             {
@@ -4353,7 +4542,8 @@
           ]
         },
         {
-          "code": "ADIDAS_KIDS_VL_COURT_3_0_SHOES_LITTLE_KID_BIG_KID-30-MARROM",
+          "code": "TEN0021-MRR-30",
+          "ref": "TEN0021",
           "ean": "7890000001281",
           "option_values": [
             {
@@ -4367,7 +4557,8 @@
           ]
         },
         {
-          "code": "ADIDAS_KIDS_VL_COURT_3_0_SHOES_LITTLE_KID_BIG_KID-31-PINK",
+          "code": "TEN0021-PIN-31",
+          "ref": "TEN0021",
           "ean": "7890000001298",
           "option_values": [
             {
@@ -4381,7 +4572,8 @@
           ]
         },
         {
-          "code": "ADIDAS_KIDS_VL_COURT_3_0_SHOES_LITTLE_KID_BIG_KID-31-MARROM",
+          "code": "TEN0021-MRR-31",
+          "ref": "TEN0021",
           "ean": "7890000001304",
           "option_values": [
             {
@@ -4395,7 +4587,8 @@
           ]
         },
         {
-          "code": "ADIDAS_KIDS_VL_COURT_3_0_SHOES_LITTLE_KID_BIG_KID-32-PINK",
+          "code": "TEN0021-PIN-32",
+          "ref": "TEN0021",
           "ean": "7890000001311",
           "option_values": [
             {
@@ -4409,7 +4602,8 @@
           ]
         },
         {
-          "code": "ADIDAS_KIDS_VL_COURT_3_0_SHOES_LITTLE_KID_BIG_KID-32-MARROM",
+          "code": "TEN0021-MRR-32",
+          "ref": "TEN0021",
           "ean": "7890000001328",
           "option_values": [
             {
@@ -4423,7 +4617,8 @@
           ]
         },
         {
-          "code": "ADIDAS_KIDS_VL_COURT_3_0_SHOES_LITTLE_KID_BIG_KID-33-PINK",
+          "code": "TEN0021-PIN-33",
+          "ref": "TEN0021",
           "ean": "7890000001335",
           "option_values": [
             {
@@ -4437,7 +4632,8 @@
           ]
         },
         {
-          "code": "ADIDAS_KIDS_VL_COURT_3_0_SHOES_LITTLE_KID_BIG_KID-33-MARROM",
+          "code": "TEN0021-MRR-33",
+          "ref": "TEN0021",
           "ean": "7890000001342",
           "option_values": [
             {
@@ -4451,7 +4647,8 @@
           ]
         },
         {
-          "code": "ADIDAS_KIDS_VL_COURT_3_0_SHOES_LITTLE_KID_BIG_KID-34-PINK",
+          "code": "TEN0021-PIN-34",
+          "ref": "TEN0021",
           "ean": "7890000001359",
           "option_values": [
             {
@@ -4465,7 +4662,8 @@
           ]
         },
         {
-          "code": "ADIDAS_KIDS_VL_COURT_3_0_SHOES_LITTLE_KID_BIG_KID-34-MARROM",
+          "code": "TEN0021-MRR-34",
+          "ref": "TEN0021",
           "ean": "7890000001366",
           "option_values": [
             {
@@ -4493,8 +4691,8 @@
           "body": "Material: Camurça · Solado: Borracha · Fechamento: Cadarço"
         }
       ],
-      "meta_title": "adidas Kids VL Court 3.0 Shoes (Little Kid/Big Kid) — Casual | Loja Demo",
-      "meta_description": "adidas Kids VL Court 3.0 Shoes (Little Kid/Big Kid) — Casual. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Tênis Infantil adidas VL Court 3.0 — Casual | Loja Demo",
+      "meta_description": "Tênis Infantil adidas VL Court 3.0 — Casual. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "adidas-kids-vl-court-3-0-shoes-little-kid-big-kid-cover.jpg",
         "adidas-kids-vl-court-3-0-shoes-little-kid-big-kid-gallery-2.jpg",
@@ -4504,7 +4702,7 @@
     },
     {
       "handle": "nike-kids-cosmic-runner-se-2-infant-toddler",
-      "title": "Nike Kids Cosmic Runner SE 2 (Infant/Toddler)",
+      "title": "Tênis Bebê Nike Cosmic Runner SE 2",
       "brand": "nike-kids",
       "category": "tenis.corrida",
       "shelf": "outlet-kids",
@@ -4528,7 +4726,8 @@
       ],
       "skus": [
         {
-          "code": "NIKE_KIDS_COSMIC_RUNNER_SE_2_INFANT_TODDLER-19",
+          "code": "TCO1249-19",
+          "ref": "TCO1249",
           "ean": "7890000171861",
           "option_values": [
             {
@@ -4538,7 +4737,8 @@
           ]
         },
         {
-          "code": "NIKE_KIDS_COSMIC_RUNNER_SE_2_INFANT_TODDLER-20",
+          "code": "TCO1249-20",
+          "ref": "TCO1249",
           "ean": "7890000171878",
           "option_values": [
             {
@@ -4548,7 +4748,8 @@
           ]
         },
         {
-          "code": "NIKE_KIDS_COSMIC_RUNNER_SE_2_INFANT_TODDLER-21",
+          "code": "TCO1249-21",
+          "ref": "TCO1249",
           "ean": "7890000171885",
           "option_values": [
             {
@@ -4558,7 +4759,8 @@
           ]
         },
         {
-          "code": "NIKE_KIDS_COSMIC_RUNNER_SE_2_INFANT_TODDLER-22",
+          "code": "TCO1249-22",
+          "ref": "TCO1249",
           "ean": "7890000171892",
           "option_values": [
             {
@@ -4568,7 +4770,8 @@
           ]
         },
         {
-          "code": "NIKE_KIDS_COSMIC_RUNNER_SE_2_INFANT_TODDLER-23",
+          "code": "TCO1249-23",
+          "ref": "TCO1249",
           "ean": "7890000171908",
           "option_values": [
             {
@@ -4578,7 +4781,8 @@
           ]
         },
         {
-          "code": "NIKE_KIDS_COSMIC_RUNNER_SE_2_INFANT_TODDLER-25",
+          "code": "TCO1249-25",
+          "ref": "TCO1249",
           "ean": "7890000171915",
           "option_values": [
             {
@@ -4588,7 +4792,8 @@
           ]
         },
         {
-          "code": "NIKE_KIDS_COSMIC_RUNNER_SE_2_INFANT_TODDLER-26",
+          "code": "TCO1249-26",
+          "ref": "TCO1249",
           "ean": "7890000171922",
           "option_values": [
             {
@@ -4611,15 +4816,15 @@
           "body": "Material: Mesh · Solado: Borracha · Fechamento: Velcro"
         }
       ],
-      "meta_title": "Nike Kids Cosmic Runner SE 2 (Infant/Toddler) — Corrida | Loja Demo",
-      "meta_description": "Nike Kids Cosmic Runner SE 2 (Infant/Toddler) — Corrida. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Tênis Bebê Nike Cosmic Runner SE 2 — Corrida | Loja Demo",
+      "meta_description": "Tênis Bebê Nike Cosmic Runner SE 2 — Corrida. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "nike-kids-cosmic-runner-se-2-infant-toddler-cover.jpg"
       ]
     },
     {
       "handle": "adidas-kids-goletto-ix-firm-ground-multi-ground-soccer-cleats-toddler-little-kid-big-kid",
-      "title": "adidas Kids Goletto Ix Firm Ground/Multi Ground Soccer Cleats (Toddler/Little Kid/Big Kid)",
+      "title": "Chuteira Infantil adidas Goletto Ix",
       "brand": "adidas-kids",
       "category": "tenis.futebol",
       "shelf": "outlet-kids",
@@ -4639,7 +4844,8 @@
       ],
       "skus": [
         {
-          "code": "ADIDAS_KIDS_GOLETTO_IX_FIRM_GROUND_MULTI_GROUND_SOCCER_CLEATS_TODDLER_LITTLE_KID_BIG_KID-AZUL",
+          "code": "CHU0010-AZU",
+          "ref": "CHU0010",
           "ean": "7890000000444",
           "option_values": [
             {
@@ -4649,7 +4855,8 @@
           ]
         },
         {
-          "code": "ADIDAS_KIDS_GOLETTO_IX_FIRM_GROUND_MULTI_GROUND_SOCCER_CLEATS_TODDLER_LITTLE_KID_BIG_KID-PRETO",
+          "code": "CHU0010-PRE",
+          "ref": "CHU0010",
           "ean": "7890000000451",
           "option_values": [
             {
@@ -4659,7 +4866,8 @@
           ]
         },
         {
-          "code": "ADIDAS_KIDS_GOLETTO_IX_FIRM_GROUND_MULTI_GROUND_SOCCER_CLEATS_TODDLER_LITTLE_KID_BIG_KID-BRANCO",
+          "code": "CHU0010-BRA",
+          "ref": "CHU0010",
           "ean": "7890000000468",
           "option_values": [
             {
@@ -4684,22 +4892,22 @@
           "body": "Material: Couro · Solado: Borracha · Fechamento: Cadarço · Peso: 170 g (por pé)"
         }
       ],
-      "meta_title": "adidas Kids Goletto Ix Firm Ground/Multi Ground Soccer Cleats (Toddler/Little Kid/Big Kid) — Futebol | Loja Demo",
-      "meta_description": "adidas Kids Goletto Ix Firm Ground/Multi Ground Soccer Cleats (Toddler/Little Kid/Big Kid) — Futebol. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Chuteira Infantil adidas Goletto Ix — Futebol | Loja Demo",
+      "meta_description": "Chuteira Infantil adidas Goletto Ix — Futebol. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "adidas-kids-goletto-ix-firm-ground-multi-ground-soccer-cleats-toddler-little-kid-big-kid-cover.jpg"
       ]
     },
     {
       "handle": "columbia-kids-dart-canyon-low-little-kid-big-kid",
-      "title": "Columbia Kids Dart Canyon Low (Little Kid/Big Kid)",
+      "title": "Tênis Trilha Infantil Columbia Dart",
       "brand": "columbia-kids",
       "category": "tenis.trilha",
       "shelf": "outlet-kids",
       "amount": 11990,
       "compare_at_amount": 29000,
       "stock": 6,
-      "description": "Fique bem e se sinta bem em qualquer clima com o calçado Columbia Kids Dart Canyon Low (Little Kid/Big Kid), feito para mantê-lo confortável e protegido durante toda a estação. Este calçado baixo é",
+      "description": "Fique bem e se sinta bem em qualquer clima com o calçado Tênis Trilha Infantil Columbia Dart, feito para mantê-lo confortável e protegido durante toda a estação. Este calçado baixo é",
       "options": [
         {
           "name": "Tamanho",
@@ -4712,7 +4920,8 @@
       ],
       "skus": [
         {
-          "code": "COLUMBIA_KIDS_DART_CANYON_LOW_LITTLE_KID_BIG_KID-32",
+          "code": "TTL0127-32",
+          "ref": "TTL0127",
           "ean": "7890000011303",
           "option_values": [
             {
@@ -4722,7 +4931,8 @@
           ]
         },
         {
-          "code": "COLUMBIA_KIDS_DART_CANYON_LOW_LITTLE_KID_BIG_KID-33",
+          "code": "TTL0127-33",
+          "ref": "TTL0127",
           "ean": "7890000011310",
           "option_values": [
             {
@@ -4732,7 +4942,8 @@
           ]
         },
         {
-          "code": "COLUMBIA_KIDS_DART_CANYON_LOW_LITTLE_KID_BIG_KID-34",
+          "code": "TTL0127-34",
+          "ref": "TTL0127",
           "ean": "7890000011327",
           "option_values": [
             {
@@ -4758,15 +4969,15 @@
           "body": "Material: Lona · Fechamento: Velcro · Amortecimento: Alto · Peso: 227 g (por pé)"
         }
       ],
-      "meta_title": "Columbia Kids Dart Canyon Low (Little Kid/Big Kid) — Trilha | Loja Demo",
-      "meta_description": "Columbia Kids Dart Canyon Low (Little Kid/Big Kid) — Trilha. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Tênis Trilha Infantil Columbia Dart — Trilha | Loja Demo",
+      "meta_description": "Tênis Trilha Infantil Columbia Dart — Trilha. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "columbia-kids-dart-canyon-low-little-kid-big-kid-cover.jpg"
       ]
     },
     {
       "handle": "nike-kids-team-hustle-d-12-se-little-kid",
-      "title": "Nike Kids Team Hustle D 12 SE (Little Kid)",
+      "title": "Tênis Treino Infantil Nike Team SE",
       "brand": "nike-kids",
       "category": "tenis.treino",
       "shelf": "outlet-kids",
@@ -4791,7 +5002,8 @@
       ],
       "skus": [
         {
-          "code": "NIKE_KIDS_TEAM_HUSTLE_D_12_SE_LITTLE_KID-27",
+          "code": "TTR1277-27",
+          "ref": "TTR1277",
           "ean": "7890000178440",
           "option_values": [
             {
@@ -4801,7 +5013,8 @@
           ]
         },
         {
-          "code": "NIKE_KIDS_TEAM_HUSTLE_D_12_SE_LITTLE_KID-28",
+          "code": "TTR1277-28",
+          "ref": "TTR1277",
           "ean": "7890000178457",
           "option_values": [
             {
@@ -4811,7 +5024,8 @@
           ]
         },
         {
-          "code": "NIKE_KIDS_TEAM_HUSTLE_D_12_SE_LITTLE_KID-29",
+          "code": "TTR1277-29",
+          "ref": "TTR1277",
           "ean": "7890000178464",
           "option_values": [
             {
@@ -4821,7 +5035,8 @@
           ]
         },
         {
-          "code": "NIKE_KIDS_TEAM_HUSTLE_D_12_SE_LITTLE_KID-30",
+          "code": "TTR1277-30",
+          "ref": "TTR1277",
           "ean": "7890000178471",
           "option_values": [
             {
@@ -4831,7 +5046,8 @@
           ]
         },
         {
-          "code": "NIKE_KIDS_TEAM_HUSTLE_D_12_SE_LITTLE_KID-31",
+          "code": "TTR1277-31",
+          "ref": "TTR1277",
           "ean": "7890000178488",
           "option_values": [
             {
@@ -4841,7 +5057,8 @@
           ]
         },
         {
-          "code": "NIKE_KIDS_TEAM_HUSTLE_D_12_SE_LITTLE_KID-32",
+          "code": "TTR1277-32",
+          "ref": "TTR1277",
           "ean": "7890000178495",
           "option_values": [
             {
@@ -4851,7 +5068,8 @@
           ]
         },
         {
-          "code": "NIKE_KIDS_TEAM_HUSTLE_D_12_SE_LITTLE_KID-33",
+          "code": "TTR1277-33",
+          "ref": "TTR1277",
           "ean": "7890000178501",
           "option_values": [
             {
@@ -4861,7 +5079,8 @@
           ]
         },
         {
-          "code": "NIKE_KIDS_TEAM_HUSTLE_D_12_SE_LITTLE_KID-34",
+          "code": "TTR1277-34",
+          "ref": "TTR1277",
           "ean": "7890000178518",
           "option_values": [
             {
@@ -4883,15 +5102,15 @@
           "body": "Material: Mesh · Solado: Borracha · Fechamento: Velcro"
         }
       ],
-      "meta_title": "Nike Kids Team Hustle D 12 SE (Little Kid) — Treino | Loja Demo",
-      "meta_description": "Nike Kids Team Hustle D 12 SE (Little Kid) — Treino. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Tênis Treino Infantil Nike Team SE — Treino | Loja Demo",
+      "meta_description": "Tênis Treino Infantil Nike Team SE — Treino. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "nike-kids-team-hustle-d-12-se-little-kid-cover.jpg"
       ]
     },
     {
       "handle": "bogs-kids-essential-rain-mid-toddler-little-kid-big-kid",
-      "title": "Bogs Kids Essential Rain Mid (Toddler/Little Kid/Big Kid)",
+      "title": "Galocha Infantil Bogs Essential",
       "brand": "bogs-kids",
       "category": "botas.chuva",
       "shelf": "outlet-kids",
@@ -4914,7 +5133,8 @@
       ],
       "skus": [
         {
-          "code": "BOGS_KIDS_ESSENTIAL_RAIN_MID_TODDLER_LITTLE_KID_BIG_KID-PINK",
+          "code": "GAL0094-PIN",
+          "ref": "GAL0094",
           "ean": "7890000006262",
           "option_values": [
             {
@@ -4924,7 +5144,8 @@
           ]
         },
         {
-          "code": "BOGS_KIDS_ESSENTIAL_RAIN_MID_TODDLER_LITTLE_KID_BIG_KID-PRETO",
+          "code": "GAL0094-PRE",
+          "ref": "GAL0094",
           "ean": "7890000006279",
           "option_values": [
             {
@@ -4934,7 +5155,8 @@
           ]
         },
         {
-          "code": "BOGS_KIDS_ESSENTIAL_RAIN_MID_TODDLER_LITTLE_KID_BIG_KID-CHUMBO",
+          "code": "GAL0094-CHU",
+          "ref": "GAL0094",
           "ean": "7890000006286",
           "option_values": [
             {
@@ -4944,7 +5166,8 @@
           ]
         },
         {
-          "code": "BOGS_KIDS_ESSENTIAL_RAIN_MID_TODDLER_LITTLE_KID_BIG_KID-AMARELO",
+          "code": "GAL0094-AMA",
+          "ref": "GAL0094",
           "ean": "7890000006293",
           "option_values": [
             {
@@ -4954,7 +5177,8 @@
           ]
         },
         {
-          "code": "BOGS_KIDS_ESSENTIAL_RAIN_MID_TODDLER_LITTLE_KID_BIG_KID-MARINHO",
+          "code": "GAL0094-MAR",
+          "ref": "GAL0094",
           "ean": "7890000006309",
           "option_values": [
             {
@@ -4964,7 +5188,8 @@
           ]
         },
         {
-          "code": "BOGS_KIDS_ESSENTIAL_RAIN_MID_TODDLER_LITTLE_KID_BIG_KID-TURQUESA",
+          "code": "GAL0094-TUR",
+          "ref": "GAL0094",
           "ean": "7890000006316",
           "option_values": [
             {
@@ -4986,15 +5211,15 @@
           "body": "Solado: Borracha · Peso: 390 g (por pé) · Impermeável"
         }
       ],
-      "meta_title": "Bogs Kids Essential Rain Mid (Toddler/Little Kid/Big Kid) — Chuva | Loja Demo",
-      "meta_description": "Bogs Kids Essential Rain Mid (Toddler/Little Kid/Big Kid) — Chuva. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Galocha Infantil Bogs Essential — Chuva | Loja Demo",
+      "meta_description": "Galocha Infantil Bogs Essential — Chuva. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "bogs-kids-essential-rain-mid-toddler-little-kid-big-kid-cover.jpg"
       ]
     },
     {
       "handle": "keen-kids-wanduro-mid-waterproof-little-kid-big-kid",
-      "title": "KEEN Kids Wanduro Mid Waterproof (Little Kid/Big Kid)",
+      "title": "Bota Trilha Infantil KEEN Wanduro",
       "brand": "keen-kids",
       "category": "botas.trilha",
       "shelf": "outlet-kids",
@@ -5013,7 +5238,8 @@
       ],
       "skus": [
         {
-          "code": "KEEN_KIDS_WANDURO_MID_WATERPROOF_LITTLE_KID_BIG_KID-PRETO",
+          "code": "BTR0328-PRE",
+          "ref": "BTR0328",
           "ean": "7890000027960",
           "option_values": [
             {
@@ -5023,7 +5249,8 @@
           ]
         },
         {
-          "code": "KEEN_KIDS_WANDURO_MID_WATERPROOF_LITTLE_KID_BIG_KID-AZUL",
+          "code": "BTR0328-AZU",
+          "ref": "BTR0328",
           "ean": "7890000027977",
           "option_values": [
             {
@@ -5047,15 +5274,15 @@
           "body": "Material: Sintético · Fechamento: Elástico · Peso: 283 g (por pé) · Impermeável"
         }
       ],
-      "meta_title": "KEEN Kids Wanduro Mid Waterproof (Little Kid/Big Kid) — Trilha | Loja Demo",
-      "meta_description": "KEEN Kids Wanduro Mid Waterproof (Little Kid/Big Kid) — Trilha. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Bota Trilha Infantil KEEN Wanduro — Trilha | Loja Demo",
+      "meta_description": "Bota Trilha Infantil KEEN Wanduro — Trilha. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "keen-kids-wanduro-mid-waterproof-little-kid-big-kid-cover.jpg"
       ]
     },
     {
       "handle": "mini-melissa-hip-hello-kitty-and-friends-toddler-little-kid",
-      "title": "Mini Melissa Hip + Hello Kitty And Friends (Toddler/Little Kid)",
+      "title": "Sandália Infantil Mini Melissa Hip Hello",
       "brand": "mini-melissa",
       "category": "sandalias.sandalia",
       "shelf": "outlet-kids",
@@ -5076,7 +5303,8 @@
       ],
       "skus": [
         {
-          "code": "MINI_MELISSA_HIP_HELLO_KITTY_AND_FRIENDS_TODDLER_LITTLE_KID-BRANCO",
+          "code": "SAN1200-BRA",
+          "ref": "SAN1200",
           "ean": "7890000161930",
           "option_values": [
             {
@@ -5086,7 +5314,8 @@
           ]
         },
         {
-          "code": "MINI_MELISSA_HIP_HELLO_KITTY_AND_FRIENDS_TODDLER_LITTLE_KID-PRETO",
+          "code": "SAN1200-PRE",
+          "ref": "SAN1200",
           "ean": "7890000161947",
           "option_values": [
             {
@@ -5096,7 +5325,8 @@
           ]
         },
         {
-          "code": "MINI_MELISSA_HIP_HELLO_KITTY_AND_FRIENDS_TODDLER_LITTLE_KID-PINK",
+          "code": "SAN1200-PIN",
+          "ref": "SAN1200",
           "ean": "7890000161954",
           "option_values": [
             {
@@ -5106,7 +5336,8 @@
           ]
         },
         {
-          "code": "MINI_MELISSA_HIP_HELLO_KITTY_AND_FRIENDS_TODDLER_LITTLE_KID-VERMELHO",
+          "code": "SAN1200-VRM",
+          "ref": "SAN1200",
           "ean": "7890000161961",
           "option_values": [
             {
@@ -5130,15 +5361,15 @@
           "body": "Fechamento: Velcro · Peso: 81 g (por pé) · Impermeável"
         }
       ],
-      "meta_title": "Mini Melissa Hip + Hello Kitty And Friends (Toddler/Little Kid) — Sandália | Loja Demo",
-      "meta_description": "Mini Melissa Hip + Hello Kitty And Friends (Toddler/Little Kid) — Sandália. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Sandália Infantil Mini Melissa Hip Hello — Sandália | Loja Demo",
+      "meta_description": "Sandália Infantil Mini Melissa Hip Hello — Sandália. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "mini-melissa-hip-hello-kitty-and-friends-toddler-little-kid-cover.jpg"
       ]
     },
     {
       "handle": "adidas-kids-adilette-shower-slide-toddler-little-kid-big-kid",
-      "title": "adidas Kids Adilette Shower Slide (Toddler/Little Kid/Big Kid)",
+      "title": "Slide Infantil adidas Adilette",
       "brand": "adidas-kids",
       "category": "sandalias.slide",
       "shelf": "outlet-kids",
@@ -5148,7 +5379,8 @@
       "description": "Eles vão adorar o conforto duradouro do descontraído adidas Kids Adilette Shower Slide. Com sua construção slip-on, esses calçados apresentam cabedal sintético durável, projetado com uma s",
       "skus": [
         {
-          "code": "ADIDAS_KIDS_ADILETTE_SHOWER_SLIDE_TODDLER_LITTLE_KID_BIG_KID",
+          "code": "SLI0003",
+          "ref": "SLI0003",
           "ean": "7890000000055"
         }
       ],
@@ -5164,15 +5396,15 @@
           "body": "Material: Sintético · Fechamento: Sem fechamento"
         }
       ],
-      "meta_title": "adidas Kids Adilette Shower Slide (Toddler/Little Kid/Big Kid) — Slide | Loja Demo",
-      "meta_description": "adidas Kids Adilette Shower Slide (Toddler/Little Kid/Big Kid) — Slide. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Slide Infantil adidas Adilette — Slide | Loja Demo",
+      "meta_description": "Slide Infantil adidas Adilette — Slide. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "adidas-kids-adilette-shower-slide-toddler-little-kid-big-kid-cover.jpg"
       ]
     },
     {
       "handle": "josmo-batman-slipper-toddler-little-kid",
-      "title": "Josmo Batman Slipper(Toddler/Little Kid)",
+      "title": "Pantufa Infantil Josmo Batman",
       "brand": "josmo",
       "category": "sapatos.pantufa",
       "shelf": "outlet-kids",
@@ -5193,7 +5425,8 @@
       ],
       "skus": [
         {
-          "code": "JOSMO_BATMAN_SLIPPER_TODDLER_LITTLE_KID-20",
+          "code": "PAN0312-20",
+          "ref": "PAN0312",
           "ean": "7890000027366",
           "option_values": [
             {
@@ -5203,7 +5436,8 @@
           ]
         },
         {
-          "code": "JOSMO_BATMAN_SLIPPER_TODDLER_LITTLE_KID-21",
+          "code": "PAN0312-21",
+          "ref": "PAN0312",
           "ean": "7890000027373",
           "option_values": [
             {
@@ -5213,7 +5447,8 @@
           ]
         },
         {
-          "code": "JOSMO_BATMAN_SLIPPER_TODDLER_LITTLE_KID-22",
+          "code": "PAN0312-22",
+          "ref": "PAN0312",
           "ean": "7890000027380",
           "option_values": [
             {
@@ -5223,7 +5458,8 @@
           ]
         },
         {
-          "code": "JOSMO_BATMAN_SLIPPER_TODDLER_LITTLE_KID-23",
+          "code": "PAN0312-23",
+          "ref": "PAN0312",
           "ean": "7890000027397",
           "option_values": [
             {
@@ -5246,15 +5482,15 @@
           "body": "Material: Sintético · Solado: Poliuretano"
         }
       ],
-      "meta_title": "Josmo Batman Slipper(Toddler/Little Kid) — Pantufa | Loja Demo",
-      "meta_description": "Josmo Batman Slipper(Toddler/Little Kid) — Pantufa. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Pantufa Infantil Josmo Batman — Pantufa | Loja Demo",
+      "meta_description": "Pantufa Infantil Josmo Batman — Pantufa. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "josmo-batman-slipper-toddler-little-kid-cover.jpg"
       ]
     },
     {
       "handle": "nina-kids-marissa-toddler-little-kid-big-kid",
-      "title": "Nina Kids Marissa (Toddler/Little Kid/Big Kid)",
+      "title": "Sapatilha Infantil Nina Marissa",
       "brand": "nina-kids",
       "category": "sapatos.sapatilha",
       "shelf": "outlet-kids",
@@ -5275,7 +5511,8 @@
       ],
       "skus": [
         {
-          "code": "NINA_KIDS_MARISSA_TODDLER_LITTLE_KID_BIG_KID-ROSA",
+          "code": "SAP1282-ROS",
+          "ref": "SAP1282",
           "ean": "7890000179041",
           "option_values": [
             {
@@ -5285,7 +5522,8 @@
           ]
         },
         {
-          "code": "NINA_KIDS_MARISSA_TODDLER_LITTLE_KID_BIG_KID-PRETO",
+          "code": "SAP1282-PRE",
+          "ref": "SAP1282",
           "ean": "7890000179058",
           "option_values": [
             {
@@ -5295,7 +5533,8 @@
           ]
         },
         {
-          "code": "NINA_KIDS_MARISSA_TODDLER_LITTLE_KID_BIG_KID-PRATA",
+          "code": "SAP1282-PRA",
+          "ref": "SAP1282",
           "ean": "7890000179065",
           "option_values": [
             {
@@ -5305,7 +5544,8 @@
           ]
         },
         {
-          "code": "NINA_KIDS_MARISSA_TODDLER_LITTLE_KID_BIG_KID-BRANCO",
+          "code": "SAP1282-BRA",
+          "ref": "SAP1282",
           "ean": "7890000179072",
           "option_values": [
             {
@@ -5327,15 +5567,15 @@
           "body": "Material: Couro · Fechamento: Zíper · Peso: 142 g (por pé)"
         }
       ],
-      "meta_title": "Nina Kids Marissa (Toddler/Little Kid/Big Kid) — Sapatilha | Loja Demo",
-      "meta_description": "Nina Kids Marissa (Toddler/Little Kid/Big Kid) — Sapatilha. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Sapatilha Infantil Nina Marissa — Sapatilha | Loja Demo",
+      "meta_description": "Sapatilha Infantil Nina Marissa — Sapatilha. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "nina-kids-marissa-toddler-little-kid-big-kid-cover.jpg"
       ]
     },
     {
       "handle": "florsheim-kids-reveal-cap-toe-ox-jr-toddler-little-kid-big-kid",
-      "title": "Florsheim Kids Reveal Cap Toe Ox, Jr. (Toddler/Little Kid/Big Kid)",
+      "title": "Sapato Infantil Florsheim Reveal Toe Ox",
       "brand": "florsheim-kids",
       "category": "sapatos.social",
       "shelf": "outlet-kids",
@@ -5355,7 +5595,8 @@
       ],
       "skus": [
         {
-          "code": "FLORSHEIM_KIDS_REVEAL_CAP_TOE_OX_JR_TODDLER_LITTLE_KID_BIG_KID-BRANCO",
+          "code": "SSO0195-BRA",
+          "ref": "SSO0195",
           "ean": "7890000018197",
           "option_values": [
             {
@@ -5365,7 +5606,8 @@
           ]
         },
         {
-          "code": "FLORSHEIM_KIDS_REVEAL_CAP_TOE_OX_JR_TODDLER_LITTLE_KID_BIG_KID-PRETO",
+          "code": "SSO0195-PRE",
+          "ref": "SSO0195",
           "ean": "7890000018203",
           "option_values": [
             {
@@ -5375,7 +5617,8 @@
           ]
         },
         {
-          "code": "FLORSHEIM_KIDS_REVEAL_CAP_TOE_OX_JR_TODDLER_LITTLE_KID_BIG_KID-CARAMELO",
+          "code": "SSO0195-CAR",
+          "ref": "SSO0195",
           "ean": "7890000018210",
           "option_values": [
             {
@@ -5398,15 +5641,15 @@
           "body": "Material: Couro · Solado: Poliuretano · Fechamento: Cadarço · Peso: 227 g (por pé)"
         }
       ],
-      "meta_title": "Florsheim Kids Reveal Cap Toe Ox, Jr. (Toddler/Little Kid/Big Kid) — Social | Loja Demo",
-      "meta_description": "Florsheim Kids Reveal Cap Toe Ox, Jr. (Toddler/Little Kid/Big Kid) — Social. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Sapato Infantil Florsheim Reveal Toe Ox — Social | Loja Demo",
+      "meta_description": "Sapato Infantil Florsheim Reveal Toe Ox — Social. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "florsheim-kids-reveal-cap-toe-ox-jr-toddler-little-kid-big-kid-cover.jpg"
       ]
     },
     {
       "handle": "columbia-core-iii-gloves-little-kid-big-kid",
-      "title": "Columbia Core III Gloves (Little Kid/Big Kid)",
+      "title": "Luva Infantil Columbia Core III",
       "brand": "columbia",
       "category": "acessorios.luvas",
       "shelf": "outlet-kids",
@@ -5416,7 +5659,8 @@
       "description": "Mantenha as mãos dos seus pequenos aquecidas e protegidas escolhendo as luvas Columbia Kids Core III. Estas luvas apresentam materiais respiráveis em múltiplas camadas com a tecnologia Omni-Tech para repelir a água e liberar",
       "skus": [
         {
-          "code": "COLUMBIA_CORE_III_GLOVES_LITTLE_KID_BIG_KID",
+          "code": "LUV0125",
+          "ref": "LUV0125",
           "ean": "7890000011280"
         }
       ],
@@ -5432,15 +5676,15 @@
           "body": "Material: Sintético · Solado: Poliuretano · Fechamento: Velcro"
         }
       ],
-      "meta_title": "Columbia Core III Gloves (Little Kid/Big Kid) — Luvas | Loja Demo",
-      "meta_description": "Columbia Core III Gloves (Little Kid/Big Kid) — Luvas. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Luva Infantil Columbia Core III — Luvas | Loja Demo",
+      "meta_description": "Luva Infantil Columbia Core III — Luvas. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "columbia-core-iii-gloves-little-kid-big-kid-cover.jpg"
       ]
     },
     {
       "handle": "adidas-kids-athletic-cushioned-6-pack-crew-little-kid-big-kid",
-      "title": "adidas Kids Athletic Cushioned 6-Pack Crew (Little Kid/Big Kid)",
+      "title": "Meia Infantil Kit 6 adidas",
       "brand": "adidas-kids",
       "category": "acessorios.meias",
       "shelf": "outlet-kids",
@@ -5466,7 +5710,8 @@
       ],
       "skus": [
         {
-          "code": "ADIDAS_KIDS_ATHLETIC_CUSHIONED_6_PACK_CREW_LITTLE_KID_BIG_KID-M-BRANCO",
+          "code": "MEI0004-BRA-M",
+          "ref": "MEI0004",
           "ean": "7890000000062",
           "option_values": [
             {
@@ -5480,7 +5725,8 @@
           ]
         },
         {
-          "code": "ADIDAS_KIDS_ATHLETIC_CUSHIONED_6_PACK_CREW_LITTLE_KID_BIG_KID-M-CINZA",
+          "code": "MEI0004-CIN-M",
+          "ref": "MEI0004",
           "ean": "7890000000079",
           "option_values": [
             {
@@ -5494,7 +5740,8 @@
           ]
         },
         {
-          "code": "ADIDAS_KIDS_ATHLETIC_CUSHIONED_6_PACK_CREW_LITTLE_KID_BIG_KID-G-BRANCO",
+          "code": "MEI0004-BRA-G",
+          "ref": "MEI0004",
           "ean": "7890000000086",
           "option_values": [
             {
@@ -5508,7 +5755,8 @@
           ]
         },
         {
-          "code": "ADIDAS_KIDS_ATHLETIC_CUSHIONED_6_PACK_CREW_LITTLE_KID_BIG_KID-G-CINZA",
+          "code": "MEI0004-CIN-G",
+          "ref": "MEI0004",
           "ean": "7890000000093",
           "option_values": [
             {
@@ -5532,15 +5780,15 @@
           "body": "Material: Mesh"
         }
       ],
-      "meta_title": "adidas Kids Athletic Cushioned 6-Pack Crew (Little Kid/Big Kid) — Meias | Loja Demo",
-      "meta_description": "adidas Kids Athletic Cushioned 6-Pack Crew (Little Kid/Big Kid) — Meias. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Meia Infantil Kit 6 adidas — Meias | Loja Demo",
+      "meta_description": "Meia Infantil Kit 6 adidas — Meias. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "adidas-kids-athletic-cushioned-6-pack-crew-little-kid-big-kid-cover.jpg"
       ]
     },
     {
       "handle": "callaway-cg-junior-tour-kids-adjustable-hat",
-      "title": "Callaway CG Junior Tour Kids Adjustable Hat",
+      "title": "Boné Infantil Callaway CG Tour",
       "brand": "callaway",
       "category": "acessorios.bones",
       "shelf": "outlet-kids",
@@ -5559,7 +5807,8 @@
       ],
       "skus": [
         {
-          "code": "CALLAWAY_CG_JUNIOR_TOUR_KIDS_ADJUSTABLE_HAT-BRANCO",
+          "code": "BON0112-BRA",
+          "ref": "BON0112",
           "ean": "7890000007122",
           "option_values": [
             {
@@ -5569,7 +5818,8 @@
           ]
         },
         {
-          "code": "CALLAWAY_CG_JUNIOR_TOUR_KIDS_ADJUSTABLE_HAT-PRETO",
+          "code": "BON0112-PRE",
+          "ref": "BON0112",
           "ean": "7890000007139",
           "option_values": [
             {
@@ -5589,15 +5839,15 @@
           "body": "Material: Sintético"
         }
       ],
-      "meta_title": "Callaway CG Junior Tour Kids Adjustable Hat — Bones | Loja Demo",
-      "meta_description": "Callaway CG Junior Tour Kids Adjustable Hat — Bones. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Boné Infantil Callaway CG Tour — Bones | Loja Demo",
+      "meta_description": "Boné Infantil Callaway CG Tour — Bones. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "callaway-cg-junior-tour-kids-adjustable-hat-cover.jpg"
       ]
     },
     {
       "handle": "ugg-kids-bixbee-and-beanie-infant-toddler",
-      "title": "UGG Kids Bixbee and Beanie (Infant/Toddler)",
+      "title": "Gorro Infantil UGG Bixbee",
       "brand": "ugg-kids",
       "category": "acessorios.cachecois",
       "shelf": "outlet-kids",
@@ -5607,7 +5857,8 @@
       "description": "Os materiais primários que compõem este produto contêm no mínimo 20% de conteúdo reciclado.",
       "skus": [
         {
-          "code": "UGG_KIDS_BIXBEE_AND_BEANIE_INFANT_TODDLER",
+          "code": "GOR1502",
+          "ref": "GOR1502",
           "ean": "7890000195485"
         }
       ],
@@ -5622,15 +5873,15 @@
           "body": "Material: Sintético · Fechamento: Velcro"
         }
       ],
-      "meta_title": "UGG Kids Bixbee and Beanie (Infant/Toddler) — Cachecóis | Loja Demo",
-      "meta_description": "UGG Kids Bixbee and Beanie (Infant/Toddler) — Cachecóis. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Gorro Infantil UGG Bixbee — Cachecóis | Loja Demo",
+      "meta_description": "Gorro Infantil UGG Bixbee — Cachecóis. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "ugg-kids-bixbee-and-beanie-infant-toddler-cover.jpg"
       ]
     },
     {
       "handle": "mens-johnston-murphy-colby-plain-toe",
-      "title": "Johnston & Murphy Colby Plain Toe",
+      "title": "Sapato Social Johnston & Murphy Colby",
       "brand": "johnston-murphy",
       "category": "sapatos.social",
       "shelf": "acabando",
@@ -5650,7 +5901,8 @@
       ],
       "skus": [
         {
-          "code": "MENS_JOHNSTON_MURPHY_COLBY_PLAIN_TOE-40",
+          "code": "SSO0756-40",
+          "ref": "SSO0756",
           "ean": "7890000084925",
           "option_values": [
             {
@@ -5660,7 +5912,8 @@
           ]
         },
         {
-          "code": "MENS_JOHNSTON_MURPHY_COLBY_PLAIN_TOE-41",
+          "code": "SSO0756-41",
+          "ref": "SSO0756",
           "ean": "7890000084932",
           "option_values": [
             {
@@ -5670,7 +5923,8 @@
           ]
         },
         {
-          "code": "MENS_JOHNSTON_MURPHY_COLBY_PLAIN_TOE-42",
+          "code": "SSO0756-42",
+          "ref": "SSO0756",
           "ean": "7890000084949",
           "option_values": [
             {
@@ -5694,22 +5948,22 @@
           "body": "Material: Couro · Solado: Borracha · Fechamento: Cadarço · Peso: 272 g (por pé)"
         }
       ],
-      "meta_title": "Johnston & Murphy Colby Plain Toe — Social | Loja Demo",
-      "meta_description": "Johnston & Murphy Colby Plain Toe — Social. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Sapato Social Johnston & Murphy Colby — Social | Loja Demo",
+      "meta_description": "Sapato Social Johnston & Murphy Colby — Social. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "mens-johnston-murphy-colby-plain-toe-cover.jpg"
       ]
     },
     {
       "handle": "mens-ugg-ascot-leather",
-      "title": "UGG Ascot Leather",
+      "title": "Pantufa UGG Ascot Couro",
       "brand": "ugg",
       "category": "sapatos.pantufa",
       "shelf": "quase-de-graca",
       "amount": 24990,
       "compare_at_amount": 69000,
       "stock": 5,
-      "description": "Entre no conforto puro com este favorito atemporal: o chinelo UGG Ascot Leather. Feito com cabedal em couro ou camurça, em um formato de calçar.",
+      "description": "Entre no conforto puro com este favorito atemporal: o chinelo Pantufa UGG Ascot Couro. Feito com cabedal em couro ou camurça, em um formato de calçar.",
       "options": [
         {
           "name": "Tamanho",
@@ -5727,7 +5981,8 @@
       ],
       "skus": [
         {
-          "code": "MENS_UGG_ASCOT_LEATHER-39",
+          "code": "PAN1147-39",
+          "ref": "PAN1147",
           "ean": "7890000152969",
           "option_values": [
             {
@@ -5737,7 +5992,8 @@
           ]
         },
         {
-          "code": "MENS_UGG_ASCOT_LEATHER-40",
+          "code": "PAN1147-40",
+          "ref": "PAN1147",
           "ean": "7890000152976",
           "option_values": [
             {
@@ -5747,7 +6003,8 @@
           ]
         },
         {
-          "code": "MENS_UGG_ASCOT_LEATHER-41",
+          "code": "PAN1147-41",
+          "ref": "PAN1147",
           "ean": "7890000152983",
           "option_values": [
             {
@@ -5757,7 +6014,8 @@
           ]
         },
         {
-          "code": "MENS_UGG_ASCOT_LEATHER-42",
+          "code": "PAN1147-42",
+          "ref": "PAN1147",
           "ean": "7890000152990",
           "option_values": [
             {
@@ -5767,7 +6025,8 @@
           ]
         },
         {
-          "code": "MENS_UGG_ASCOT_LEATHER-43",
+          "code": "PAN1147-43",
+          "ref": "PAN1147",
           "ean": "7890000153003",
           "option_values": [
             {
@@ -5777,7 +6036,8 @@
           ]
         },
         {
-          "code": "MENS_UGG_ASCOT_LEATHER-44",
+          "code": "PAN1147-44",
+          "ref": "PAN1147",
           "ean": "7890000153010",
           "option_values": [
             {
@@ -5787,7 +6047,8 @@
           ]
         },
         {
-          "code": "MENS_UGG_ASCOT_LEATHER-45",
+          "code": "PAN1147-45",
+          "ref": "PAN1147",
           "ean": "7890000153027",
           "option_values": [
             {
@@ -5797,7 +6058,8 @@
           ]
         },
         {
-          "code": "MENS_UGG_ASCOT_LEATHER-46",
+          "code": "PAN1147-46",
+          "ref": "PAN1147",
           "ean": "7890000153034",
           "option_values": [
             {
@@ -5820,15 +6082,15 @@
           "body": "Material: Couro · Solado: Borracha · Fechamento: Sem fechamento · Peso: 312 g (por pé)"
         }
       ],
-      "meta_title": "UGG Ascot Leather — Pantufa | Loja Demo",
-      "meta_description": "UGG Ascot Leather — Pantufa. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Pantufa UGG Ascot Couro — Pantufa | Loja Demo",
+      "meta_description": "Pantufa UGG Ascot Couro — Pantufa. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "mens-ugg-ascot-leather-cover.jpg"
       ]
     },
     {
       "handle": "womens-corral-boots-a3589",
-      "title": "Corral Boots A3589",
+      "title": "Coturno Corral A3589",
       "brand": "corral-boots",
       "category": "botas.coturno",
       "shelf": "quase-de-graca",
@@ -5852,7 +6114,8 @@
       ],
       "skus": [
         {
-          "code": "WOMENS_CORRAL_BOOTS_A3589-34",
+          "code": "COT1953-34",
+          "ref": "COT1953",
           "ean": "7890000278416",
           "option_values": [
             {
@@ -5862,7 +6125,8 @@
           ]
         },
         {
-          "code": "WOMENS_CORRAL_BOOTS_A3589-35",
+          "code": "COT1953-35",
+          "ref": "COT1953",
           "ean": "7890000278423",
           "option_values": [
             {
@@ -5872,7 +6136,8 @@
           ]
         },
         {
-          "code": "WOMENS_CORRAL_BOOTS_A3589-36",
+          "code": "COT1953-36",
+          "ref": "COT1953",
           "ean": "7890000278430",
           "option_values": [
             {
@@ -5882,7 +6147,8 @@
           ]
         },
         {
-          "code": "WOMENS_CORRAL_BOOTS_A3589-37",
+          "code": "COT1953-37",
+          "ref": "COT1953",
           "ean": "7890000278447",
           "option_values": [
             {
@@ -5892,7 +6158,8 @@
           ]
         },
         {
-          "code": "WOMENS_CORRAL_BOOTS_A3589-38",
+          "code": "COT1953-38",
+          "ref": "COT1953",
           "ean": "7890000278454",
           "option_values": [
             {
@@ -5902,7 +6169,8 @@
           ]
         },
         {
-          "code": "WOMENS_CORRAL_BOOTS_A3589-39",
+          "code": "COT1953-39",
+          "ref": "COT1953",
           "ean": "7890000278461",
           "option_values": [
             {
@@ -5912,7 +6180,8 @@
           ]
         },
         {
-          "code": "WOMENS_CORRAL_BOOTS_A3589-40",
+          "code": "COT1953-40",
+          "ref": "COT1953",
           "ean": "7890000278478",
           "option_values": [
             {
@@ -5933,22 +6202,22 @@
           "body": "Material: Couro · Solado: Couro"
         }
       ],
-      "meta_title": "Corral Boots A3589 — Coturno | Loja Demo",
-      "meta_description": "Corral Boots A3589 — Coturno. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Coturno Corral A3589 — Coturno | Loja Demo",
+      "meta_description": "Coturno Corral A3589 — Coturno. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "womens-corral-boots-a3589-cover.jpg"
       ]
     },
     {
       "handle": "womens-johnston-murphy-ali-woven-loafers",
-      "title": "Johnston & Murphy Ali Woven Loafers",
+      "title": "Mocassim Johnston & Murphy Ali Trançado",
       "brand": "johnston-murphy",
       "category": "sapatos.mocassim",
       "shelf": "quase-de-graca",
       "amount": 15990,
       "compare_at_amount": 40000,
       "stock": 4,
-      "description": "Experimente a interseção perfeita entre detalhe sofisticado e conforto acolchoado usando os Johnston & Murphy Ali Woven Loafers. Confeccionados em cabedal de couro Nappa macio, esses mocassins oferecem uma bela",
+      "description": "Experimente a interseção perfeita entre detalhe sofisticado e conforto acolchoado usando os Mocassim Johnston & Murphy Ali Trançado. Confeccionados em cabedal de couro Nappa macio, esses mocassins oferecem uma bela",
       "options": [
         {
           "name": "Tamanho",
@@ -5965,7 +6234,8 @@
       ],
       "skus": [
         {
-          "code": "WOMENS_JOHNSTON_MURPHY_ALI_WOVEN_LOAFERS-35",
+          "code": "MOC2200-35",
+          "ref": "MOC2200",
           "ean": "7890000310284",
           "option_values": [
             {
@@ -5975,7 +6245,8 @@
           ]
         },
         {
-          "code": "WOMENS_JOHNSTON_MURPHY_ALI_WOVEN_LOAFERS-36",
+          "code": "MOC2200-36",
+          "ref": "MOC2200",
           "ean": "7890000310291",
           "option_values": [
             {
@@ -5985,7 +6256,8 @@
           ]
         },
         {
-          "code": "WOMENS_JOHNSTON_MURPHY_ALI_WOVEN_LOAFERS-37",
+          "code": "MOC2200-37",
+          "ref": "MOC2200",
           "ean": "7890000310307",
           "option_values": [
             {
@@ -5995,7 +6267,8 @@
           ]
         },
         {
-          "code": "WOMENS_JOHNSTON_MURPHY_ALI_WOVEN_LOAFERS-38",
+          "code": "MOC2200-38",
+          "ref": "MOC2200",
           "ean": "7890000310314",
           "option_values": [
             {
@@ -6005,7 +6278,8 @@
           ]
         },
         {
-          "code": "WOMENS_JOHNSTON_MURPHY_ALI_WOVEN_LOAFERS-39",
+          "code": "MOC2200-39",
+          "ref": "MOC2200",
           "ean": "7890000310321",
           "option_values": [
             {
@@ -6015,7 +6289,8 @@
           ]
         },
         {
-          "code": "WOMENS_JOHNSTON_MURPHY_ALI_WOVEN_LOAFERS-40",
+          "code": "MOC2200-40",
+          "ref": "MOC2200",
           "ean": "7890000310338",
           "option_values": [
             {
@@ -6025,7 +6300,8 @@
           ]
         },
         {
-          "code": "WOMENS_JOHNSTON_MURPHY_ALI_WOVEN_LOAFERS-41",
+          "code": "MOC2200-41",
+          "ref": "MOC2200",
           "ean": "7890000310345",
           "option_values": [
             {
@@ -6048,22 +6324,22 @@
           "body": "Material: Couro · Fechamento: Sem fechamento · Peso: 272 g (por pé)"
         }
       ],
-      "meta_title": "Johnston & Murphy Ali Woven Loafers — Mocassim | Loja Demo",
-      "meta_description": "Johnston & Murphy Ali Woven Loafers — Mocassim. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Mocassim Johnston & Murphy Ali Trançado — Mocassim | Loja Demo",
+      "meta_description": "Mocassim Johnston & Murphy Ali Trançado — Mocassim. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "womens-johnston-murphy-ali-woven-loafers-cover.jpg"
       ]
     },
     {
       "handle": "mens-corral-boots-c4173",
-      "title": "Corral Boots C4173",
+      "title": "Coturno Corral C4173",
       "brand": "corral-boots",
       "category": "botas.coturno",
       "shelf": "quase-de-graca",
       "amount": 45900,
       "compare_at_amount": 129000,
       "stock": 3,
-      "description": "As Corral Boots C4173 são botas altas com bordado em tom areia, silhueta de bico quadrado estreito e saltos Cuban ao estilo cowboy. Seu cabedal de couro é projetado com alças laterais para facilitar o calçar.",
+      "description": "As Coturno Corral C4173 são botas altas com bordado em tom areia, silhueta de bico quadrado estreito e saltos Cuban ao estilo cowboy. Seu cabedal de couro é projetado com alças laterais para facilitar o calçar.",
       "options": [
         {
           "name": "Tamanho",
@@ -6077,7 +6353,8 @@
       ],
       "skus": [
         {
-          "code": "MENS_CORRAL_BOOTS_C4173-42",
+          "code": "COT0627-42",
+          "ref": "COT0627",
           "ean": "7890000063029",
           "option_values": [
             {
@@ -6087,7 +6364,8 @@
           ]
         },
         {
-          "code": "MENS_CORRAL_BOOTS_C4173-43",
+          "code": "COT0627-43",
+          "ref": "COT0627",
           "ean": "7890000063036",
           "option_values": [
             {
@@ -6097,7 +6375,8 @@
           ]
         },
         {
-          "code": "MENS_CORRAL_BOOTS_C4173-44",
+          "code": "COT0627-44",
+          "ref": "COT0627",
           "ean": "7890000063043",
           "option_values": [
             {
@@ -6107,7 +6386,8 @@
           ]
         },
         {
-          "code": "MENS_CORRAL_BOOTS_C4173-45",
+          "code": "COT0627-45",
+          "ref": "COT0627",
           "ean": "7890000063050",
           "option_values": [
             {
@@ -6130,15 +6410,15 @@
           "body": "Material: Couro · Solado: Couro"
         }
       ],
-      "meta_title": "Corral Boots C4173 — Coturno | Loja Demo",
-      "meta_description": "Corral Boots C4173 — Coturno. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Coturno Corral C4173 — Coturno | Loja Demo",
+      "meta_description": "Coturno Corral C4173 — Coturno. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "mens-corral-boots-c4173-cover.jpg"
       ]
     },
     {
       "handle": "mens-columbia-benson-ii",
-      "title": "Columbia Benson II",
+      "title": "Tênis Columbia Benson II",
       "brand": "columbia",
       "category": "tenis.casual",
       "shelf": "acabando",
@@ -6163,7 +6443,8 @@
       ],
       "skus": [
         {
-          "code": "MENS_COLUMBIA_BENSON_II-39",
+          "code": "TEN0611-39",
+          "ref": "TEN0611",
           "ean": "7890000060028",
           "option_values": [
             {
@@ -6173,7 +6454,8 @@
           ]
         },
         {
-          "code": "MENS_COLUMBIA_BENSON_II-40",
+          "code": "TEN0611-40",
+          "ref": "TEN0611",
           "ean": "7890000060035",
           "option_values": [
             {
@@ -6183,7 +6465,8 @@
           ]
         },
         {
-          "code": "MENS_COLUMBIA_BENSON_II-41",
+          "code": "TEN0611-41",
+          "ref": "TEN0611",
           "ean": "7890000060042",
           "option_values": [
             {
@@ -6193,7 +6476,8 @@
           ]
         },
         {
-          "code": "MENS_COLUMBIA_BENSON_II-42",
+          "code": "TEN0611-42",
+          "ref": "TEN0611",
           "ean": "7890000060059",
           "option_values": [
             {
@@ -6203,7 +6487,8 @@
           ]
         },
         {
-          "code": "MENS_COLUMBIA_BENSON_II-43",
+          "code": "TEN0611-43",
+          "ref": "TEN0611",
           "ean": "7890000060066",
           "option_values": [
             {
@@ -6213,7 +6498,8 @@
           ]
         },
         {
-          "code": "MENS_COLUMBIA_BENSON_II-44",
+          "code": "TEN0611-44",
+          "ref": "TEN0611",
           "ean": "7890000060073",
           "option_values": [
             {
@@ -6223,7 +6509,8 @@
           ]
         },
         {
-          "code": "MENS_COLUMBIA_BENSON_II-45",
+          "code": "TEN0611-45",
+          "ref": "TEN0611",
           "ean": "7890000060080",
           "option_values": [
             {
@@ -6233,7 +6520,8 @@
           ]
         },
         {
-          "code": "MENS_COLUMBIA_BENSON_II-46",
+          "code": "TEN0611-46",
+          "ref": "TEN0611",
           "ean": "7890000060097",
           "option_values": [
             {
@@ -6259,15 +6547,15 @@
           "body": "Material: Camurça · Solado: Borracha · Fechamento: Cadarço · Amortecimento: Alto"
         }
       ],
-      "meta_title": "Columbia Benson II — Casual | Loja Demo",
-      "meta_description": "Columbia Benson II — Casual. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Tênis Columbia Benson II — Casual | Loja Demo",
+      "meta_description": "Tênis Columbia Benson II — Casual. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "mens-columbia-benson-ii-cover.jpg"
       ]
     },
     {
       "handle": "ugg-all-weather-fluff-packable-scarf",
-      "title": "UGG All Weather Fluff Packable Scarf",
+      "title": "Cachecol UGG Weather",
       "brand": "ugg",
       "category": "acessorios.cachecois",
       "shelf": "acabando",
@@ -6286,7 +6574,8 @@
       ],
       "skus": [
         {
-          "code": "UGG_ALL_WEATHER_FLUFF_PACKABLE_SCARF-MARROM",
+          "code": "CAC1489-MRR",
+          "ref": "CAC1489",
           "ean": "7890000195164",
           "option_values": [
             {
@@ -6296,7 +6585,8 @@
           ]
         },
         {
-          "code": "UGG_ALL_WEATHER_FLUFF_PACKABLE_SCARF-VERDE",
+          "code": "CAC1489-VER",
+          "ref": "CAC1489",
           "ean": "7890000195171",
           "option_values": [
             {
@@ -6316,8 +6606,8 @@
           "body": "Material: Sintético"
         }
       ],
-      "meta_title": "UGG All Weather Fluff Packable Scarf — Cachecóis | Loja Demo",
-      "meta_description": "UGG All Weather Fluff Packable Scarf — Cachecóis. Entrega para todo o Brasil e troca fácil em até 30 dias.",
+      "meta_title": "Cachecol UGG Weather — Cachecóis | Loja Demo",
+      "meta_description": "Cachecol UGG Weather — Cachecóis. Entrega para todo o Brasil e troca fácil em até 30 dias.",
       "photos": [
         "ugg-all-weather-fluff-packable-scarf-cover.jpg"
       ]
