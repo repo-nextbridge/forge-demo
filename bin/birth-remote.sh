@@ -183,7 +183,11 @@ skip() { # <step id> <why>
 # «a gesture that refuses and does not interrupt what comes after is not a refusal, it is a warning».
 # A half-seeded box handed over as if it were born is the failure this whole file exists to make impossible,
 # so there is exactly one way past a step — `skip`, with a reason — and `die` is the only other exit.
-die() { printf '\n%s ⛔ %s\n\n%s   THE BIRTH STOPPED HERE. Nothing after this step ran, so this box is NOT born —\n%s   it is standing at whatever state the step above left. Read the step, repair, run again.\n\n' \
+# The same refusal, in the words of the mode that stopped: told "this box is NOT born", somebody who was only
+# changing banners on an open shop would reach for a rebirth, which is the one gesture that loses the orders.
+die_home() { printf '\n%s ⛔ %s\n\n%s   THE HOME UPDATE STOPPED HERE. The shop was not taken down and no order, product or price was touched;\n%s   some banners may be new and some old. Read the line above, repair, run the same command again: it converges.\n\n' \
+  "$TAG" "$*" "$TAG" "$TAG" >&2; exit 1; }
+die() { [ "${MODE:-}" != home ] || die_home "$@"; printf '\n%s ⛔ %s\n\n%s   THE BIRTH STOPPED HERE. Nothing after this step ran, so this box is NOT born —\n%s   it is standing at whatever state the step above left. Read the step, repair, run again.\n\n' \
   "$TAG" "$*" "$TAG" "$TAG" >&2; exit 1; }
 
 # ── 0a · THE HOST'S NODE, AND IT IS THE FIRST THING THIS SCRIPT DOES ───────────────────────────────────────

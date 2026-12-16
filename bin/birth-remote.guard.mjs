@@ -1180,6 +1180,20 @@ test('★ --home-only runs `seed.mjs --phase home` once per tenant, with that te
   }
 });
 
+test('★ a --home-only that stops says the shop is standing, never «this box is NOT born»', () => {
+  const p = scratch({ born: true });
+  try {
+    // No seed/dataset/storefront.json in the scratch checkout: the mode refuses before it writes.
+    const r = spawnSync('bash', [join(p.dir, 'bin/birth-remote.sh'), 'probe', '--home-only'], { cwd: p.dir, env: p.env, encoding: 'utf8' });
+    const said = `${r.stdout}${r.stderr}`;
+    assert.notEqual(r.status, 0, said);
+    assert.match(said, /THE HOME UPDATE STOPPED HERE/);
+    assert.doesNotMatch(said, /NOT born|THE BIRTH STOPPED/);
+  } finally {
+    p.cleanup();
+  }
+});
+
 // ── ★★★ v032/F — THE REMOTE WARM ASKS THE BOX'S `.env`, AND STEP 12 CAN BE ASKED AGAIN ALONE ────────────────────
 // Measured on the 09/10 rebirth of stag: step 14 closed forgecafe «not warm» on `<clone>/.env could not be read
 // (ENOENT)` — `bin/warm-box.mjs` defaults to THIS clone's `.env`, and the clone a birth runs from has none. Held
