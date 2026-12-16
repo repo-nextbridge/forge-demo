@@ -4,23 +4,23 @@
   "name": "Loja Demo (calcados, PT-BR)",
   "baseUrl": "https://media.forgecommerce.pro/demo-catalog",
   "catalog": {
-    "version": "d9949418acb39f5b",
+    "version": "a1a29cf0ea26f395",
     "count": 26,
-    "totalBytes": 38076935,
+    "totalBytes": 39026287,
     "files": [
-      "assets/banners/banner-bota.jpg",
-      "assets/banners/banner-grande-jordan-M.jpg",
-      "assets/banners/banner-grande-jordan.jpg",
-      "assets/banners/banner-grande-rosa-M.jpg",
-      "assets/banners/banner-grande-rosa.jpg",
+      "assets/banners/banner-air-max-excee-M.jpg",
+      "assets/banners/banner-air-max-excee.jpg",
+      "assets/banners/banner-dr-martens-2976.jpg",
+      "assets/banners/banner-keen-jasper-M.jpg",
+      "assets/banners/banner-keen-jasper.jpg",
+      "assets/banners/banner-paolo.jpg",
       "assets/banners/banner-shelf-aventura-kids.jpg",
-      "assets/banners/banner-shelf-aventura.jpg",
-      "assets/banners/banner-social2-M.jpg",
-      "assets/banners/banner-social2.jpg",
-      "assets/banners/banner-sportswear.jpg",
+      "assets/banners/banner-shelf-targhee-apex.jpg",
       "assets/banners/banner-strip-brinde-1200x150.jpg",
+      "assets/banners/banner-strip-calf-belt.jpg",
       "assets/banners/banner-strip-corrida-1200x150.jpg",
       "assets/banners/banner-strip-praia-1200x150.jpg",
+      "assets/banners/banner-ultraboost-5x.jpg",
       "assets/catalog/catalog-manifest.json",
       "assets/categories/icon-acessorios.png",
       "assets/categories/icon-botas.png",
@@ -41,5 +41,5 @@
     "count": 18326,
     "totalBytes": 3570382213
   },
-  "generatedAt": "2026-12-13T22:39:44.921Z"
+  "generatedAt": "2026-12-16T15:44:31.101Z"
 }
