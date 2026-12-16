@@ -91,7 +91,7 @@ import { priceOutlet } from '../seed/outlet.mjs';
 // The FORGE store's SHOP WINDOW (S4) — banners, shelves, pages and the merchandising promotions. A module of
 // its own beside the catalogue's, and it runs AFTER it for a reason the commands enforce: a shelf sourced from
 // a category and a promotion targeting a handle both resolve against products that have to be published first.
-import { seedVitrine } from '../seed/vitrine.mjs';
+import { refreshHome, seedVitrine } from '../seed/vitrine.mjs';
 // ★ THE ADMIN HOME'S WIDGET ORDER — tenant-wide, from the dataset's own declaration, and it runs for EVERY
 // tenant because the one-shot that applies it upstream runs only for the tenant the dataset is ABOUT. Its
 // header carries the measurement of the two boards and of why one of them was right by accident.
@@ -164,13 +164,20 @@ const tenant = argOf('--tenant') ?? process.env.FORGE_SEED_TENANT ?? process.env
 // commerce silence. The step is idempotent per (store, component, slot) (`seed/blocks.mjs`, held by
 // `seed/blocks.test.mjs`), so running it twice writes nothing the second time.
 //   remote:  bash bin/birth-remote.sh <env> --blocks-only      (per tenant, with the box's own tokens)
-const PHASES = ['curated', 'window', 'demo-setup'];
+//
+// ★ AND A FOURTH, `--phase home`, FOR THE SAME REASON: new banner art, links or shelves in the dataset's
+// `storefront.json` reach a standing shop without a rebirth and without a minute off the air. It runs ONLY
+// `refreshHome` and the purge — no product, price, promotion, page, setting or order is touched.
+//   ⚠️ The blocks the dataset DECLARES are converged to it: a hand edit to one of THOSE is overwritten. A block
+//   a person added beyond them is left alone (`planPlacements`).
+//   remote:  bash bin/birth-remote.sh <env> --home-only
+const PHASES = ['curated', 'window', 'demo-setup', 'home'];
 const phase = argOf('--phase') ?? 'curated';
 if (!PHASES.includes(phase)) {
   fail(
     `unknown --phase "${phase}". It is "curated" (the terrain and the curated content), "window"\n` +
-      '  (the shop window, which runs AFTER the one-shot) or "demo-setup" (ONLY this box\'s own blocks, on a\n' +
-      '  box already born). See the README.',
+      '  (the shop window, which runs AFTER the one-shot), "demo-setup" (ONLY this box\'s own blocks, on a\n' +
+      '  box already born) or "home" (ONLY the blocks storefront.json declares, on a box already born). See the README.',
   );
 }
 
@@ -1456,6 +1463,26 @@ log('demo-setup — done. Nothing else was asked of this box.');
 // ⛔ LAST — same word, same guard, same reason as the end of the curated phase below.
 await purgeStorefrontCache({ api, read, rows, log });
 } // ── end of the demo-setup phase ───────────────────────────────────────────────────────────────────────────
+
+// ── ★ ONLY THE DATASET'S HOME, on a box that is already standing. See `--phase` above. ─────────────────────────
+if (phase === 'home') {
+if (here('forge')) {
+  await refreshHome({
+    command,
+    read,
+    readAll,
+    rows,
+    log,
+    fail,
+    uploadAsset: (file) => upload(file, { library: true }),
+    resolveMedia: resolveMediaFile,
+  });
+} else {
+  log('home — the sports store is not on this tenant, skipped');
+}
+// ⛔ LAST — same word, same guard, same reason as the end of the curated phase below.
+await purgeStorefrontCache({ api, read, rows, log });
+} // ── end of the home phase ─────────────────────────────────────────────────────────────────────────────────
 
 if (phase === 'curated') {
 await stores();

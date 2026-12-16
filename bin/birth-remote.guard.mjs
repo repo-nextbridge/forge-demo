@@ -1125,6 +1125,75 @@ test('★ --blocks-only runs `seed.mjs --phase demo-setup` once per tenant, with
   }
 });
 
+// ── ★ `--home-only` — NEW BANNERS ON A BOX ALREADY STANDING, AND THE PAGE READ BACK ──────────────────────────
+test('★ --home-only runs `seed.mjs --phase home` once per tenant, with that tenant\'s token, seeds nothing else and reads the box back', () => {
+  const p = scratch({ born: true });
+  try {
+    const seedLog = join(p.dir, 'seed-calls.log');
+    writeFileSync(
+      join(p.dir, 'bin', 'seed.mjs'),
+      "import { appendFileSync } from 'node:fs';\n" +
+        `appendFileSync(${JSON.stringify(seedLog)}, JSON.stringify({ argv: process.argv.slice(2), token: process.env.FORGE_OPERATOR_TOKEN ?? '', dataset: process.env.FORGE_SEED_DATASET_DIR ?? '' }) + '\\n');\n`,
+    );
+    mkdirSync(join(p.dir, 'seed', 'dataset'), { recursive: true });
+    writeFileSync(join(p.dir, 'seed', 'dataset', 'storefront.json'), '{}');
+    for (const verifier of ['verify-seed', 'verify-content'])
+      writeFileSync(
+        join(p.dir, 'bin', `${verifier}.mjs`),
+        "import { appendFileSync } from 'node:fs';\n" +
+          `appendFileSync(${JSON.stringify(seedLog)}, JSON.stringify({ verifier: '${verifier}', argv: process.argv.slice(2), token: process.env.FORGE_OPERATOR_TOKEN ?? '' }) + '\\n');\n`,
+      );
+    // The far side answers a `.secrets` READ (`remote_secret_get`, a `sed -n`) with a token NAMED after the secret — fictional, and enough to
+    // tell the tenants apart. Everything else goes to the probe's own stub.
+    cpSync(join(p.dir, 'stub', 'ssh'), join(p.dir, 'stub', 'ssh.probe'));
+    writeFileSync(
+      join(p.dir, 'stub', 'ssh'),
+      '#!/usr/bin/env bash\ncmd="${@: -1}"\n' +
+        'if [[ "$cmd" == *".secrets"* && "$cmd" == "sed -n"* ]]; then\n' +
+        '  printf "%s\\n" "$cmd" >> "$PROBE_LOG"\n' +
+        '  name="$(printf "%s" "$cmd" | grep -o "forge-operator-token[a-z0-9-]*" | head -1)"\n' +
+        '  [ -n "$name" ] && printf "fake_%s\\n" "$name"\n  exit 0\nfi\n' +
+        `exec ${JSON.stringify(join(p.dir, 'stub', 'ssh.probe'))} "$@"\n`,
+      { mode: 0o755 },
+    );
+    const r = p.run('birth-remote.sh', ['probe', '--home-only']);
+    assert.equal(r.status, 0, `${r.stdout}\n${r.stderr}`);
+    const all = existsSync(seedLog) ? readFileSync(seedLog, 'utf8').trim().split('\n').map((l) => JSON.parse(l)) : [];
+    const calls = all.filter((c) => !c.verifier);
+    const tenants = PROBE_BOX.tenants.map((t) => t.id);
+    assert.deepEqual(
+      calls.map((c) => c.argv.join(' ').replace(/--api \S+/, '--api <origin>')),
+      tenants.map((t) => `--tenant ${t} --api <origin> --phase home`),
+      'the mode did not run the home phase exactly once per tenant',
+    );
+    // ⛔ Without it the seed reads «no dataset», writes nothing and exits 0: a green run over an untouched shop.
+    for (const c of calls) assert.equal(c.dataset, join(p.dir, 'seed', 'dataset'), 'the home phase was not told where the dataset is');
+    for (const c of calls) assert.ok(c.token.length > 0, `${c.argv.join(' ')} ran with no token`);
+    // The page is judged AFTER the last write, by both verifiers, for every tenant.
+    assert.deepEqual(all.slice(calls.length).map((c) => `${c.verifier} ${c.argv[1]}`), tenants.flatMap((t) => [`verify-seed ${t}`, `verify-content ${t}`]));
+    assert.notEqual(calls[0].token, calls[1].token, 'both tenants were handed the same credential');
+    // …and nothing that writes data on the far side was reached.
+    const far = p.read();
+    for (const gesture of SEEDING.filter((g) => g !== 'seed.mjs')) assert.ok(!far.includes(gesture), `--home-only reached ${gesture}`);
+  } finally {
+    p.cleanup();
+  }
+});
+
+test('★ a --home-only that stops says the shop is standing, never «this box is NOT born»', () => {
+  const p = scratch({ born: true });
+  try {
+    // No seed/dataset/storefront.json in the scratch checkout: the mode refuses before it writes.
+    const r = spawnSync('bash', [join(p.dir, 'bin/birth-remote.sh'), 'probe', '--home-only'], { cwd: p.dir, env: p.env, encoding: 'utf8' });
+    const said = `${r.stdout}${r.stderr}`;
+    assert.notEqual(r.status, 0, said);
+    assert.match(said, /THE HOME UPDATE STOPPED HERE/);
+    assert.doesNotMatch(said, /NOT born|THE BIRTH STOPPED/);
+  } finally {
+    p.cleanup();
+  }
+});
+
 // ── ★★★ v032/F — THE REMOTE WARM ASKS THE BOX'S `.env`, AND STEP 12 CAN BE ASKED AGAIN ALONE ────────────────────
 // Measured on the 09/10 rebirth of stag: step 14 closed forgecafe «not warm» on `<clone>/.env could not be read
 // (ENOENT)` — `bin/warm-box.mjs` defaults to THIS clone's `.env`, and the clone a birth runs from has none. Held

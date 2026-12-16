@@ -82,6 +82,41 @@ const data = JSON.parse(readFileSync(join(SEED, 'vitrine.json'), 'utf8'));
  *                uploadAsset: Function, resolveMedia: Function }}
  */
 export async function seedVitrine(port) {
+  const opened = await openWindow(port);
+  if (!opened) return;
+  const { dir, declared, store, resolve } = opened;
+
+  await installApps(port);
+  const assets = await placeBanners(port, declared, resolve);
+  await compose(port, store, declared, assets);
+  await configureApps(port, store, declared);
+  await seedPages(port, store, declared);
+  await seedPromotions(port, store, dir);
+  await announce(port, store);
+  await progressBars(port, store);
+
+  port.log('vitrine — done. Re-running this is a no-op.');
+}
+
+/**
+ * ONLY THE BLOCKS `storefront.json` DECLARES (banners and shelves), on a shop that is already open.
+ *
+ * New banner art has to reach a standing box without a rebirth, and the rest of the window has no business
+ * running for it: promotions, pages, the announcement band and the apps' settings may have been changed by the
+ * merchant since. Same two functions the birth uses, so the two cannot disagree. It installs nothing: a born
+ * shop without the app is a shop where somebody removed it.
+ */
+export async function refreshHome(port) {
+  const opened = await openWindow(port);
+  if (!opened) return;
+  const { declared, store, resolve } = opened;
+  const assets = await placeBanners(port, declared, resolve);
+  await compose(port, store, declared, assets);
+  port.log('home — done. Nothing else was asked of this box.');
+}
+
+/** The declaration, the store it is about and the way to its art — or null when there is nothing to compose. */
+async function openWindow(port) {
   const { read, rows, log, fail } = port;
 
   // The same absence rule seedForge writes, and for the same reason: an instance that mounts no example data
@@ -89,7 +124,7 @@ export async function seedVitrine(port) {
   const dir = datasetDir();
   if (!dir) {
     log(`vitrine — no ${DATASET_DIR_ENV}; the sports store's home stays as it is. Legitimate state.`);
-    return;
+    return null;
   }
   const pointerPath = join(dir, 'forge-seed-dataset.json');
   if (!existsSync(pointerPath)) fail(`${DATASET_DIR_ENV}=${dir} holds no forge-seed-dataset.json.`);
@@ -101,7 +136,7 @@ export async function seedVitrine(port) {
   const windowPath = join(dir, 'storefront.json');
   if (!existsSync(windowPath)) {
     log('vitrine — the dataset declares no storefront.json; nothing to compose.');
-    return;
+    return null;
   }
   const declared = JSON.parse(readFileSync(windowPath, 'utf8'));
   const artDir = catalogArtDir(dir);
@@ -117,17 +152,7 @@ export async function seedVitrine(port) {
   // `demo/` into all 52 669 of them — packages/seed-dataset/src/keys.ts), and the banner names below are
   // composed the same way the catalog would spell them: `banner-<name>.jpg`, no prefix.
   const resolve = (key) => port.resolveMedia(key, { manifest, artDir, photoDir: artDir });
-
-  await installApps(port);
-  const assets = await placeBanners(port, declared, resolve);
-  await compose(port, store, declared, assets);
-  await configureApps(port, store, declared);
-  await seedPages(port, store, declared);
-  await seedPromotions(port, store, dir);
-  await announce(port, store);
-  await progressBars(port, store);
-
-  log('vitrine — done. Re-running this is a no-op.');
+  return { dir, declared, store, resolve };
 }
 
 // ── 1. the apps ────────────────────────────────────────────────────────────────────────────────────────
@@ -246,15 +271,9 @@ async function placeBanners(port, declared, resolve) {
 
 // ── 3. the home ────────────────────────────────────────────────────────────────────────────────────────
 // The slots, in the order the home template draws them (apps/storefront/src/templates/home/template.tsx):
-//   home.hero -> the carousel · home.banner_strip -> NOTHING (see below) · home.below_shelf -> two shelves ·
+//   home.hero -> the carousel · home.banner_strip -> one strip · home.below_shelf -> two shelves ·
 //   [Compre por categoria] · home.below_categories -> the mosaic · [Marcas que amamos] · home.below_brands ->
 //   one shelf. Plus `list.below_shelf`, which is the PLP's, not the home's.
-//
-// ⚠️ `home.banner_strip` STAYS EMPTY AND THAT IS THE DATASET, NOT A BUG. `storefront.json` declares nothing
-// for it. The three `banner-strip-*-1200x150.jpg` files sitting in the dataset's banner folder are listed in
-// the manifest as `categoryBanners` — they are the wide strips a CATEGORY page carries, and S1 already placed
-// them on `acessorios`, `sandalias` and `tenis`. Putting one in the home's strip would be this file inventing
-// content. It is named in the slice report instead, which is what the brief asked for.
 async function compose(port, store, declared, assets) {
   const { command, read, rows, log } = port;
   const existing = rows(await read('extension_composition', { store: store.id }));
@@ -268,6 +287,9 @@ async function compose(port, store, declared, assets) {
       ...(media.height === undefined ? {} : { height: media.height }),
       ...(media.duration === undefined ? {} : { duration: media.duration }),
       ...(media.link === undefined ? {} : { link: media.link }),
+      // The words a shopper who cannot see the art is told. This side writes last, so a field it drops is a
+      // field the shop does not have, whatever the one-shot placed before it.
+      ...(media.alt === undefined ? {} : { alt: media.alt }),
     };
   };
 

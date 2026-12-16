@@ -11,7 +11,7 @@
 //   1 · a box born right from `seed/dataset/` is GREEN, end to end, through the real CLI over HTTP;
 //   2 · a box born WITHOUT the idle shelf is RED — and the run names exactly which checks see it, and why the
 //       others cannot (they grade things the idle shelf does not touch; see the test's own comment);
-//   3 · each of the seven checks has its own sabotage, and goes red alone;
+//   3 · each of the checks has its own sabotage, and goes red alone;
 //   4 · a read that stops publishing a name is the verifier's ⚑ (exit 2), never a ✗ about the box.
 
 import assert from 'node:assert/strict';
@@ -127,7 +127,18 @@ function bornBox(ds = DS, { idleShelf = true } = {}) {
       { id: 'pg_qa', store_id: `sto_${OWNER}`, slug: ds.storefront.qa_draft_page.slug, title: ds.storefront.qa_draft_page.title, template_key: null, published: false, archived_at: null },
     ],
     promotions: (ds.promotions ?? []).map((p, i) => ({ id: `promo_${i}`, name: p.name, label: p.label, state: 'active' })),
+    home: homePage(ds),
   };
+}
+
+/** The home as the vitrine renders it: a linked picture per banner, the library's lower-cased `-m` for mobile. */
+function homePage(ds) {
+  const img = (name, alt) => `<picture><source srcSet="x"/><img src="/api/img/orig/1920/t_1/01abc-banner-${name}.jpg" alt="${alt.replaceAll('&', '&amp;')}" loading="lazy"/></picture>`;
+  const a = (href, inner) => `<a data-part="link" href="${href}"><div>${inner}</div></a>`;
+  const tiles = ds.storefront.banners.filter((b) => b.slot.startsWith('storefront:home.')).flatMap((b) =>
+    b.media.map((m) => a(m.link, img(m.banner, m.alt ?? '') + (b.style === 'carousel' ? img(`${m.banner}-m`, m.alt ?? '') : ''))));
+  const promos = ds.storefront.shelves.filter((s) => s.banner && s.slot.startsWith('storefront:home.')).map((s) => a(s.config.banner_link, img(s.banner, '')));
+  return `<!doctype html><main><a href="/"><img src="/logo.svg" alt="forge"/></a>${[...tiles, ...promos].join('')}</main>`;
 }
 
 /** The read door over a fabricated box — the same routes the CLI calls. `drop` removes one key from one read. */
@@ -139,6 +150,7 @@ function doorOver(box, { drop } = {}) {
     return { items: all.slice((p - 1) * limit, p * limit), page: p, limit, total: all.length };
   };
   return {
+    page: async () => box.home,
     internal: async (name, q = {}) => {
       if (name === 'stores') return strip('stores', box.stores.map((s) => ({ ...s, name: s.handle })));
       if (name === 'extension_composition') return strip('extension_composition', box.composition[q.store] ?? []);
@@ -187,6 +199,10 @@ async function serve(box, opts) {
     const url = new URL(req.url, 'http://x');
     const q = Object.fromEntries(url.searchParams);
     const internal = url.pathname.startsWith('/v1/read/internal/');
+    if (url.pathname === '/') {
+      res.writeHead(200, { 'content-type': 'text/html' });
+      return res.end(await door.page('/'));
+    }
     const name = url.pathname.replace(internal ? '/v1/read/internal/' : '/v1/read/', '');
     try {
       const body = internal ? await door.internal(name, q) : await door.publicRead(name, q);
@@ -219,9 +235,10 @@ async function cli(api, tenant = 'forgeco') {
 
 // ── the tests ──────────────────────────────────────────────────────────────────────────────────────────────
 
-test('⟂ ANTI-VACUUM — seven checks, named after the seven tests that left the product', () => {
+test('⟂ ANTI-VACUUM — seven checks, named after the seven tests that left the product, and the home a shopper sees', () => {
   assert.deepEqual(CHECKS.map((c) => c.id), [
     'demo-close', 'demo-close.e2e', 'demo-coherence.e2e', 'demo-facets.e2e', 'idle-shelf', 'seed-curation-inventory', 'admin-widget-order-per-tenant.e2e',
+    'home-banners',
   ]);
   assert.ok(DS.catalog.products.length > 2000, 'the tracked dataset is not the shoe catalogue');
   assert.ok((DS.catalog.idle_shelf?.handles ?? []).length > 0, 'the tracked dataset declares no idle shelf');
@@ -233,7 +250,7 @@ test('the assortment rule: `.` sells everything but the idle shelf, a handle lis
   assert.deepEqual(assortmentOf({ assortment: { handles: ['c'] } }, products).map((p) => p.handle), ['c']);
 });
 
-test('★★★ a box born RIGHT from seed/dataset is green — every one of the seven, end to end through the CLI', async () => {
+test('★★★ a box born RIGHT from seed/dataset is green — every one of them, end to end through the CLI', async () => {
   const face = await serve(bornBox());
   try {
     const { code, out } = await cli(face.api);
@@ -448,4 +465,23 @@ test('a tenant that does not carry the dataset is judged on what IS its own: the
   for (const id of ['demo-close.e2e', 'demo-coherence.e2e', 'demo-facets.e2e', 'idle-shelf']) assert.ok(v.by[id].skip, `${id} was judged`);
   assert.equal(v.failures, 0);
   assert.ok(v.by['admin-widget-order-per-tenant.e2e'].lines[0].ok);
+});
+
+// ── the home a shopper is served ───────────────────────────────────────────────────────────────────────────
+
+test('SABOTAGE · home-banners — an alt that never reached the page is named, with every row in the box still right', async () => {
+  const box = bornBox();
+  const { banner, alt } = DS.storefront.banners[0].media[0];
+  assert.ok(alt, 'the first banner declares no alt, so this test would prove nothing');
+  box.home = box.home.replaceAll(`alt="${alt}"`, 'alt=""');
+  assert.match(JSON.stringify((await onlyRed(box, DS, 'home-banners')).lines), new RegExp(`${banner}: says \\\\"\\\\" to who cannot see it`));
+});
+
+test('SABOTAGE · home-banners — a banner opening somewhere else, and one that is not on the page', async () => {
+  const [first, second] = DS.storefront.banners[0].media;
+  const box = bornBox();
+  box.home = box.home.replace(`href="${first.link}"`, 'href="/tenis"').replaceAll(`banner-${second.banner}`, 'banner-grande');
+  const lines = JSON.stringify((await onlyRed(box, DS, 'home-banners')).lines);
+  assert.ok(lines.includes(`${first.banner}: opens /tenis`), lines);
+  assert.ok(lines.includes(`${second.banner}: not on the page`), lines);
 });

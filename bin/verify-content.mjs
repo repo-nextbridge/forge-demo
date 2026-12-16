@@ -183,15 +183,37 @@ const sorted = (xs) => [...xs].sort();
 const missingFrom = (want, have) => want.filter((x) => !have.has(x));
 const list = (xs, n = 6) => `${xs.slice(0, n).join(', ')}${xs.length > n ? `, … (${xs.length})` : ''}`;
 
+/** Every banner the home declares: name, link, and the alt it must carry (null = its app has no such field). */
+export function declaredHomeBanners(storefront) {
+  const home = (b) => b.slot.startsWith('storefront:home.');
+  return [
+    ...(storefront.banners ?? []).filter(home).flatMap((b) => b.media.map((m) => ({ name: m.banner, link: m.link, alt: m.alt ?? '' }))),
+    ...(storefront.shelves ?? []).filter((s) => home(s) && s.banner).map((s) => ({ name: s.banner, link: s.config.banner_link, alt: null })),
+  ];
+}
+
+const unescapeHtml = (s) =>
+  s.replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+
+/** The linked pictures a rendered page carries: `[{ href, src, alt }]`, one per `<img>` inside an `<a>`. */
+export function linkedImages(html) {
+  const out = [];
+  for (const [, open, inner] of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)) {
+    const attr = (tag, name) => unescapeHtml(new RegExp(`\\s${name}="([^"]*)"`).exec(tag)?.[1] ?? '');
+    for (const [img] of inner.matchAll(/<img\b[^>]*>/g)) out.push({ href: attr(open, 'href'), src: attr(img, 'src'), alt: attr(img, 'alt') });
+  }
+  return out;
+}
+
 /**
- * The seven checks, in the order of the originals' names. Each returns `{ ok, label, detail }` lines; a check
+ * The seven checks, in the order of the originals' names, then the one about the rendered home. Each returns `{ ok, label, detail }` lines; a check
  * that has no business on this tenant returns `{ skip: why }` (reported, never counted as green).
  *
  * `box` is what `gather` collected:
  *   carriesDataset, stores [{id,handle}], published {handle: ProductDoc[]}, categories {id: {path,icon_media,…}},
  *   reviews [{product_id}], pairs [{product_id,paired_product_id}], simulator (extension_config row | null), installed [{extension_id,scopes}],
  *   customFields [{key,source,facetable}], facets {path: {total, custom_fields}}, composition {handle: rows},
- *   pages [{store_id,slug,title,published}], promotions [{name}]
+ *   pages [{store_id,slug,title,published}], promotions [{name}], home (the owner's home, as HTML)
  */
 export const CHECKS = [
   {
@@ -423,6 +445,26 @@ export const CHECKS = [
       return [{ ok: !problem, label: `${box.tenant}'s admin home opens with the declared ${declared.length}`, detail: problem ? `${problem} — board: ${list(board, 9)}` : board.slice(0, declared.length).join(' · ') }];
     },
   },
+  {
+    id: 'home-banners',
+    title: 'the home a shopper is served shows every declared banner, with its link and its words',
+    judge(ds, box) {
+      if (!box.carriesDataset) return { skip: 'this tenant does not carry the dataset' };
+      const declared = declaredHomeBanners(ds.storefront);
+      const shown = linkedImages(box.home ?? '');
+      const wrong = [];
+      for (const { name, link, alt } of declared) {
+        // The library key is lower-cased and prefixed, and the mobile piece is `-m`: both must be right.
+        const art = shown.filter((i) => new RegExp(`banner-${name}(-m)?\\.[a-z0-9.]+$`, 'i').test(i.src));
+        if (art.length === 0) wrong.push(`${name}: not on the page`);
+        for (const i of art) {
+          if (i.href !== link) wrong.push(`${name}: opens ${i.href || 'nothing'}`);
+          if (alt !== null && i.alt !== alt) wrong.push(`${name}: says "${i.alt}" to who cannot see it`);
+        }
+      }
+      return [{ ok: declared.length > 0 && wrong.length === 0, label: 'every declared banner is on the page, opens its product and carries its alt text', detail: declared.length === 0 ? 'the dataset declares NO home banner' : wrong.length ? list([...new Set(wrong)]) : `${declared.length} banner(s)` }];
+    },
+  },
 ];
 
 /** Run every check; the lines, and the count of failures. A check that throws is a failure that names itself —
@@ -516,6 +558,8 @@ export async function gather(ds, door, { tenant, carriesDataset }) {
   for (const [id, c] of Object.entries((await door.publicRead('categories', { store: mine.id })) ?? {})) {
     box.categories[id] = { path: cat$(c, 'path'), icon_media: cat$(c, 'icon_media') };
   }
+  // The one question asked of the PAGE and not of the read face: what a shopper is served.
+  box.home = await door.page('/');
   box.reviews = (await pages((q) => door.internal('extension_records', { extension: 'reviews', model: 'review', ...q }), {}, 1000)).map((r) => ({ product_id: field('extension_records')(r, 'product_id') }));
   // The recommendations app's pairs, through the SAME neutral read as the reviews above (any app's declared
   // model; a model it does not declare answers an empty page, which the check then reads as "no pair").
@@ -578,6 +622,11 @@ if (process.argv[1] && import.meta.url === `file://${process.argv[1]}`) {
   const door = {
     internal: (name, params) => call(`/v1/read/internal/${name}`, params, { authorization: `Bearer ${token}`, 'x-forge-tenant': tenant }),
     publicRead: (name, params) => call(`/v1/read/${name}`, params, {}),
+    page: async (path) => {
+      const res = await fetch(`${api}${path}`).catch((error) => fail(`cannot reach ${api}${path} — ${error?.message ?? error}. Nothing was measured.`));
+      if (!res.ok) fail(`${path} → HTTP ${res.status}. Nothing was measured.`);
+      return res.text();
+    },
   };
   const boxDecl = JSON.parse(readFileSync(join(ROOT, 'seed', 'box.json'), 'utf8'));
   const carriesDataset = boxDecl.tenants.find((t) => t.id === tenant)?.dataset === true;
