@@ -149,8 +149,15 @@ bash bin/birth-remote.sh stag             # nasce
 bash bin/birth-remote.sh stag --no-warm   # o mesmo sem o passo 14 (aquecer é RELATO, nunca portão)
 bash bin/birth-remote.sh stag --again     # convergir sobre uma caixa que GUARDA um nascimento — leia a recusa antes
 bash bin/birth-remote.sh stag --data-only # só o passo 12 (verify-seed + verify-content) numa caixa de pé; só lê
+bash bin/birth-remote.sh stag --home-only # banners e prateleiras novos numa caixa de pé: sem renascer (abaixo)
 bash bin/deploy.sh stag --birth           # entrega, sobe E nasce, num gesto só
 ```
+
+★ **BANNER NOVO NÃO PEDE RENASCIMENTO.** `--home-only` leva à home os banners e as prateleiras que
+`seed/dataset/storefront.json` declara, limpa o cache e confere a página servida (passo 12). A loja fica no ar, e
+pedidos, clientes, produtos, preços e promoções não são tocados. Não precisa de deploy.
+⚠️ Uma edição feita à mão num bloco **que a seed declara** é sobrescrita; bloco a mais, criado por alguém, fica.
+Não há desfazer no comando: numa caixa que importa, tire o ouro antes (§2.4).
 
 ★ **RENASCER DO ZERO é uma sequência só, sem `--again`:**
 

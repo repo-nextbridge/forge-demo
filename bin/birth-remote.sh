@@ -9,6 +9,7 @@
 #   bash bin/birth-remote.sh stag --verdict-only ONLY steps 14-bis and 15, on a box already standing (§0v)
 #   bash bin/birth-remote.sh stag --data-only    ONLY step 12 (the verdict over the DATA), on a box already standing (§0d)
 #   bash bin/birth-remote.sh stag --blocks-only  ONLY this box's own blocks (seed --phase demo-setup), on a box already standing (§0b)
+#   bash bin/birth-remote.sh stag --home-only    ONLY the home's banners and shelves (seed --phase home) and step 12, on a box already standing (§0h)
 #
 # ── ⛔⛔ WHAT THIS IS, AND WHAT `bin/deploy.sh` IS NOT ──────────────────────────────────────────────────────
 #
@@ -110,7 +111,7 @@ STEPS_RAN=''
 PLANNED_SKIPS=''
 
 # ── THE ARGUMENTS ──────────────────────────────────────────────────────────────────────────────────────────
-USAGE='usage: bash bin/birth-remote.sh <env> [--no-warm] [--plan] [--again] [--warm-only] [--verdict-only] [--data-only] [--blocks-only]'
+USAGE='usage: bash bin/birth-remote.sh <env> [--no-warm] [--plan] [--again] [--warm-only] [--verdict-only] [--data-only] [--blocks-only] [--home-only]'
 ENV_NAME=''
 WARM=1
 PLAN_ONLY=0
@@ -128,8 +129,9 @@ while [ $# -gt 0 ]; do
     --warm-only)    MODE=warm ;;
     --verdict-only) MODE=verdict ;;
     --blocks-only)  MODE=blocks ;;
+    --home-only)    MODE=home ;;
     --data-only)    MODE=data ;;
-    -h|--help) sed -n '2,11p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,12p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
     -*) printf '%s unknown option "%s".\n  %s\n' "$TAG" "$1" "$USAGE" >&2; exit 1 ;;
     *)
       [ -z "$ENV_NAME" ] || { printf '%s two environments named ("%s" and "%s"). One birth, one box.\n' "$TAG" "$ENV_NAME" "$1" >&2; exit 1; }
@@ -423,6 +425,41 @@ if [ "$MODE" = blocks ]; then
       || die "the demo-setup phase failed for \"$t\". Its own output is above; nothing else was asked of the box."
   done
   note "every tenant's own blocks now match seed/demo-setup.json."
+  exit 0
+fi
+
+# ── 0h · ★ `--home-only` · THE BANNERS AND SHELVES `storefront.json` DECLARES, ON A BOX ALREADY STANDING ───────
+#
+# New banner art used to mean a rebirth: an hour off the air and every order on the box gone. The seed already
+# knew how to converge a standing home (step 11 does it at every birth); this mode asks for that and nothing
+# else — `bin/seed.mjs --phase home` is `refreshHome` and the purge. No deploy is needed and the shop stays open.
+#
+# ⚠️ WHAT IT OVERWRITES: a hand edit to a block the dataset DECLARES. Blocks a person added are left alone. There
+# is no undo here, so take the box's gold first when the box matters (`bin/demo-reset.sh <env> --take-gold`).
+#
+# ★ AND IT CLOSES WITH STEP 12, which reads the rendered home back: what is judged is what the shop shows.
+if [ "$MODE" = home ]; then
+  note "${ENV_NAME} · ${REMOTE_BOX_TARGET}:${REMOTE_BOX_DIR} · ${FORGE_PUBLIC_ORIGIN}"
+  if [ "$PLAN_ONLY" = 1 ]; then
+    note 'would run: seed --phase home once per tenant, then step 12. No image, store, product, promotion or order is touched.'
+    printf '\n%s ✓ plan only. Nothing was asked of the box.\n\n' "$TAG"
+    exit 0
+  fi
+  load_operator_tokens
+  BOX_REVALIDATE="$(remote_env_get FORGE_REVALIDATE_SECRET)"
+  say 'the home · the banners and shelves storefront.json declares (seed --phase home), on a box already standing'
+  for t in $TENANTS; do
+    tokvar="$(secret_name_for "$t" seed | tr 'a-z-' 'A-Z_')"
+    eval "tokval=\${$tokvar:-}"
+    FORGE_OPERATOR_TOKEN="$tokval" FORGE_REVALIDATE_SECRET="$BOX_REVALIDATE" \
+      node "$HERE/bin/seed.mjs" --tenant "$t" --api "$FORGE_PUBLIC_ORIGIN" --phase home \
+      || die "the home phase failed for \"$t\". Its own output is above; nothing else was asked of the box."
+  done
+  UNSETTLED=''
+  say 'the data · step 12 (verify-seed + verify-content), once per tenant, over the home as it stands now'
+  verify_the_data
+  [ -z "$UNSETTLED" ] || die "the home was written and$UNSETTLED did NOT settle — the ✗ lines above name the check."
+  note 'the home shows what seed/dataset/storefront.json declares.'
   exit 0
 fi
 
