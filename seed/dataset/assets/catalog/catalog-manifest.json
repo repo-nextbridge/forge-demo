@@ -1,29 +1,28 @@
 {
   "_readme": "O CONTRATO das imagens da loja. O seed CONSOME este arquivo (nunca escaneia a pasta). Gerado por tools/convert-catalog.ts a partir de demo-catalog-pt.csv. Caminhos relativos a assets/catalog/<handle>/ (icons/banners sobem um nivel).",
   "banners": {
-    "grande-jordan": {
-      "desktop": "../banners/banner-grande-jordan.jpg",
-      "mobile": "../banners/banner-grande-jordan-M.jpg"
+    "air-max-excee": {
+      "desktop": "../banners/banner-air-max-excee.jpg",
+      "mobile": "../banners/banner-air-max-excee-M.jpg"
     },
-    "grande-rosa": {
-      "desktop": "../banners/banner-grande-rosa.jpg",
-      "mobile": "../banners/banner-grande-rosa-M.jpg"
+    "keen-jasper": {
+      "desktop": "../banners/banner-keen-jasper.jpg",
+      "mobile": "../banners/banner-keen-jasper-M.jpg"
     },
-    "social2": {
-      "desktop": "../banners/banner-social2.jpg",
-      "mobile": "../banners/banner-social2-M.jpg"
+    "strip-calf-belt": {
+      "desktop": "../banners/banner-strip-calf-belt.jpg"
     },
-    "social2-quadrado": {
-      "desktop": "../banners/banner-social2-M.jpg"
+    "paolo": {
+      "desktop": "../banners/banner-paolo.jpg"
     },
-    "sportswear": {
-      "desktop": "../banners/banner-sportswear.jpg"
+    "ultraboost-5x": {
+      "desktop": "../banners/banner-ultraboost-5x.jpg"
     },
-    "bota": {
-      "desktop": "../banners/banner-bota.jpg"
+    "dr-martens-2976": {
+      "desktop": "../banners/banner-dr-martens-2976.jpg"
     },
-    "shelf-aventura": {
-      "desktop": "../banners/banner-shelf-aventura.jpg"
+    "shelf-targhee-apex": {
+      "desktop": "../banners/banner-shelf-targhee-apex.jpg"
     },
     "shelf-aventura-kids": {
       "desktop": "../banners/banner-shelf-aventura-kids.jpg"
