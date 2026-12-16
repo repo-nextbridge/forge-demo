@@ -41,12 +41,12 @@
       "origin": "release"
     },
     "storefront": {
-      "ref": "ghcr.io/repo-nextbridge/forge-demo-storefront@sha256:417023979e1d5d208f78422c3017279b408f50cc43aedcaa75916064a52f9e87",
+      "ref": "ghcr.io/repo-nextbridge/forge-demo-storefront@sha256:5490a2192b9d177d312505996444bff848421dd7f938dc483aabedf354cac6a0",
       "origin": "own build",
       "built_from": "v0.3.4"
     },
     "checkout": {
-      "ref": "ghcr.io/repo-nextbridge/forge-demo-checkout@sha256:3f8932fd41eb922dfed97bae81be3efb1345dc0fe2381539ce8c4c6f65eb8692",
+      "ref": "ghcr.io/repo-nextbridge/forge-demo-checkout@sha256:d1b9e02e2a62f70b1a9b2136be797f0b9588e74c0784043ae031328603b5e748",
       "origin": "own build",
       "built_from": "v0.3.4"
     },
@@ -55,12 +55,12 @@
       "origin": "release"
     },
     "storefront-coffee": {
-      "ref": "ghcr.io/repo-nextbridge/forge-demo-storefront-coffee@sha256:a183a66f11ed21c00de84606aa1009174a096ee1416c3032b2f3656355d6301d",
+      "ref": "ghcr.io/repo-nextbridge/forge-demo-storefront-coffee@sha256:90ef376f98d0d5d5035ae55b58374d48c4da28be4ea0215b95bce1a0b1c73c11",
       "origin": "own build",
       "built_from": "v0.3.4"
     },
     "totem": {
-      "ref": "ghcr.io/repo-nextbridge/forge-demo-totem@sha256:d2480c67c46574e7eb4ea815a92e7dedaf559c187f46010c1f8530afffc6a0ff",
+      "ref": "ghcr.io/repo-nextbridge/forge-demo-totem@sha256:60ea49571a010cb6f59a267201fb394a50460019eaa41a4e29e7828d857fd9de",
       "origin": "own build",
       "built_from": "v0.3.4"
     }
