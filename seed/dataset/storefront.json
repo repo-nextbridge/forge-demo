@@ -1,5 +1,5 @@
 {
-  "_readme": "A VITRINE DESTA INSTANCIA, e o que o dado sozinho nao conta. Esta e a curadoria da DEMO, que e outra loja com outro publico: o que estiver escrito aqui vale so para ela. A curadoria do PRODUTO e outro dataset, com o proprio _readme — os dois foram desoldados de proposito (pk25/p5), entao decisao de um NAO se copia para o outro. (E por isso que esta frase nao escreve o caminho do irmao: `dataset-instances.guard.test.ts` proibe conteudo de uma instancia nomear arquivo de outra, e so `README.md` esta isento.)\n\nO WIDGET DE ASSINATURAS FICA NO FIM do painel do admin, nos DOIS tenants. Decisao de curadoria em 09/09, alinhando a demo com o que ja valia no produto e na loja de cafe: as ultimas assinaturas vao para o fim do painel nos dois tenants. admin_widgets e um PREFIXO — o que esta na lista vem PRIMEIRO — entao ela NAO nomeia subscriptions/latest_subscriptions: nomeia os sete widgets do painel na ordem decidida, e assinaturas cai no fim sozinha. Por subscriptions/latest_subscriptions aqui o manda para o TOPO, que e o oposto do pedido.\n\nO SEGUNDO QUADRO DO CARROSSEL DA HOME TROCOU DE ARTE. `grande-rosa` deixou de ser o banner de futebol e passou a ser a arte infantil de aventura, e o destino do clique saiu de /sandalias para /tenis/trilha/keen-kids-jasper-ii-toddler-little-kid (conferido 200 na bancada em 15/09/2026). Tres coisas ficaram registradas de proposito: (a) AS DUAS PECAS foram trocadas, a desktop e a -M. A arte de celular e um arquivo separado (o sufixo -M), e a troca que pega so o lado desktop deixa o telefone no banner velho — modo de falha ja observado nesta casa. (b) O NOME LOGICO `grande-rosa` FICOU. Ele e o id do ESPACO, nao a descricao da arte: a chave da biblioteca e `banner-<nome>.<hash>.jpg` e o hash sai dos bytes, entao a arte nova ja minta um asset novo sozinha e nada fica pendurado no id antigo. O preco e que o nome passou a dizer uma cor que a arte nao tem; renomear e mudanca de curadoria e cabe numa fatia propria, porque o nome aparece no manifesto, no gerador do manifesto, na ficha da biblioteca do admin (`Banner <nome>.jpg`) e em tres testes. (c) A ARTE CHEGOU EM PNG E FOI CONVERTIDA PARA JPEG (qualidade 90, sRGB, sem entrelacamento — o mesmo encode do arquivo que ela substituiu). O caminho do banner de home e JPEG POR CONSTRUCAO: apps/api/src/seed-media.ts declara mime image/jpeg e nome `Banner <nome>.jpg`, e a chave montada em packages/seed-dataset/src/media.ts termina em .jpg. Um .png entraria com a extensao mentindo sobre os bytes, e o conserto dessa mentira e mudanca de kernel, nao de dataset.\n\nPOR QUE OS DOIS TENANTS DIVERGIAM: este arquivo e aplicado pelo seed do tenant de SAPATO; o cafe e semeado pelo caminho proprio do repo da demo, que nao aplica o prefixo — entao o cafe ficou com a ordem de instalacao, que por acaso era a desejada. O cafe estava certo por nao ter recebido a instrucao errada.",
+  "_readme": "A VITRINE DESTA INSTANCIA, e o que o dado sozinho nao conta. Esta e a curadoria da DEMO, que e outra loja com outro publico: o que estiver escrito aqui vale so para ela. A curadoria do PRODUTO e outro dataset, com o proprio _readme — os dois foram desoldados de proposito (pk25/p5), entao decisao de um NAO se copia para o outro. (E por isso que esta frase nao escreve o caminho do irmao: `dataset-instances.guard.test.ts` proibe conteudo de uma instancia nomear arquivo de outra, e so `README.md` esta isento.)\n\nO WIDGET DE ASSINATURAS FICA NO FIM do painel do admin, nos DOIS tenants. Decisao de curadoria em 09/09, alinhando a demo com o que ja valia no produto e na loja de cafe: as ultimas assinaturas vao para o fim do painel nos dois tenants. admin_widgets e um PREFIXO — o que esta na lista vem PRIMEIRO — entao ela NAO nomeia subscriptions/latest_subscriptions: nomeia os sete widgets do painel na ordem decidida, e assinaturas cai no fim sozinha. Por subscriptions/latest_subscriptions aqui o manda para o TOPO, que e o oposto do pedido.\n\nCADA BANNER DA HOME ABRE O PRODUTO QUE ELE MOSTRA, e nunca a categoria: a arte traz nome e preco impressos, e quem clica espera aquele produto. Quatro coisas ficam registradas. (a) O PRECO ESTA DENTRO DA IMAGEM e nao acompanha o catalogo: `seed/home-banners.test.mjs` guarda o que cada arte diz e fica vermelho quando o produto muda de preco. Arte nova pede linha nova la. (b) O NOME LOGICO DIZ O QUE A ARTE MOSTRA. Campanha nova usa nome novo: numa loja que ja esta no ar, o seed reaponta so a imagem do nome que ele conhece, nunca o link; reusar o nome poria a arte nova sobre o destino velho. Por isso uma loja ja semeada so recebe estes banners ao nascer de novo, ou pela mao de quem edita a home. (c) O CARROSSEL TEM DUAS PECAS POR QUADRO, a desktop e a -M, quadrada, para o telefone; trocar uma sem a outra deixa o telefone no banner velho. (d) AS ARTES SAO JPEG: as que chegaram em PNG foram convertidas (qualidade 92, sem subamostragem de cor, para o texto nao borrar), na mesma resolucao, porque viajam dentro do repositorio.\n\nPOR QUE OS DOIS TENANTS DIVERGIAM: este arquivo e aplicado pelo seed do tenant de SAPATO; o cafe e semeado pelo caminho proprio do repo da demo, que nao aplica o prefixo — entao o cafe ficou com a ordem de instalacao, que por acaso era a desejada. O cafe estava certo por nao ter recebido a instrucao errada.",
   "store": {
     "name": "Loja Demo"
   },
@@ -9,14 +9,28 @@
       "style": "carousel",
       "media": [
         {
-          "banner": "grande-jordan",
+          "banner": "air-max-excee",
           "duration": 6,
-          "link": "/tenis"
+          "link": "/tenis/casual/mens-nike-air-max-excee",
+          "alt": "Nike Air Max Excee: 23% OFF"
         },
         {
-          "banner": "grande-rosa",
+          "banner": "keen-jasper",
           "duration": 6,
-          "link": "/tenis/trilha/keen-kids-jasper-ii-toddler-little-kid"
+          "link": "/tenis/trilha/keen-kids-jasper-ii-toddler-little-kid",
+          "alt": "KEEN Kids: pequenos pés, grandes aventuras! R$ 390,00"
+        }
+      ]
+    },
+    {
+      "slot": "storefront:home.banner_strip",
+      "style": "mosaic",
+      "media": [
+        {
+          "banner": "strip-calf-belt",
+          "width": 100,
+          "link": "/acessorios/cintos/brooks-brothers-calf-textured-leather-belt",
+          "alt": "Cinto de couro Brooks Brothers: 23% OFF, de R$ 376,90 por R$ 290,00"
         }
       ]
     },
@@ -25,25 +39,28 @@
       "style": "mosaic",
       "media": [
         {
-          "banner": "social2-quadrado",
+          "banner": "paolo",
           "width": 33.33,
           "height": 413,
           "duration": 20,
-          "link": "/sapatos"
+          "link": "/sapatos/social/mens-bruno-magli-paolo",
+          "alt": "Sapato Bruno Magli Paolo"
         },
         {
-          "banner": "sportswear",
+          "banner": "ultraboost-5x",
           "width": 33.33,
           "height": 413,
           "duration": 20,
-          "link": "/tenis/corrida"
+          "link": "/tenis/corrida/mens-adidas-ultraboost-5x-running-shoes",
+          "alt": "adidas Ultraboost 5X: 23% OFF, de R$ 1.039,90 por R$ 800,00"
         },
         {
-          "banner": "bota",
+          "banner": "dr-martens-2976",
           "width": 33.33,
           "height": 413,
           "duration": 6,
-          "link": "/botas"
+          "link": "/botas/chelsea/unisex-dr-martens-2976-yellow-stitch-smooth-leather-chelsea-boots",
+          "alt": "Dr. Martens 2976 Chelsea: 23% OFF, de R$ 1.169,90 por R$ 900,00"
         }
       ]
     }
@@ -77,9 +94,9 @@
         "source": "manual",
         "source_handles": "mens-keen-targhee-apex-waterproof-hiking-boots,mens-billy-footwear-billy-inclusion-trail-boots,mens-ecco-sport-rugged-track-plain-toe-high-waterproof-hiking-boots",
         "item_count": 3,
-        "banner_link": "/botas"
+        "banner_link": "/botas/trilha/mens-keen-targhee-apex-waterproof-hiking-boots"
       },
-      "banner": "shelf-aventura"
+      "banner": "shelf-targhee-apex"
     },
     {
       "slot": "storefront:list.below_shelf",

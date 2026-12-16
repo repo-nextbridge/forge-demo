@@ -167,7 +167,7 @@ export const INVENTORY = {
   shopper_count: 17,
   shopper_orders_total: 34,
   shelf_titles: ['Corra para não perder', 'Seus pequenos vão amar', 'Botas que acabaram de chegar', 'Promoção para os pequenos'],
-  banner_names: ['grande-jordan', 'grande-rosa', 'social2-quadrado', 'sportswear', 'bota'],
+  banner_names: ['air-max-excee', 'keen-jasper', 'strip-calf-belt', 'paolo', 'ultraboost-5x', 'dr-martens-2976'],
   page_slugs: ['sobre', 'trocas-e-devolucoes', 'entrega', 'faq', 'contato', 'privacidade', 'termos'],
   qa_draft_slug: 'rascunho-qa',
   card_suffixes: ['0001', '0002', '0003', '0004', '0005', '0006'],

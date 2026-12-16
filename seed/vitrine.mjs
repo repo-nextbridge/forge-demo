@@ -205,9 +205,8 @@ async function placeBanners(port, declared, resolve) {
       );
     }
     // Absent is the block's own contract, not an error: a blank `asset_id_mobile` means the desktop art is
-    // used at narrow widths. FOUR of this dataset's seven banners ship no `-M` (`sportswear`, `bota`,
-    // `shelf-aventura`, `shelf-aventura-kids` — counted in the photo manifest, 2026-09-06; the number said
-    // three here and in two other comments, and it was never three).
+    // used at narrow widths. Most of this dataset's banners ship no `-M`:
+    // only the carousel's do (the photo manifest is where to count them).
     wanted.set(name, { desktop, mobile: resolve(key.mobile) });
   }
 

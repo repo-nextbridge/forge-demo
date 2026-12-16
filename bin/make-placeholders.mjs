@@ -71,7 +71,7 @@ export const SLOTS = [
     label: 'home.hero',
     width: 1504,
     height: 560,
-    // Measured: banner-grande-jordan.jpg, the incumbent of this slot in the shoe shop's carousel.
+    // Measured on the art of this slot in the shoe shop's carousel.
     why: 'the hero carousel, desktop frame',
   },
   {
@@ -80,7 +80,7 @@ export const SLOTS = [
     width: 2048,
     height: 2048,
     variant: 'M',
-    // Measured: banner-grande-jordan-M.jpg. The mobile frame is SQUARE and it is not a crop of the desktop
+    // Measured on the art that first held it. The mobile frame is SQUARE and it is not a crop of the desktop
     // one — a seed that generated one file for both would put a 1504x560 strip on a phone.
     why: 'the hero carousel, mobile frame',
   },
@@ -89,7 +89,7 @@ export const SLOTS = [
     label: 'below_categories',
     width: 500,
     height: 250,
-    // Measured: banner-social2.jpg, the widest tile of the mosaic row.
+    // Measured on the widest tile of the mosaic row.
     why: 'the mosaic tile under the categories',
   },
 ];
