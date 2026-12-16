@@ -1133,8 +1133,10 @@ test('★ --home-only runs `seed.mjs --phase home` once per tenant, with that te
     writeFileSync(
       join(p.dir, 'bin', 'seed.mjs'),
       "import { appendFileSync } from 'node:fs';\n" +
-        `appendFileSync(${JSON.stringify(seedLog)}, JSON.stringify({ argv: process.argv.slice(2), token: process.env.FORGE_OPERATOR_TOKEN ?? '' }) + '\\n');\n`,
+        `appendFileSync(${JSON.stringify(seedLog)}, JSON.stringify({ argv: process.argv.slice(2), token: process.env.FORGE_OPERATOR_TOKEN ?? '', dataset: process.env.FORGE_SEED_DATASET_DIR ?? '' }) + '\\n');\n`,
     );
+    mkdirSync(join(p.dir, 'seed', 'dataset'), { recursive: true });
+    writeFileSync(join(p.dir, 'seed', 'dataset', 'storefront.json'), '{}');
     for (const verifier of ['verify-seed', 'verify-content'])
       writeFileSync(
         join(p.dir, 'bin', `${verifier}.mjs`),
@@ -1164,6 +1166,8 @@ test('★ --home-only runs `seed.mjs --phase home` once per tenant, with that te
       tenants.map((t) => `--tenant ${t} --api <origin> --phase home`),
       'the mode did not run the home phase exactly once per tenant',
     );
+    // ⛔ Without it the seed reads «no dataset», writes nothing and exits 0: a green run over an untouched shop.
+    for (const c of calls) assert.equal(c.dataset, join(p.dir, 'seed', 'dataset'), 'the home phase was not told where the dataset is');
     for (const c of calls) assert.ok(c.token.length > 0, `${c.argv.join(' ')} ran with no token`);
     // The page is judged AFTER the last write, by both verifiers, for every tenant.
     assert.deepEqual(all.slice(calls.length).map((c) => `${c.verifier} ${c.argv[1]}`), tenants.flatMap((t) => [`verify-seed ${t}`, `verify-content ${t}`]));

@@ -447,6 +447,10 @@ if [ "$MODE" = home ]; then
   fi
   load_operator_tokens
   BOX_REVALIDATE="$(remote_env_get FORGE_REVALIDATE_SECRET)"
+  # ⛔ Named here because §0c, which names it for a birth, runs further down. Without it the seed reads «no dataset»,
+  # writes nothing and exits 0.
+  export FORGE_SEED_DATASET_DIR="$HERE/seed/dataset"
+  [ -f "$FORGE_SEED_DATASET_DIR/storefront.json" ] || die "there is no $FORGE_SEED_DATASET_DIR/storefront.json to take the home from."
   say 'the home · the banners and shelves storefront.json declares (seed --phase home), on a box already standing'
   for t in $TENANTS; do
     tokvar="$(secret_name_for "$t" seed | tr 'a-z-' 'A-Z_')"
